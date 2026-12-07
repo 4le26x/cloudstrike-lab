@@ -30,7 +30,7 @@ Run the offline checks from the `lab` folder with Terraform 1.17.2 and Python 3.
 bash scripts/Invoke-Preflight.sh --offline-only --initialize-providers
 ```
 
-The checks cover Terraform formatting and validation, 8 mocked Terraform runs, 14 Python tests and 10 capture-integrity checks. The same checks run in the [CI workflow](.github/workflows/lab-ci.yml). To deploy the lab, follow [lab/README.md](lab/README.md).
+The checks cover Terraform formatting and validation, 8 mocked Terraform runs, 14 Python tests and 10 capture-integrity checks. The same checks run in the CI workflow To deploy the lab, follow [lab/README.md](lab/README.md).
 
 ## Repository layout
 
