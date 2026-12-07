@@ -1,0 +1,57 @@
+CLOUDSTRIKE SOURCE REGISTER
+Research checked 30 October 2026, America/Los_Angeles. Source IDs are research locators, not substitute author-date citations. Dynamic pages are listed as n.d. unless a date was independently established. Retain exact version/access date when citing. No new calculator quote or cloud validation was obtained.
+
+R01 Amazon Web Services. (n.d.). Security best practices in IAM.
+https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html
+Supports temporary workload role credentials and least-privilege access; not proof the lab is secure.
+R02 Amazon Web Services. (n.d.). Understanding CloudTrail events.
+https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-events.html
+Data events require explicit logging configuration. Retain selected trail configuration and delivered records.
+R03 Amazon Web Services. (n.d.). Working with CloudTrail event history.
+https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html
+Event history covers management events, not S3 object data events. Do not rely on lookup-events for GetObject/PutObject evidence.
+R04 Microsoft. (n.d.). Authorize access to blobs using Microsoft Entra ID.
+https://learn.microsoft.com/en-us/azure/storage/blobs/authorize-access-azure-active-directory
+Blob data access section: up to 10 minutes to take effect; an Important note on the same page says role assignments can take up to 30 minutes to propagate. Page title shown: Authorize Blob Access with Microsoft Entra ID; ms.date 2026-05-08 (updated 15 November 2026). Basis of W_AZURE = 10 minutes and of the mandatory Azure follow-up no earlier than 30 minutes after the apply (records/Readiness_and_Fixture_Gate_Protocol.txt). Readiness follows that fixed-wait protocol; delay alone does not prove readiness.
+R05 Microsoft. (n.d.). Azure built-in roles for Storage.
+https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles/storage
+Storage Blob Data Contributor permits read/write/delete; conclusions about output must not claim write-only permissions.
+R06 Microsoft. (n.d.). StorageBlobLogs.
+https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/storagebloblogs
+Log schema supports identity and operation correlation. RequesterAppId is application ID; RequesterObjectId is object ID. Record both VM managed-identity mappings.
+R07 Microsoft. (n.d.). Monitor Azure Blob Storage.
+https://learn.microsoft.com/en-us/azure/storage/blobs/monitor-blob-storage
+Diagnostic routing is required to retain/query resource logs. Missing data requires investigation, not a denial conclusion.
+R08 HashiCorp. (n.d.). Terraform validate command.
+https://developer.hashicorp.com/terraform/cli/commands/validate
+Validation checks configuration consistency, not remote provider services. Distinguish local validation from account plan and deployment evidence.
+R09 Joint Task Force. (2020). Security and privacy controls for information systems and organizations (NIST SP 800-53 Rev. 5).
+https://doi.org/10.6028/NIST.SP.800-53r5
+Publication landing page: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+Control framework basis for scoped-access design; no compliance certification is implied.
+R10 Joint Task Force. (2022). Assessing security and privacy controls in information systems and organizations (NIST SP 800-53A Rev. 5).
+https://doi.org/10.6028/NIST.SP.800-53Ar5
+Publication landing page: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final
+Supports a tailored assessment plan and evidence analysis. Specify the version/release actually used; the landing page notes subsequent minor updates.
+R11 Microsoft. (n.d.). Assign an Azure role for access to blob data.
+https://learn.microsoft.com/en-us/azure/storage/blobs/assign-azure-role-data-access
+Supports scoped Blob data roles and distinction between management and data access. Operator rights are separate from workload rights.
+R12 Amazon Web Services. (n.d.). Troubleshoot access denied (403 Forbidden) errors in Amazon S3.
+https://docs.aws.amazon.com/AmazonS3/latest/userguide/troubleshoot-403-errors.html
+A denial can arise from multiple policy/settings contexts. Retain raw error context and effective policy evidence before attributing cause to remediation.
+
+DEPTH REVISION SOURCES -- checked 3 November 2026
+R13 Nelson, A., Rekhi, S., Souppaya, M., & Scarfone, K. (2025). Incident response recommendations and considerations for cybersecurity risk management: A CSF 2.0 community profile (NIST SP 800-61, Rev. 3).
+https://doi.org/10.6028/NIST.SP.800-61r3
+Official final page: https://csrc.nist.gov/pubs/sp/800/61/r3/final
+Supports organizing controlled investigation and mitigation; it does not establish a real incident or crime in the lab. This 2025 revision supersedes the 2012 revision.
+R14 Amazon Web Services. (n.d.). Policy evaluation logic.
+https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html
+Visible attached grants are not all effective permissions; consider applicable policy types and record visibility limits.
+R15 Microsoft. (n.d.). Azure CLI role assignment reference.
+https://learn.microsoft.com/en-us/cli/azure/role/assignment?view=azure-cli-latest
+Supports object-ID queries at each tested container with inherited assignments; an account-scope listing can miss child grants.
+R16 Amazon Web Services. (n.d.). Validating CloudTrail log file integrity with the AWS CLI.
+https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-log-file-validation-cli.html
+Validation refers to original S3 objects; run before teardown and preserve its result. Hashing downloaded bytes is a distinct integrity check.
+Command-specific references are listed in Operator Evidence Collection.txt. Those prepared examples have not been executed against cloud accounts.

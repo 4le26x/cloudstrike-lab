@@ -1,0 +1,23 @@
+TRAINING GUIDE DEVELOPMENT AND VALIDATION
+Audience: modeled cloud administrator, application owner and security assessor.
+Delivery: written self-paced guide; planned duration 60 minutes.
+Guide version / author / validation date / evidence IDs: [ENTER]
+0-15 min: access matrix, workload identity and least privilege. Final content: [ENTER]
+15-35 min: source checks, deployment and safe scenario selection. Final content: [ENTER]
+35-50 min: paired probes, error classification and evidence correlation. Final content: [ENTER]
+50-60 min: rollback, cost and teardown. Final content: [ENTER]
+Knowledge check and answers: [ENTER]
+Suggested questions: Why is ERROR not DENY? Why retain required cases? Why record a version as well as a hash? Where are S3 data events collected? Why does Azure Contributor not prove write-only access? How do you confirm that only one fault is active? What makes a session closure safe?
+Walk-through session (T2; continued and retested in T3) / lesson block start and end UTC: [ENTER]
+Actual self-validation duration / commands tested with evidence IDs / corrections: [ENTER]
+Evidence of student self-validation only; no recruited participants: [ENTER]
+No training delivery or effectiveness result is preclaimed.
+
+Prepared lesson and answer key: ../../../docs/TRAINING.md.
+Actual completion is not preclaimed.
+Objective 1 (select only one fault): session / evidence ID / result / deficiency / correction / retest: [ENTER]
+Objective 2 (identify the required business operation): session / evidence ID / result / deficiency / correction / retest: [ENTER]
+Objective 3 (classify an authorization error correctly): session / evidence ID / result / deficiency / correction / retest: [ENTER]
+Objective 4 (link a request to its evidence): session / evidence ID / result / deficiency / correction / retest: [ENTER]
+Objective 5 (explain safe closure): session / evidence ID / result / deficiency / correction / retest: [ENTER]
+Unvalidated instructions and planned next action: [ENTER]

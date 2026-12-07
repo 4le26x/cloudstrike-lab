@@ -1,0 +1,48 @@
+INVOCATION AND ATTEMPT RECORD
+Make one copy per remote invocation, including pilot checks, technical reruns and follow-ups.
+This record does not add cases to the immutable 72-row plan.
+Attempt ID / related prior attempt IDs / collector / capture UTC: [ENTER]
+Purpose: PILOT / primary measured / technical repair / follow-up / supplementary repeat: [ENTER]
+Trial / scenario / state / cloud / remote command or invocation ID: [ENTER]
+Readiness completed UTC and evidence -- must precede primary measurement: [ENTER]
+Readiness per records/Readiness_and_Fixture_Gate_Protocol.txt (never judged from a registered request's result):
+  apply completed UTC / R1 grant listing ID / wait W and earliest permitted UTC / R3 no request in between: [ENTER]
+  AWS only: fixture pre-check and post-check evidence IDs; object existed at both? yes-no: [ENTER]
+Purpose "follow-up" = persistence check after a valid unexpected row; reported separately, never primary.
+Azure: after any valid unexpected Azure row (a prohibited before-state DENY or a prohibited after-state ALLOW), one follow-up invocation is mandatory no earlier than 30 minutes after the apply; the primary row still counts in A and C. AWS: optional.
+Actual workload identity / account-subscription / instance-VM mapping: [ENTER]
+Configuration hash / reviewed plan / active grant export IDs: [ENTER]
+Probe hash / exact VM image / provider lock / tool versions: [ENTER]
+Fixture bytes hash, object version and intended write history: [ENTER]
+Raw stdout / stderr / metadata / remote process status / original SHA-256 IDs: [ENTER]
+AWS SSM status left Pending, InProgress or Delayed: cancel-command output / final get-command-invocation status / evidence IDs (saved in the same capture folder before any rerun or permission change): [ENTER]
+
+CASE ADJUDICATION -- REPEAT THREE TIMES
+Frozen evaluation ID / case_id / operation / exact resource: [ENTER]
+Business expectation / experimental expectation: [ENTER]
+Observed UTC / raw ALLOW-DENY-ERROR / service error detail: [ENTER]
+Identity, request, fixture and process checks / evidence: [ENTER]
+Validity: valid expected / valid unexpected / invalid technical / missing: [ENTER]
+Reason and evidence, without judging validity from target agreement: [ENTER]
+Audit match / candidate count / gap record: [ENTER]
+Primary selected? yes-no / selection rule / existing primary reference: [ENTER]
+
+SELECTION AND REPAIR RULE
+Use the earliest eligible valid observation for each logical key after recorded
+readiness. Preserve valid unfavorable observations; a later favorable attempt must
+not replace one merely to achieve a target. Retain the complete three-case raw
+invocation even if only one row is invalid. Record missing/ERROR observations and
+the specific technical defect; rerun the three-case invocation after a documented
+repair, linking all attempts. Existing valid observations remain in the history.
+Do not combine observations across incompatible identity, configuration, case or
+fixture definitions. An unplanned material change requires a recorded deviation
+and rebaseline of the affected pair. Intended same-byte PUTs and recorded new
+object versions are part of this protocol, not automatic invalidations.
+States are never spliced across a rebuild; an incomplete pair keeps its valid rows and a recorded gap.
+A pair ended by a stop condition after its before capture keeps those valid rows as primary; a repeat on a later deployment is a supplementary repeat, reported separately and never combined with the original pair.
+Split session / pairs moved to a new deployment / record 02 copy: [ENTER]
+Technical defect / correction / approval as modeled student decision: [ENTER]
+Affected evaluation IDs / retained valid results / new attempt IDs: [ENTER]
+Comparability review / any rebaseline and original history reference: [ENTER]
+Final selected attempt per evaluation ID and justification: [ENTER]
+Unresolved issue / next action / reviewer and actual UTC: [ENTER]

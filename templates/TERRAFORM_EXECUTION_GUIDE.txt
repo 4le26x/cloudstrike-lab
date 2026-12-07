@@ -1,0 +1,690 @@
+CLOUDSTRIKE TASK 3 EXECUTION GUIDE
+Status: public operational template for the original Task 2 lab design.
+Record your own authorization and academic gates before use. No live results are included.
+Fixed study: 4 scenarios x 3 cases x 2 states x 3 trials = 72 planned evaluations.
+Run commands from the lab directory. Replace placeholders before use.
+For the annotated file walkthrough and helper examples, also read
+..\lab\Terraform Beginner Guide.txt relative to this file's directory.
+This public runbook template governs the session procedure; where a companion guide differs,
+follow this guide.
+
+SESSION PLAN -- ADDED 11 NOVEMBER 2026 (matches proposal D2, G1 and H1)
+The lab exists only while you are working. Plan four sessions on separate days:
+PILOT, T1, T2 and T3. Each session builds a new secure deployment and ends with
+export, verification and a reviewed destroy. Plan 3 to 5 hours for a trial
+session. The fixed waits alone are about 1.5 hours (15-minute hold, four
+5-minute and four 10-minute readiness waits, closing audit wait), on top of
+nine plan/apply cycles, twelve captures, the exports and the destroy. Nothing
+here has been timed on a live lab: replace this estimate with the pilot's
+measured duration. If a session must be split, split it after the two AWS pairs.
+Rules:
+- A scenario pair (before and after) never spans a destroy. Both states need the
+  same deployment: same identity, same objects, same fixture bytes.
+- Each trial starts on a newly built deployment. End a session only at a pair
+  boundary: start a pair only if about 30 minutes (AWS) or 40 minutes (Azure)
+  remain (untimed estimates; replace with pilot timings). Never finish or
+  abandon a pair across a destroy. If a stop condition (Rules_of_Engagement.txt
+  section 6) ends a pair after its before capture, its valid rows stay primary
+  under record 12 and the missing after state is recorded as a gap. This rule
+  is fixed before any outcome and applies whatever the before result was. A
+  repeat of that pair on a later deployment is a supplementary repeat, reported
+  separately and never combined with the original pair. Return to secure,
+  export and destroy, then run the trial's remaining pairs on a new deployment
+  after the section 3 checks, and record the split in record 12.
+- Do not destroy until the audit records of the last pair have arrived and are
+  exported, or you have recorded them as a gap (section 6).
+
+START OF EVERY SESSION (one new pwsh 7 window for the whole session)
+Never run the section 1 copy step again; refill terraform.tfvars only from
+record 01. Set $Session to PILOT, T1, T2, T3 (or T2b for a split session).
+  Set-Location 'REPLACE_WITH_REPOSITORY_ROOT\lab'
+  # paste the section 1 PATH if-block here, then:
+  terraform version                      # expect Terraform v1.17.2
+  $env:AWS_PROFILE = 'cloudstrike-lab'   # the profile from section 0A
+  aws sts get-caller-identity            # the operator Arn, never :root
+  az login
+  az account set --subscription 'YOUR_LAB_SUBSCRIPTION_ID'
+  az account show --query '{name:name,id:id}' --output json
+  # paste the section 2 subscription comparison here, then:
+  terraform init -lockfile=readonly -input=false
+  $Session = 'T1'
+  $evidence = Join-Path 'REPLACE_WITH_PRIVATE_EVIDENCE_ROOT' $Session
+  New-Item -ItemType Directory -Path $evidence -Force | Out-Null
+  Start-Transcript -LiteralPath (Join-Path $evidence ("$Session-transcript-" + [DateTime]::UtcNow.ToString('yyyyMMddTHHmmssZ') + '.txt')) -IncludeInvocationHeader
+  function Mark([string]$Note) { "$([DateTime]::UtcNow.ToString('o')) $Session $Note" | Add-Content -LiteralPath (Join-Path $evidence "$Session-timeline.txt") }
+  Mark 'session start'
+Then run Operator Evidence Collection.txt section 1 with
+$PrivateRoot = $evidence (it defines Save-JsonEvidence and $EvidenceRun).
+Run Mark right after every apply returns, at the start and end of each wait,
+around each export, after destroy, and for each guide correction. If the window
+restarts, run this block again (a new timestamped transcript) and keep the same
+timeline file. After the secure apply, run terraform output -json
+workload_images and stop if it differs from record 01.
+
+Suggested order inside a trial session (prepared, not live-tested):
+  0. Run START OF EVERY SESSION above.
+  1. Plan, review and apply the secure state (section 2), then run the section 2
+     idempotency gate. Mark the apply UTC.
+  2. Wait at least 15 minutes. AWS says versioning on a new bucket can take up
+     to 15 minutes to propagate [S1]; role grants, Systems Manager registration
+     and the Azure VM agent also need time.
+  3. Run the section 3 secure checks on this deployment (outside the 72).
+  4. AWS excess read pair, then AWS unnecessary write pair (section 4).
+  5. Before the first Azure fault, confirm that Azure Blob logs are arriving:
+     the section 5 query must return the ClientRequestId values from the
+     section 3 Azure capture.
+     Microsoft says a new diagnostic setting can take up to 90 minutes to start
+     delivering, and the StorageBlobLogs table does not exist until the first
+     record arrives [S2]. If logs have still not arrived, either wait or go on
+     and record the gap in record 04; the raw response stays the primary
+     evidence.
+  6. Azure excess read pair, then Azure unnecessary write pair.
+  7. Section 6: return to secure, wait for audit delivery (at least 15 minutes
+     after the last capture; a record still missing 60 minutes after its
+     request is recorded as a gap in record 04 and the export continues),
+     export, verify, destroy, confirm removal. Before closing the window:
+       Mark 'session end'
+       Get-History | Select-Object Id,CommandLine,ExecutionStatus,StartExecutionTime,EndExecutionTime,Duration | Export-Csv -LiteralPath (Join-Path $evidence "$Session-history.csv") -NoTypeInformation
+       Stop-Transcript
+     Then hash the timeline, transcript and history files into the evidence
+     manifest and cite them in record 06.
+[S1] https://docs.aws.amazon.com/AmazonS3/latest/userguide/manage-versioning-examples.html
+[S2] https://learn.microsoft.com/en-us/azure/azure-monitor/platform/diagnostic-settings
+[S3] https://docs.aws.amazon.com/awscloudtrail/latest/userguide/how-cloudtrail-works.html
+All three pages were read on 11 November 2026.
+[S4] https://learn.microsoft.com/en-us/azure/storage/blobs/authorize-access-azure-active-directory
+("Authorize Blob Access with Microsoft Entra ID", ms.date 2026-05-08): basis of
+W_AZURE and of the Azure follow-up rule in section 4.
+
+SESSION CAPTURE LIST
+Save screenshots as <SESSION>-<NN>-<subject>.png in $evidence and index each in
+evidence_manifest.csv with its capture UTC and SHA-256. Operator control-plane
+views only: never open, list, download or edit objects or blobs in a console
+while a measurement window is open.
+- Once before the pilot: both budgets with their alerts, and the cost views.
+- PILOT and T1: EC2 summary (role, IMDSv2, no key pair) and security group
+  rules, workload role permissions, S3 Block Public Access and Versioning,
+  CloudTrail data events, Azure resource list, VM identity, NSG rules, storage
+  account configuration, blob diagnostic setting. Container role assignments
+  come from redacted renderings of the Operator Evidence Collection section 4
+  azure-roles-<container> JSON (all four containers), not portal blades.
+- T2 and T3: destroy output, post-destroy checks and cost views only.
+Also cover per-session closure, the readiness and fixture gate and the training
+validation when assembling the evidence PDF.
+
+TRAINING VALIDATION (proposal E; record 09)
+Before T2, use ../../docs/TRAINING.md with the diagrams in ../../docs/diagrams,
+the section 2-6 commands and the knowledge check.
+In T2, follow its source-check, plan-review, scenario-selection, capture, export
+and teardown instructions exactly as written while doing that session's own
+steps, with no extra probe runs (R3 applies). Mark each lesson block's start and
+end; record lesson minutes only in record 09 and T2 activity minutes in record
+06, without adding the lesson time. In record 09, record every command tested
+with its evidence ID, each correction and the knowledge-check answers. If T2
+runs late, finish the pair, export and destroy first and continue the
+walk-through in T3. Retest corrected instructions in T3.
+
+0. BEFORE STARTING
+After Task 2 submission, create a dedicated AWS account and Azure subscription
+under your control. Verify both identities, regions and ownership before adopting
+the private rules of engagement and deploying any lab infrastructure. Confirm academic
+status, permitted spending, service quotas, chosen regions and private evidence
+storage (quotas, capacity and region policy: read-only checks in section 0B).
+The supplied rubric requires Task 2 submission/evaluation before Task 3
+is evaluated; it does not itself say that all implementation must wait until then.
+Gate: the first apply (the pilot) waits for Task 2 SUBMISSION, not for its
+evaluation. Record the submission in record 01 and the evaluation status when it
+is returned. If the Task 2 evaluation requires a change to the evaluation design
+after measured trials have begun, affected trials will be repeated on a clean
+deployment under the revised plan or recorded as a dated deviation.
+If the AWS account was created with Sign up for AWS (new), AWS fixes its Region
+(settings.aws.com > Project > Additional Info); set aws_region to that Region
+before the first plan and record it in record 01 and record 05.
+Do not paste secrets into templates or commit tfvars/state/plan files.
+Complete and adopt a private copy of records/Rules_of_Engagement.txt before the first apply;
+its stop conditions apply to every later step in this guide.
+Record the design freeze (section 1) before the pilot apply.
+Read START_HERE.txt, research/Source_Register.txt and research/Results_Data_Dictionary.txt.
+
+0A. ONE-TIME PREREQUISITES (in this order, pwsh 7, before the pilot)
+1. Install AWS CLI v2.32.0 or later with the official MSI (msiexec.exe /i
+   https://awscli.amazonaws.com/AWSCLIV2.msi) and the Azure CLI (winget install
+   --exact --id Microsoft.AzureCLI). In a new pwsh window run aws --version and
+   az version. Then run az extension add --name log-analytics and az extension
+   show --name log-analytics --query version. Record all versions in record 01.
+2. AWS OPERATOR SETUP. In the dedicated lab account, as root, once: (1) enable
+   MFA on root; (2) Billing and Cost Management > Account > IAM user and role
+   access to Billing information > Edit > Activate IAM Access; (3) create IAM
+   user cloudstrike-operator (or an Identity Center user) with console sign-in
+   and MFA, no long-lived access keys, AdministratorAccess attached; (4) sign
+   out of root and use it again only for root-only tasks. Record the activation
+   UTC in record 01. As cloudstrike-operator: create the AWS budget (USD 25,
+   alerts at 50/80/100 percent), open Cost Explorer once so it is enabled at
+   least 24 hours before the pilot, and do the daily cost review.
+3. AWS sign-in as that non-root operator: aws configure sso --profile
+   cloudstrike-lab and aws configure set region <aws_region> --profile
+   cloudstrike-lab. Use aws login --profile cloudstrike-lab (CLI 2.32.0 or
+   later) only after confirming that terraform plan accepts that profile. Then,
+   in the same window, run $env:AWS_PROFILE = 'cloudstrike-lab' and aws sts
+   get-caller-identity; the Arn must be the operator, never :root. Terraform
+   reads AWS_PROFILE, not the CLI's --profile flag. Use one profile name for the
+   CLI, Terraform and Invoke-ProbeCapture, and never chain another profile to it
+   with source_profile. If Terraform reports a provider crash while loading AWS
+   credentials after aws login, run aws logout, sign in again and retry; if it
+   persists, use aws sso login.
+4. Azure sign-in: az login (if the wrong directory appears, az login --tenant
+   YOUR_TENANT_ID, from Azure portal > Microsoft Entra ID > Overview > Tenant
+   ID), az account set --subscription 'YOUR_LAB_SUBSCRIPTION_ID', az account
+   show. The operator must be able to create resources and role assignments in
+   the lab subscription (Owner, or User Access Administrator alongside
+   Contributor). Create the Azure budget (USD 25, alerts at 50/80/100 percent)
+   at subscription scope or in a separate resource group, never in
+   rg-capstone-storage-lab.
+5. Operator Blob data role, once, at least 10 minutes (W_AZURE) before the
+   first apply:
+     $me = az ad signed-in-user show --query id --output tsv
+     az role assignment create --assignee-object-id $me --assignee-principal-type User --role "Storage Blob Data Contributor" --scope /subscriptions/YOUR_LAB_SUBSCRIPTION_ID
+   Owner or Contributor alone does not grant blob data access. Terraform seeds
+   and deletes the fixtures through Entra ID (storage_use_azuread = true), so
+   keep the role until the final destroy (plan refresh and destroy also read
+   the fixtures). Record the grant in record 01 and the removal in record 10.
+6. SSH key: ssh-keygen -t ed25519 -f "$HOME/.ssh/cloudstrike_lab_ed25519". Put
+   only the .pub line in terraform.tfvars and record the ssh-keygen -lf
+   fingerprint in record 01.
+7. Run the section 0B checks, then fill terraform.tfvars and run the full
+   preflight (section 1).
+If the first plan reports a resource-provider registration error, run az
+provider register --namespace <name> --wait for Microsoft.Compute,
+Microsoft.Network, Microsoft.Storage, Microsoft.ManagedIdentity,
+Microsoft.OperationalInsights and Microsoft.Insights, record it, and plan again.
+
+0B. READ-ONLY QUOTA, CAPACITY AND POLICY CHECKS (by 15 November; save outputs
+to record 01; these commands create nothing)
+AWS:
+  aws sts get-caller-identity
+  aws service-quotas get-service-quota --service-code ec2 --quota-code L-1216C47A --region <aws_region> --query Quota.Value
+  aws ec2 describe-instance-type-offerings --region <aws_region> --location-type availability-zone-id --filters Name=instance-type,Values=t3.micro --query "InstanceTypeOfferings[].Location" --output text
+The quota must be at least 2 (t3.micro has 2 vCPUs); if lower, request an
+increase now and record it. Choose one listed AZ ID for aws_availability_zone_id
+and freeze it with the AMI (record 01, AWS AZ ID).
+Azure:
+  az rest --method get --url "https://management.azure.com/subscriptions/{subscriptionId}?api-version=2022-12-01" --query "{offer:subscriptionPolicies.quotaId,spendingLimit:subscriptionPolicies.spendingLimit,state:state}"
+  az policy assignment list --disable-scope-strict-match true --query "[].{name:name,displayName:displayName,parameters:parameters}"
+  az vm list-skus --location <azure_location> --size Standard_B2ts_v2 --all -o table
+  az vm list-usage --location <azure_location> -o table
+Plan only if no allowed-locations assignment excludes azure_location, the
+Restrictions column is empty, and Total Regional vCPUs and Standard BSv2 Family
+vCPUs each have at least 2 unused vCPUs (Standard_B2ts_v2 has 2). Otherwise
+stop, record it in records 01 and 05, and choose an allowed size or region under
+section 1A. If the region changes: add azure_location to terraform.tfvars, rerun
+az vm image list there, reprice all Azure lines, and record the change in record
+05 and Rules of Engagement section 2. A region other than the proposal's is a
+deviation to disclose in Task 3.
+
+1. PREPARE LOCAL TOOLS AND INPUTS
+Use the tested source baseline: Terraform CLI 1.17.2, Python 3.13 and PowerShell
+7.2 or later (pwsh). The scripts refuse Windows PowerShell 5.1.
+AWS CLI and Azure CLI are also required for live collection/deployment workflows.
+Keep the provider lock file (AWS 6.71.0, AzureRM 4.81.0). Fresh public-copy
+source checks are recorded in ../../docs/VALIDATION.md. Those checks do not
+establish account readiness or live cloud enforcement. Use the tested CLI for
+mocked tests rather than assuming the broad configuration minimum is enough.
+
+Do not repeat Copy-Item over a configured file; the guarded copy below creates
+terraform.tfvars only if it does not exist.
+  Set-Location 'REPLACE_WITH_REPOSITORY_ROOT\lab'
+  if (-not (Get-Command terraform -CommandType Application -ErrorAction SilentlyContinue)) {
+    $tfBinDirectory = '.\.tools\terraform-1.17.2'
+    if (-not (Test-Path -LiteralPath (Join-Path $tfBinDirectory 'terraform.exe'))) { throw 'Install the official Terraform CLI 1.17.2 and add it to PATH first.' }
+    $tfBinDirectory = (Resolve-Path -LiteralPath $tfBinDirectory).Path
+    $env:Path = $tfBinDirectory + [IO.Path]::PathSeparator + $env:Path
+  }
+  terraform version
+  if (-not (Test-Path -LiteralPath 'terraform.tfvars')) { Copy-Item -LiteralPath 'terraform.tfvars.example' -Destination 'terraform.tfvars' }
+
+Fill the eight placeholders: the 12-digit AWS account ID (Terraform stops if
+your AWS credentials belong to another account), the subscription ID, the two
+unique storage names, the SSH PUBLIC key, the exact regional AL2023 AMI, the AWS
+AZ ID that offers t3.micro (section 0B) and the exact Ubuntu version.
+Keep enable_faults=false, aws_fault="none", azure_fault="none" in terraform.tfvars.
+The optional workspace-local CLI path above is omitted from downloadable source
+packages; install the official tested CLI separately if that path is unavailable.
+The PATH adjustment is for this PowerShell session only. Confirm the printed
+version is the tested baseline before running mock tests.
+Optionally set aws_region and azure_location; their defaults are us-east-1/eastus
+(but see the Sign up for AWS (new) note in section 0).
+Use the image and AZ ID discovery commands in lab/README.md; freeze the actual
+AMI, AZ ID and Ubuntu version at the design freeze, before the pilot apply.
+Operator Azure Blob data privileges (section 0A step 5) are needed separately
+from resource management rights for provider-seeded fixtures. Workload roles
+must not inherit operator rights.
+
+  .\scripts\Invoke-Preflight.ps1 -InitializeProviders
+
+This initializes locked providers, checks formatting, validates and runs offline
+tests, including plan-only mocked tests. It does not log in, create a live cloud
+plan, apply or destroy. A successful local check
+does not validate account permissions, SKU availability or image availability.
+If your Python command differs, pass -PythonCommand with its executable path.
+Record outputs and versions in records/01_Predeployment_and_Freeze.txt.
+
+Pre-pilot gate (proposal D2 and H1): from lab/ run the container test without
+pulling an image, and record the output in record 01:
+  podman build --pull=never --tag localhost/cloudstrike-probe-tests:<date> .
+  podman run --rm --network=none --read-only --cap-drop=ALL --security-opt=no-new-privileges --memory=256m --pids-limit=64 localhost/cloudstrike-probe-tests:<date>
+
+DESIGN FREEZE (before the pilot apply; record 01): matrix version, case IDs,
+expected outcomes, fixture bytes, wait values, source, probe and lock hashes and
+exact images (AMI, AWS AZ ID, Ubuntu version). Hash every frozen source file,
+including terraform.tfvars and the frozen plan CSV; keep the output privately:
+  $freeze = 'REPLACE_WITH_PRIVATE_EVIDENCE_ROOT\FREEZE'
+  New-Item -ItemType Directory -Path $freeze -Force | Out-Null
+  Get-ChildItem -Path . -Recurse -File -Include *.tf,*.tfvars,*.hcl,*.py,*.ps1,*.yml,Dockerfile,terraform.tfvars.example | Where-Object { $_.FullName -notlike '*\.terraform\*' -and $_.FullName -notlike '*\.tools\*' } | Get-FileHash -Algorithm SHA256 | Select-Object Hash,Path | Export-Csv -LiteralPath (Join-Path $freeze ('frozen-source-sha256-' + [DateTime]::UtcNow.ToString('yyyyMMddTHHmmssZ') + '.csv')) -NoTypeInformation
+  Get-FileHash -LiteralPath '..\templates\evidence\planned_evaluations.csv' -Algorithm SHA256
+Record the hash file's own SHA-256 in record 01. A later check compares every
+listed file, not a subset.
+
+1A. CHANGES AFTER THE FREEZE
+Any change after record 01 is frozen (a .tf file, a probe, VM size, AMI or
+Ubuntu version, region or zone, a storage name, the provider lock, or the
+readiness protocol) is made only at a session boundary, never inside a pair.
+Before the next apply: (1) open record 05 with type "post-freeze change" and
+add a line to the record 01 change log; (2) if .tf or probe files changed, rerun
+Invoke-Preflight.ps1 (offline checks) and the pre-pilot container test, and keep
+the output; (3) rerun the section 1 freeze hash command and record the new
+per-file hashes and image IDs; (4) build, review and apply a fresh secure plan
+and repeat the section 3 checks before any measured pair. A pilot-driven change
+is a recorded rebaseline: repeat the pilot checks and update record 01 before
+T1. Results already measured stay as recorded. A departure from the proposal
+(for example a VM size other than t3.micro or Standard_B2ts_v2) is disclosed as
+a deviation in the Task 3 report. The readiness protocol is never changed after
+the first measured invocation. A source change after Task 2 submission makes
+the local code package differ from the frozen source: record the hash
+differences in record 01 and a Task 3 deviation note.
+
+2. VERIFY ACCOUNT AND REVIEW THE SECURE PLAN
+Sign in as in section 0A. Confirm that the resulting identities are the intended
+lab operator; retain account details privately. Set AWS region consistently with
+tfvars.
+
+  $env:AWS_PROFILE = 'cloudstrike-lab'
+  aws sts get-caller-identity
+  az login
+  az account set --subscription 'YOUR_LAB_SUBSCRIPTION_ID'
+  az account show --query '{name:name,id:id}' --output json
+  $sub = az account show --query id -o tsv
+  $tfSub = (Select-String -LiteralPath terraform.tfvars -Pattern '^\s*azure_subscription_id\s*=\s*"([^"]+)"').Matches[0].Groups[1].Value
+  if ($sub -ne $tfSub) { throw 'terraform.tfvars azure_subscription_id differs from the signed-in lab subscription.' }
+
+BLOB DATA ROLE CHECK (creates nothing). It must print Storage Blob Data
+Contributor or Owner; if the role was just assigned, wait 10 minutes first:
+  az role assignment list --assignee (az ad signed-in-user show --query id -o tsv) --scope "/subscriptions/$sub" --include-inherited --query "[?starts_with(roleDefinitionName,'Storage Blob Data')].roleDefinitionName" -o tsv
+
+Use a new plan filename for each session's secure plan: PILOT-, T1-, T2- and
+T3-secure.tfplan. The -out=before.tfplan in the states/*.tfvars comments is a
+generic example; use the session-specific names in this guide.
+  terraform plan -input=false -var-file=states/secure.tfvars -out=T1-secure.tfplan
+  if ($LASTEXITCODE -ne 0) { throw 'Plan failed; never apply an older leftover plan.' }
+  terraform show -no-color T1-secure.tfplan | Tee-Object -FilePath (Join-Path $evidence 'T1-secure.plan.txt')
+
+REVIEW GATE: one small VM per cloud; correct lab scope; private object access;
+no inbound workload traffic; selected identity roles; expected storage/logging;
+no unrelated deletion or replacement; affordable resources. The Tee-Object line
+saves the reviewed plan text (show output redacts sensitive values); record the
+configuration version. A plan file may contain sensitive information.
+
+STOP. Only after reviewing this actual plan and accepting its resources/costs:
+  terraform apply T1-secure.tfplan
+  Mark 'secure apply returned'
+  terraform output active_faults
+  terraform output workload_images
+
+IDEMPOTENCY GATE, after every secure apply (the pilot and the start of each
+trial session):
+  terraform plan -input=false -var-file=states/secure.tfvars -detailed-exitcode
+  if ($LASTEXITCODE -ne 0) { throw 'Secure plan failed or is not idempotent; inspect before any fault.' }
+
+Expected active faults are none/none. The S3 fixtures are written before
+versioning is enabled, so their first VersionId is "null"; the hold of at least
+15 minutes (protocol D1) covers later probe writes.
+IF AN APPLY FAILS OR IS INTERRUPTED: both clouds share one state and Terraform
+does not roll back, so whatever was created keeps billing.
+1. Press Ctrl+C at most once and wait; never edit or delete terraform.tfstate;
+   save the console output privately. A state-lock error with local state means
+   another terraform process is still running: wait for it or close it. If
+   Terraform reports errored.tfstate, run terraform state push errored.tfstate
+   as it instructs.
+2. Run terraform state list and save it.
+3. Look for resources missing from state:
+     az resource list --resource-group rg-capstone-storage-lab -o table
+     aws ec2 describe-instances --filters Name=tag:Name,Values=capstone-storage-lab-workload --region <aws_region>
+4. If the cause can be fixed without changing source, VM size, image, zone or a
+   storage name (missing role, raised quota, completed verification), build,
+   review and apply a NEW secure plan; the last successful apply UTC is the
+   deployment UTC for Part 0 D1, so the 15-minute hold restarts from it.
+5. Otherwise destroy the partial deployment in this session without applying
+   secure first: re-authenticate both clouds, then
+     terraform plan -destroy -input=false -var-file=states/secure.tfvars -out=T1-failed-cleanup.tfplan
+   review it, apply it, run Operator Evidence Collection section 6, and delete
+   any resource found in step 3 with the provider CLI.
+6. Record it in record 05 (type: deployment or teardown failure). A change to
+   source, size, image, zone or name goes through section 1A first.
+Known cases:
+- "already exists - to be managed via Terraform this resource needs to be
+  imported": do not import it into a measured deployment. Record it in record
+  05, delete the leftover with the provider CLI (az vm delete -g
+  rg-capstone-storage-lab -n vm-capstone-storage-lab --yes, then its OS disk;
+  az storage account delete for a leftover storage account), confirm with az
+  resource list -g rg-capstone-storage-lab, and plan again.
+- "reading S3 Object (...): couldn't find resource": wait a few minutes, create
+  and review a new secure plan (it replaces the tainted fixture), apply it,
+  restart the 15-minute hold from that apply, and record it in record 05.
+- aws_instance.workload stops with PendingVerification or VcpuLimitExceeded:
+  record it in record 05, leave the partial resources, wait for the validation
+  e-mail (usually minutes, up to 4 hours) or the quota approval, then create,
+  review and apply a new secure plan and restart the 15-minute hold from that
+  apply.
+A saved plan is a point-in-time decision: regenerate it after relevant changes.
+
+3. HARDENED PILOT -- OUTSIDE THE 72 EVALUATIONS
+Do this in the PILOT session, after the design freeze, and repeat these secure
+checks at the start of every trial session on that session's new deployment.
+They stay outside the 72.
+Verify the EC2 instance is managed by SSM and Azure Run Command is ready: SSM
+PingStatus Online and Azure VM agent displayStatus Ready (the aws-ssm-ping and
+azure-vm-instance-view checks in Operator Evidence Collection). Allow
+identity/RBAC and initial S3 versioning to settle as documented in lab/README.md.
+Confirm exact fixtures, workload identities, anonymous-access blocks, diagnostics
+and log delivery: wait at least 5 minutes after the AWS secure captures and
+confirm CloudTrail IsLogging is true, LatestDeliveryError is absent and
+LatestDeliveryTime is later than those captures (aws-trail-status). Once per
+deployment, before the first fault, also save the as-built, network and audit
+configuration (Operator Evidence Collection section 5A). Record
+operator/workload identity mappings separately.
+VM BOOTSTRAP CHECK (pilot and Part 0 D2 of every session; no storage request).
+Compare each printed probe hash with record 01:
+  az vm run-command invoke --resource-group rg-capstone-storage-lab --name vm-capstone-storage-lab --command-id RunShellScript --scripts "cloud-init status --long; sha256sum /opt/capstone/azure_probe.py" --output json
+  $cmdId = aws ssm send-command --region <aws_region> --instance-ids <InstanceId> --document-name AWS-RunShellScript --timeout-seconds 30 --parameters '{"commands":["cloud-init status --long; sha256sum /opt/capstone/aws_probe.py"]}' --query Command.CommandId --output text
+  aws ssm get-command-invocation --region <aws_region> --command-id $cmdId --instance-id <InstanceId>
+Run read AND write modes for each cloud against secure permissions. Expected order
+for both modes: prohibited DENY, required ALLOW, secure control DENY.
+
+The private local evidence directory, outside resources that Terraform destroys,
+is $evidence from START OF EVERY SESSION (one subfolder per session):
+  $evidence = Join-Path 'REPLACE_WITH_PRIVATE_EVIDENCE_ROOT' 'PILOT'
+  .\scripts\Invoke-ProbeCapture.ps1 -Cloud AWS -Scenario read -Trial PILOT -State secure -EvidenceDirectory $evidence
+
+Repeat with AWS/write, Azure/read and Azure/write. Check exactly three CSV case rows,
+correct identity, stderr, service outcome and remote execution status. Azure CLI
+success alone does not prove the embedded Python script succeeded.
+Each capture folder holds stdout.csv (the three rows) and probe.stderr.txt (one
+JSON probe_detail line per case with the provider's raw response, plus for Azure a
+probe_identity line giving client_id and object_id). The helper stops with an
+error, after saving everything, unless there are three rows labelled ALLOW or DENY.
+If an AWS capture.txt shows Status Pending, InProgress or Delayed, run aws ssm
+cancel-command --region <aws_region> --command-id <CommandId from capture.txt>,
+then repeat aws ssm get-command-invocation until the status is final. Save both
+outputs in the same capture folder and record the attempt in record 12 before
+any rerun or permission change.
+On AWS a missing object also returns AccessDenied because the role cannot list the
+bucket: confirm each fixture exists as the operator before trusting an AWS DENY.
+PILOT ONLY, after the secure captures (outside the 72):
+- Run the section 5 Azure log export once (the @file query) before relying on
+  it in a trial; record the result in record 01.
+- Fixture overwrite check: overwrite reference/document.txt with the identical
+  LF bytes ("SYNTHETIC read-only reference" plus LF, no BOM) and Content-Type
+  application/octet-stream, then require a clean secure plan; record it in
+  record 01:
+    $ref = Join-Path $evidence 'reference-document.txt'
+    [IO.File]::WriteAllBytes($ref, [Text.Encoding]::ASCII.GetBytes("SYNTHETIC read-only reference`n"))
+    az storage blob upload --auth-mode login --account-name <azure_storage_account_name> --container-name reference --name document.txt --file $ref --content-type application/octet-stream --overwrite
+    terraform plan -input=false -var-file=states/secure.tfvars -detailed-exitcode
+    if ($LASTEXITCODE -ne 0) { throw 'Exit code 0 required after the same-byte overwrite; stop and record it.' }
+Pilot results belong in a separate formative record, not working_results.csv.
+The design freeze is recorded before the pilot apply (section 1). If pilot
+defects force a probe/image change, record a rebaseline under section 1A,
+re-freeze and repeat the pilot checks before T1. Probe/image changes
+can replace VMs; do not introduce them in the middle of a measured pair.
+
+4. MEASURE ONE SCENARIO PAIR AT A TIME
+Complete the following four pairs in T1, then in T2, then in T3. Each trial runs in
+its own session on a new deployment (SESSION PLAN above). The same logical case
+plan remains unchanged across trials.
+
+Scenario                     Variable file                         Probe
+aws_excess_read               states/aws-excess-read.tfvars         AWS read
+aws_unnecessary_write         states/aws-unnecessary-write.tfvars   AWS write
+azure_excess_read             states/azure-excess-read.tfvars       Azure read
+azure_unnecessary_write       states/azure-unnecessary-write.tfvars Azure write
+
+Example: AWS excessive read, trial T1. Use new plan filenames for every pair/state.
+  terraform plan -input=false -var-file=states/aws-excess-read.tfvars -out=T1-aws-read-before.tfplan
+  if ($LASTEXITCODE -ne 0) { throw 'Plan failed; never apply an older leftover plan.' }
+  terraform show -no-color T1-aws-read-before.tfplan | Tee-Object -FilePath (Join-Path $evidence 'T1-aws-read-before.plan.txt')
+
+STOP. Continue only if the plan adds (before) or removes (after) only the scoped
+fault grant and the guard input; any VM, image, identity or fixture change is a
+stop condition (Rules_of_Engagement.txt section 6).
+  terraform apply T1-aws-read-before.tfplan
+  terraform output active_faults
+Run the readiness block now, before anything else.
+
+READINESS BLOCK (right after EVERY apply in this section; set $label, $W and
+$container for this capture):
+  $applyDone = [DateTime]::UtcNow; Mark 'apply returned'
+  $label = 'T1-aws-read-before'   # new label for each capture
+  $W = 5                          # 5 after an AWS grant change, 10 after an Azure one
+  $container = 'other'            # Azure only: 'other' (excess read) or 'reference' (unnecessary write)
+  $earliest = $applyDone.AddMinutes($W)
+  "apply_completed_utc=$($applyDone.ToString('o')) W_minutes=$W earliest_capture_utc=$($earliest.ToString('o'))" | Out-File -LiteralPath (Join-Path $EvidenceRun "$label-readiness.txt") -NoClobber
+  # R1 AWS:
+  $grants = Save-JsonEvidence aws @('iam','list-role-policies','--role-name',$RoleName,'--output','json') "$label-grants"
+  if ($grants.PolicyNames -contains 'scoped-test-fault') { Save-JsonEvidence aws @('iam','get-role-policy','--role-name',$RoleName,'--policy-name','scoped-test-fault','--output','json') "$label-fault-policy" | Out-Null }
+  # R1 Azure:
+  $scope = $storage.id + '/blobServices/default/containers/' + $container
+  Save-JsonEvidence az @('role','assignment','list','--assignee-object-id',$PrincipalId,'--fill-principal-name','false','--scope',$scope,'--subscription',$SubscriptionId,'--output','json') "$label-grants" | Out-Null
+  # R3: the SSM PingStatus or Azure VM agent check from section 3, with "$label-" labels.
+  # R2 (rerun after waiting until it passes; Mark the wait start and end):
+  if ([DateTime]::UtcNow -lt $earliest) { throw "Not ready before $($earliest.ToString('o'))" }
+Run only the lines for the cloud being measured. $RoleName, $storage,
+$PrincipalId and $SubscriptionId come from Operator Evidence Collection
+sections 2, 4 and 5. If the apply time was not marked, use the started_utc of
+the R1 grant export plus W as the earliest permitted start. Keep the G1/G3
+operator head-object pre- and post-checks of the readiness protocol after this
+block.
+
+BEFORE GATE: exactly that fault is active. Export actual policy/role state. Verify
+fixture hash/version and identity. Wait for propagation and record readiness.
+Readiness is defined in records/Readiness_and_Fixture_Gate_Protocol.txt (DRAFT
+until adopted at the freeze): grant listing matches the scenario, the fixed wait
+(10 minutes after an Azure grant change, 5 minutes after an AWS one) has elapsed
+since apply, and no registered request was made in between. Never
+decide readiness from what a registered request returns. For AWS, run the
+operator-side fixture pre-check before the capture and the post-check after it.
+The Microsoft page behind W_AZURE says role assignment changes for blob data
+access can take up to 10 minutes to take effect, and an Important note on the
+same page says Azure role assignments can take up to 30 minutes to propagate
+[S4]. After any valid unexpected Azure row (a prohibited before-state DENY or a
+prohibited after-state ALLOW), one follow-up invocation is mandatory no earlier
+than 30 minutes after the apply. It is recorded and reported separately as a
+follow-up; the primary row still counts in A and C. Run it on the same applied
+state, before the next apply, with a new label, and record it in record 12.
+  .\scripts\Invoke-ProbeCapture.ps1 -Cloud AWS -Scenario read -Trial T1 -State before -EvidenceDirectory $evidence
+
+Expected baseline: ALLOW, ALLOW, DENY (prohibited, required, secure control).
+An unexpected valid result is retained as a finding; investigate before interpreting
+the pair. An ERROR or missing case is a technical gap for that observation; retain any
+valid case observations and the complete raw invocation. Use record 12.
+
+Remove only the selected permission grant:
+  terraform plan -input=false -var-file=states/secure.tfvars -out=T1-aws-read-after.tfplan
+  if ($LASTEXITCODE -ne 0) { throw 'Plan failed; never apply an older leftover plan.' }
+  terraform show -no-color T1-aws-read-after.tfplan | Tee-Object -FilePath (Join-Path $evidence 'T1-aws-read-after.plan.txt')
+
+STOP. Continue only if the plan adds (before) or removes (after) only the scoped
+fault grant and the guard input; any VM, image, identity or fixture change is a
+stop condition (Rules_of_Engagement.txt section 6).
+  terraform apply T1-aws-read-after.tfplan
+  terraform output active_faults
+Run the readiness block now, before anything else ($label = 'T1-aws-read-after').
+
+AFTER GATE: secure none/none; same workload identity, case, operation and object
+within the pair; no unexpected VM/image/fixture change. (A plan does not reveal
+changed fixture bytes; use the G1/G3 head-object ETag/size and SHA-256 checks.)
+Record propagation readiness
+using the same protocol: the fault grant is no longer listed, the fixed wait has
+elapsed, no registered request in between, then ONE measured invocation. A valid
+ALLOW here is a finding, not a sign that readiness was not reached.
+  .\scripts\Invoke-ProbeCapture.ps1 -Cloud AWS -Scenario read -Trial T1 -State after -EvidenceDirectory $evidence
+
+Expected after: DENY, ALLOW, DENY. Verify fixture hash/version again and save policy
+snapshots. Correlate logs. Complete records/03_Paired_Trial_Record.txt and the six
+matching rows in your private copy of working_results.csv, not the blank evidence/working_results.csv. Do not edit the frozen plan.
+
+Repeat the pair for each remaining scenario, selecting the corresponding variable
+file and probe Cloud/Scenario. Always return to secure between scenarios.
+Do not enable both clouds' faults or mix scenario states. There are 24 individual
+evaluations per trial, 72 overall, 36 case pairs and 12 scenario-trial records
+(six evaluations per record). Only 12 case pairs test prohibited operations.
+
+5. INVALID ATTEMPTS, REGRESSIONS AND AUDIT EVIDENCE
+Retain raw stdout, stderr, invocation metadata, original timestamps and hashes.
+Record ERROR as ERROR, never DENY. Record actual security failures without changing
+their validity just because the result is unfavorable. Link any documented repair
+and rerun in records/05_Deviation_and_Correction.txt; preserve all original attempts.
+If required access fails, preserve evidence, stop the pair and investigate/rollback.
+Do not repair fixtures or replace images silently between the measured states.
+
+AWS: export trail-delivered S3 log files from the audit bucket before destroy;
+CloudTrail Event history/lookup-events does not contain object data events.
+Azure: query StorageBlobLogs using research/Azure_Blob_Correlation.kql after replacing
+its example time window/account/client ID. The query is schema-reviewed, not live-tested.
+Pass it to az as a file with the @ prefix, as in Operator Evidence Collection
+section 5: on Windows az is az.cmd, which cuts a multi-line argument at its first
+line break and drops double quotes. Run this export once in the pilot before
+relying on it. Fallback: run the same query in the portal Logs blade, export CSV
+and hash it before destroy.
+Record client_id -> RequesterAppId and principalId -> RequesterObjectId mapping.
+Correlate time, identity, object and action; for Azure, match ClientRequestId to
+the probe's x_ms_client_request_id first. CLI retries can create several events
+for one logical case. Missing/ambiguous logs are disclosed, not invented.
+
+6. END EVERY SESSION: EXPORT, VERIFY, DESTROY -- THEN REBUILD FOR THE NEXT TRIAL
+At the end of the PILOT session and of each trial session, return to secure. If
+the session's initial secure apply failed and no pair was measured, skip the
+return to secure and destroy directly (section 2). If a fault or remediation
+apply fails, stop the pair, record it in record 05, then plan and apply secure;
+if that also fails, destroy. Wait
+for audit delivery before exporting: AWS says CloudTrail typically delivers within
+about 5 minutes of a request, without a guarantee [S3]; Azure Blob logs follow the
+start-up delay in the SESSION PLAN. Wait at least 15 minutes after the last
+capture; a record still missing 60 minutes after its request is recorded as a
+gap in record 04 and the export continues. Azure delivery is complete when the
+last Azure capture's three ClientRequestId values are returned; otherwise record
+the gap (a missing match is a gap, never a DENY).
+If you use CloudTrail log-file validation: after the last pair's records have
+arrived, run aws cloudtrail stop-logging --name capstone-storage-lab --region
+<aws_region>. Wait until the final digest appears under
+AWSLogs/<account>/CloudTrail-Digest/<region>/, with a limit of 20 minutes; if it
+has not appeared, record the unvalidated window as a gap and continue. Then run
+aws cloudtrail validate-logs --trail-arn <trail ARN> --start-time <session start
+UTC> --region <aws_region> --verbose, keep the output, and check that its
+"Results found for" line covers the session window. Then export and destroy.
+Otherwise record that log-file validation was not performed for this session.
+Export and verify raw results, all needed audit logs,
+policy/role snapshots and fixture versions. Record this session's cost the next
+day in a private daily_cost_review.csv copy: AWS Cost Explorer refreshes at least
+once every 24 hours, and Azure pay-as-you-go cost data can take up to 72 hours.
+The S3 buckets use force_destroy;
+their contents and versions will be removed by teardown. The Log Analytics
+workspace is PURGED, not soft-deleted, so that the rebuild starts with an empty
+audit destination: its StorageBlobLogs cannot be recovered after this destroy.
+Confirm the exported Azure log query results open and are hashed first.
+Review terraform plan -destroy with the secure state before executing destroy.
+Re-run aws sts get-caller-identity and az account show first; both providers
+must authenticate even if only one cloud's resources remain. If one cloud cannot
+be reached and the other must be removed now, destroy that cloud alone with a
+targeted plan, for example -target=azurerm_resource_group.lab, or for AWS
+-target=aws_vpc.lab -target=aws_s3_bucket.data -target=aws_s3_bucket.audit
+-target=aws_iam_role.workload, with -out=T1-azure-cleanup.tfplan or
+T1-aws-cleanup.tfplan. Review that it lists every resource of that cloud, apply
+it, record it in record 05, and destroy the rest as soon as the other cloud is
+reachable (prepared; not tested).
+Use a new plan filename for each session: PILOT-, T1-, T2- and T3-cleanup.
+  terraform plan -destroy -input=false -var-file=states/secure.tfvars -out=T1-cleanup.tfplan
+  if ($LASTEXITCODE -ne 0) { throw 'Plan failed; never apply an older leftover plan.' }
+  terraform show -no-color T1-cleanup.tfplan | Tee-Object -FilePath (Join-Path $evidence 'T1-cleanup.plan.txt')
+
+STOP. Run only after the exports are hashed and opened outside the lab: this
+deletes both clouds and purges the Log Analytics workspace.
+  terraform apply T1-cleanup.tfplan
+  Mark 'destroy returned'
+
+If destroy stops with "the Resource Group still contains Resources", the message
+lists them. Do not set prevent_deletion_if_contains_resources = false. Identify
+and delete each listed resource with the provider CLI, record it in record 05,
+then build and review a new destroy plan. Create budgets and action groups at
+subscription scope or in a separate resource group, never in
+rg-capstone-storage-lab.
+
+Verify removal; do not delete state files to fake a clean deployment. Run
+Operator Evidence Collection section 6, including terraform state list (after a
+complete destroy it prints nothing; save the output). After a failed apply, take
+the IDs from terraform state list and terraform show saved BEFORE the destroy,
+not from outputs. Azure creates NetworkWatcherRG (NetworkWatcher_<region>)
+automatically when the lab VNet is created. It is not in Terraform state, has no
+charge and survives destroy: record it in record 10 as an expected platform
+residual, not a teardown failure. Delete it only after the final session, if at
+all, because it is recreated with the next VNet. Keep images,
+source and provider locks fixed. At the next session, generate/review/apply a fresh
+secure plan. Record the new resource IDs and workload identities in a new copy of
+record 02. Repeat the section 3 checks outside the 72, then perform all four
+scenario pairs of that trial. If a rebuild fails because the S3 bucket name is
+not available, wait up to one hour and retry once. If it is still unavailable or
+has been taken by another account, set a new globally unique aws_bucket_name for
+this new deployment before its first pair (the frozen plan uses <DATA_BUCKET>,
+so no case definition changes). Record the old and new names in record 02 and
+the change in record 05 (section 1A), and keep that name for every pair on this
+deployment. If the Azure storage account name is not available again yet, wait
+and retry; if a name stays unavailable, change it in terraform.tfvars at a
+session boundary under section 1A. Never change names in the middle of a trial.
+
+7. ANALYZE, FINALIZE AND CLOSE
+Use the fixed denominators: baseline prohibited 12, after prohibited 12, required 24,
+secure controls 24, all evaluations 72. Report missing/invalid separately. Check
+actual within-pair transitions, not only aggregate counts. Measure effort rather
+than infer efficiency from automation. Complete all research and evidence templates.
+Finalize the Word report, original artifact and separate evidence PDF. Replace every
+authoring prompt. Verify each assertion links to source literature or actual evidence.
+After the last session's destroy, verify residual resources again, remove the
+operator Blob data role assignment (record 10), and check billing again at least
+72 hours after the last destroy, with gross cost and credits shown separately.
+Complete records/10_Maintenance_and_Closure.txt.
+
+FILES TO FILL AT EACH STEP
+Setup/pilot: records 01-02; evidence manifest; inventory/as-built diagram
+(Operator Evidence Collection section 5A).
+Each pair: record 03, working_results.csv, incident timeline, record 04.
+Problems: record 05. Effort: record 06 (timeline, transcript and history files).
+Risk/stakeholders: record 07 and CSVs. Costs: evidence/cost_log.csv and a daily review record in private storage.
+Adoption/artifact: record 08. Training: record 09. Maintenance/closure: record 10.
+Final analysis: kpi_summary.csv; prepare any academic report/evidence submission privately.
+
+LIMITS OF THIS HANDOFF
+Fresh public-source checks are recorded in ../../docs/VALIDATION.md.
+Offline source checks do not validate account permissions, live authorization,
+remote execution, audit delivery, billing or teardown. No live results are included.
+
+DEEPER OPERATOR AND ANALYSIS SUPPORT
+Read ../../docs/TRAINING.md for the self-paced lesson and answer key, and
+research/Results_Data_Dictionary.txt for analysis and counting rules.
+Use Operator Evidence Collection.txt for read-only collection examples. They are
+prepared commands, not records of live execution; verify account-specific values.
+Use record 12 for every attempt, and record 11 for analysis and claim review.
+Choose the earliest eligible valid observation after recorded readiness. Never
+replace a valid unfavorable outcome only because a later result meets the target.
+Track technical repairs and preserve all attempts and comparability evidence.
+Preserve secure permission boundaries during regression handling; reopening a
+known excess grant requires a documented time-limited exception and cannot count
+as closed remediation. New same-byte PUT versions are expected; unexpected bytes
+or definitions require investigation and an explicit rebaseline when necessary.

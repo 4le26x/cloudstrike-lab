@@ -1,0 +1,14 @@
+EFFORT AND EFFICIENCY
+One record per activity. Do not mix active work with unattended waiting.
+Activity ID / operator / trial / scenario: [ENTER]
+Activity: deployment, fault change, collection, remediation, rerun, teardown [ENTER]
+Start UTC / end UTC / elapsed minutes: [ENTER]
+Hands-on minutes / unattended propagation or delivery minutes: [ENTER]
+Rework minutes / failed attempts / cause: [ENTER]
+Automation performed / manual steps retained: [ENTER]
+Evidence IDs (session timeline, transcript and command history files, or contemporaneous notes): [ENTER]
+Pilot manual-baseline decision (yes: time one manual console review and the scripted exports of the same items in the pilot, outside the 72; no: NOT MEASURED, absolute durations only): [ENTER]
+Comparable baseline method, workload, operator and observed duration: [ENTER or NOT MEASURED]
+Comparison limitations: [ENTER]
+Savings, only with a valid measured comparison: (baseline - automated) / baseline x 100.
+Report separate absolute durations if no fair baseline exists. Do not invent manual effort.

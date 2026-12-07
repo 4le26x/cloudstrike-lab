@@ -1,0 +1,27 @@
+FIXTURE AND IDENTITY RECORD
+Duplicate this record for each fixture and trial. Record versions as well as hashes.
+Trial / scenario / phase / UTC / operator: [ENTER]
+Provider / bucket or account / container or key: [ENTER]
+Expected fixture bytes reference: lab/aws.tf or lab/azure.tf [ENTER line/version]
+Expected SHA-256: [ENTER]
+Observed downloaded SHA-256 before / after baseline / after remediation: [ENTER]
+S3 VersionId or Azure blob version ID at those three points: [ENTER]
+S3 fixtures are written before versioning is enabled, so a seeded object's first VersionId is "null"; later writes add new IDs.
+If an apply fails with 'reading S3 Object (...): couldn't find resource': wait, re-plan, apply, restart the hold of at least 15 minutes and record it in record 05.
+ETag if available (not a substitute for SHA-256): [ENTER]
+Operator download command / evidence IDs: [ENTER]
+Any difference / fixture repair / validity decision: [ENTER]
+
+IDENTITY MAPPING
+AWS probe STS assumed-role ARN / IAM role ARN / instance ID: [ENTER]
+Azure probe client_id / VM managed-identity principalId (object ID): [ENTER]
+Azure resource ID / tenant ID retained privately: [ENTER]
+Azure audit RequesterAppId / RequesterObjectId mapping evidence: [ENTER]
+Same identity within the pair verified by: [ENTER]
+This deployment (PILOT, T1, T2 or T3): apply UTC, new identity IDs and inventory (Operator Evidence Collection section 5A files): [ENTER]
+Secure idempotency gate after this deployment's secure apply (plan -detailed-exitcode exit code 0) / evidence ID: [ENTER]
+VM-side check before any pair: cloud-init status and /opt/capstone probe SHA-256 on each VM equal record 01? / evidence IDs: [ENTER]
+Note: the Azure probe's CSV identity column is client_id, not principalId. Its
+probe_identity line in probe.stderr.txt gives both client_id and object_id
+(principalId, from the token's oid claim). Compare like IDs.
+Source basis: R06. Terraform seeds 4 AWS objects and 3 Azure blobs; output/probe.txt is created by a test, not a seeded Azure fixture.

@@ -1,0 +1,487 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="drawio" version="26.0.0">
+  <diagram id="lab-architecture" name="Lab Architecture">
+    <mxGraphModel dx="1440" dy="1480" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1440" pageHeight="1480" math="0" shadow="0" background="#F4F7FB">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="design_hero" parent="1" vertex="1" value="" style="rounded=1;arcSize=10;html=1;whiteSpace=wrap;fillColor=#102B46;strokeColor=none;fontFamily=Segoe UI;fontColor=#18344E;container=1;pointerEvents=0;collapsible=0;">
+          <mxGeometry as="geometry" x="50" y="20" width="1340" height="96" />
+        </mxCell>
+        <mxCell id="arch_title" value="Cloud workload identity lab" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.2;fontFamily=Segoe UI;fontColor=#FFFFFF;text;align=left;verticalAlign=middle;spacing=0;fontSize=30;fontStyle=1;" vertex="1" parent="design_hero">
+          <mxGeometry x="24.0" y="10.0" width="1000" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="arch_sub" value="Authorization boundaries, direct data requests, and audit evidence" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.2;fontFamily=Segoe UI;fontColor=#C6D9EA;text;align=left;verticalAlign=middle;spacing=0;fontSize=16;fontStyle=0;" vertex="1" parent="design_hero">
+          <mxGeometry x="24.0" y="57.0" width="1240" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="operator" value="" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#B6C8D8;strokeWidth=1.4;fontFamily=Segoe UI;fontColor=#243B53;container=1;collapsible=0;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="380" y="130" width="680" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="operator_accent" value="" style="rounded=1;arcSize=0;whiteSpace=wrap;html=1;fillColor=#102B46;strokeColor=none;strokeWidth=1.2;fontFamily=Segoe UI;fontColor=#243B53;" vertex="1" parent="operator">
+          <mxGeometry x="0" y="0" width="680" height="5" as="geometry" />
+        </mxCell>
+        <mxCell id="icon_operator_tile" parent="operator" vertex="1" value="" style="rounded=1;arcSize=12;html=1;whiteSpace=wrap;fillColor=#E5F2FC;strokeColor=none;fontFamily=Segoe UI;fontColor=#18344E;container=1;pointerEvents=0;collapsible=0;">
+          <mxGeometry as="geometry" x="14.0" y="16.0" width="56.0" height="56.0" />
+        </mxCell>
+        <mxCell id="icon_operator" value="" style="image=data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2048%2048%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%2352657a%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2214%22%20cy%3D%2213%22%20r%3D%226%22%2F%3E%3Cpath%20d%3D%22M3%2038v-6c0-7%204-11%2011-11%204%200%207%201%209%204%22%2F%3E%3Crect%20x%3D%2223%22%20y%3D%2222%22%20width%3D%2221%22%20height%3D%2215%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M21%2041h25%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E;aspect=fixed;html=1;shape=image;strokeColor=none;fillColor=none;imageAspect=1;" vertex="1" parent="icon_operator_tile">
+          <mxGeometry x="6.0" y="6.0" width="44" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="operator_title" value="Lab operator" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.2;fontFamily=Segoe UI;fontColor=#18344E;text;align=left;verticalAlign=middle;spacing=0;fontSize=18;fontStyle=1;" vertex="1" parent="operator">
+          <mxGeometry x="80" y="17" width="584" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="operator_body" value="Terraform deploys both clouds; managed commands run the probes." style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.2;fontFamily=Segoe UI;fontColor=#516A80;text;align=left;verticalAlign=middle;spacing=0;fontSize=15;fontStyle=0;" vertex="1" parent="operator">
+          <mxGeometry x="80" y="52" width="584" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="aws_group" value="" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#FFF9F0;strokeColor=#E9CBA4;strokeWidth=1.5;fontFamily=Segoe UI;fontColor=#243B53;container=1;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="50" y="270" width="650" height="770" as="geometry" />
+        </mxCell>
+        <mxCell id="aws_header_band" parent="aws_group" vertex="1" value="" style="rounded=1;arcSize=5;html=1;whiteSpace=wrap;fillColor=#24354A;strokeColor=none;fontFamily=Segoe UI;fontColor=#18344E;container=1;pointerEvents=0;collapsible=0;">
+          <mxGeometry as="geometry" x="0" y="0" width="650" height="96" />
+        </mxCell>
+        <mxCell id="aws_heading" value="AWS lab account" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.2;fontFamily=Segoe UI;fontColor=#FFFFFF;text;align=left;verticalAlign=middle;spacing=0;fontSize=24;fontStyle=1;" vertex="1" parent="aws_header_band">
+          <mxGeometry x="25.0" y="20.0" width="410" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="aws_region" value="US East (N. Virginia)" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.2;fontFamily=Segoe UI;fontColor=#D9E6F1;text;align=left;verticalAlign=middle;spacing=0;fontSize=16;fontStyle=0;" vertex="1" parent="aws_header_band">
+          <mxGeometry x="25.0" y="56.0" width="450" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="az_group" value="" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#F0F9FF;strokeColor=#AAD7F0;strokeWidth=1.5;fontFamily=Segoe UI;fontColor=#243B53;container=1;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="740" y="270" width="650" height="770" as="geometry" />
+        </mxCell>
+        <mxCell id="az_header_band" parent="az_group" vertex="1" value="" style="rounded=1;arcSize=5;html=1;whiteSpace=wrap;fillColor=#075987;strokeColor=none;fontFamily=Segoe UI;fontColor=#18344E;container=1;pointerEvents=0;collapsible=0;">
+          <mxGeometry as="geometry" x="0" y="0" width="650" height="96" />
+        </mxCell>
+        <mxCell id="az_heading" value="Azure lab subscription" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.2;fontFamily=Segoe UI;fontColor=#FFFFFF;text;align=left;verticalAlign=middle;spacing=0;fontSize=24;fontStyle=1;" vertex="1" parent="az_header_band">
+          <mxGeometry x="25.0" y="20.0" width="410" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="az_region" value="East US" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.2;fontFamily=Segoe UI;fontColor=#D9E6F1;text;align=left;verticalAlign=middle;spacing=0;fontSize=16;fontStyle=0;" vertex="1" parent="az_header_band">
+          <mxGeometry x="25.0" y="56.0" width="450" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="aws_ec2" value="" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#F1B46F;strokeWidth=1.4;fontFamily=Segoe UI;fontColor=#243B53;container=1;collapsible=0;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="80" y="390" width="270" height="122" as="geometry" />
+        </mxCell>
+        <mxCell id="aws_ec2_accent" value="" style="rounded=1;arcSize=0;whiteSpace=wrap;html=1;fillColor=#E88A19;strokeColor=none;strokeWidth=1.2;fontFamily=Segoe UI;fontColor=#243B53;" vertex="1" parent="aws_ec2">
+          <mxGeometry x="0" y="0" width="270" height="5" as="geometry" />
+        </mxCell>
+        <mxCell id="icon_aws_ec2_tile" parent="aws_ec2" vertex="1" value="" style="rounded=1;arcSize=12;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=none;fontFamily=Segoe UI;fontColor=#18344E;container=1;pointerEvents=0;collapsible=0;">
+          <mxGeometry as="geometry" x="14.0" y="16.0" width="56.0" height="56.0" />
+        </mxCell>
+        <mxCell id="icon_aws_ec2" value="" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#ED7100;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.ec2;" vertex="1" parent="icon_aws_ec2_tile">
+          <mxGeometry x="6.0" y="6.0" width="44" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="aws_ec2_title" value="EC2 workload" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.2;fontFamily=Segoe UI;fontColor=#18344E;text;align=left;verticalAlign=middle;spacing=0;fontSize=18;fontStyle=1;" vertex="1" parent="aws_ec2">
+          <mxGeometry x="80" y="17" width="174" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="aws_ec2_body" value="t3.micro · Amazon Linux&#10;Python probe via SSM" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.2;fontFamily=Segoe UI;fontColor=#516A80;text;align=left;verticalAlign=middle;spacing=0;fontSize=15;fontStyle=0;" vertex="1" parent="aws_ec2">
+          <mxGeometry x="80" y="52" width="174" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="aws_role" value="" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=#F5F0FF;strokeColor=#C7B0EC;strokeWidth=1.4;fontFamily=Segoe UI;fontColor=#243B53;container=1;collapsible=0;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="410" y="390" width="260" height="122" as="geometry" />
+        </mxCell>
+        <mxCell id="aws_role_accent" value="" style="rounded=1;arcSize=0;whiteSpace=wrap;html=1;fillColor=#7844C6;strokeColor=none;strokeWidth=1.2;fontFamily=Segoe UI;fontColor=#243B53;" vertex="1" parent="aws_role">
+          <mxGeometry x="0" y="0" width="260" height="5" as="geometry" />
+        </mxCell>
+        <mxCell id="icon_aws_role_tile" parent="aws_role" vertex="1" value="" style="rounded=1;arcSize=12;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=none;fontFamily=Segoe UI;fontColor=#18344E;container=1;pointerEvents=0;collapsible=0;">
+          <mxGeometry as="geometry" x="14.0" y="16.0" width="56.0" height="56.0" />
+        </mxCell>
+        <mxCell id="icon_aws_role" value="" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;strokeColor=#FFFFFF;fillColor=#7844C6;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.role;" vertex="1" parent="icon_aws_role_tile">
+          <mxGeometry x="6.0" y="6.0" width="44" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="aws_role_title" value="IAM instance role" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.2;fontFamily=Segoe UI;fontColor=#18344E;text;align=left;verticalAlign=middle;spacing=0;fontSize=18;fontStyle=1;" vertex="1" parent="aws_role">
+          <mxGeometry x="80" y="17" width="164" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="aws_role_body" value="Required policy + one&#10;optional scoped fault" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.2;fontFamily=Segoe UI;fontColor=#516A80;text;align=left;verticalAlign=middle;spacing=0;fontSize=15;fontStyle=0;" vertex="1" parent="aws_role">
+          <mxGeometry x="80" y="52" width="164" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="az_vm" value="" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#84C9EF;strokeWidth=1.4;fontFamily=Segoe UI;fontColor=#243B53;container=1;collapsible=0;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="770" y="390" width="270" height="122" as="geometry" />
+        </mxCell>
+        <mxCell id="az_vm_accent" value="" style="rounded=1;arcSize=0;whiteSpace=wrap;html=1;fillColor=#087BBF;strokeColor=none;strokeWidth=1.2;fontFamily=Segoe UI;fontColor=#243B53;" vertex="1" parent="az_vm">
+          <mxGeometry x="0" y="0" width="270" height="5" as="geometry" />
+        </mxCell>
+        <mxCell id="icon_az_vm_tile" parent="az_vm" vertex="1" value="" style="rounded=1;arcSize=12;html=1;whiteSpace=wrap;fillColor=#E5F2FC;strokeColor=none;fontFamily=Segoe UI;fontColor=#18344E;container=1;pointerEvents=0;collapsible=0;">
+          <mxGeometry as="geometry" x="14.0" y="16.0" width="56.0" height="56.0" />
+        </mxCell>
+        <mxCell id="icon_az_vm" value="" style="image=img/lib/azure2/compute/Virtual_Machine.svg;aspect=fixed;html=1;points=[];align=center;fontSize=12;shape=image;strokeColor=none;fillColor=none;imageAspect=1;" vertex="1" parent="icon_az_vm_tile">
+          <mxGeometry x="6.0" y="6.0" width="44" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="az_vm_title" value="Azure VM workload" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.2;fontFamily=Segoe UI;fontColor=#18344E;text;align=left;verticalAlign=middle;spacing=0;fontSize=18;fontStyle=1;" vertex="1" parent="az_vm">
+          <mxGeometry x="80" y="17" width="174" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="az_vm_body" value="B2ts v2 · Ubuntu Linux&#10;Python probe via Run Command" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.2;fontFamily=Segoe UI;fontColor=#516A80;text;align=left;verticalAlign=middle;spacing=0;fontSize=15;fontStyle=0;" vertex="1" parent="az_vm">
+          <mxGeometry x="80" y="52" width="174" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="az_identity" value="" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=#F5F0FF;strokeColor=#C7B0EC;strokeWidth=1.4;fontFamily=Segoe UI;fontColor=#243B53;container=1;collapsible=0;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="1100" y="390" width="260" height="122" as="geometry" />
+        </mxCell>
+        <mxCell id="az_identity_accent" value="" style="rounded=1;arcSize=0;whiteSpace=wrap;html=1;fillColor=#7844C6;strokeColor=none;strokeWidth=1.2;fontFamily=Segoe UI;fontColor=#243B53;" vertex="1" parent="az_identity">
+          <mxGeometry x="0" y="0" width="260" height="5" as="geometry" />
+        </mxCell>
+        <mxCell id="icon_az_identity_tile" parent="az_identity" vertex="1" value="" style="rounded=1;arcSize=12;html=1;whiteSpace=wrap;fillColor=#E5F2FC;strokeColor=none;fontFamily=Segoe UI;fontColor=#18344E;container=1;pointerEvents=0;collapsible=0;">
+          <mxGeometry as="geometry" x="14.0" y="16.0" width="56.0" height="56.0" />
+        </mxCell>
+        <mxCell id="icon_az_identity" value="" style="image=img/lib/azure2/identity/Managed_Identities.svg;aspect=fixed;html=1;points=[];align=center;fontSize=12;shape=image;strokeColor=none;fillColor=none;imageAspect=1;" vertex="1" parent="icon_az_identity_tile">
+          <mxGeometry x="6.0" y="6.0" width="44" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="az_identity_title" value="Managed identity" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.2;fontFamily=Segoe UI;fontColor=#18344E;text;align=left;verticalAlign=middle;spacing=0;fontSize=18;fontStyle=1;" vertex="1" parent="az_identity">
+          <mxGeometry x="80" y="17" width="164" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="az_identity_body" value="Container RBAC + one&#10;optional scoped fault" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.2;fontFamily=Segoe UI;fontColor=#516A80;text;align=left;verticalAlign=middle;spacing=0;fontSize=15;fontStyle=0;" vertex="1" parent="az_identity">
+          <mxGeometry x="80" y="52" width="164" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="aws_storage" value="" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#8AC8B1;strokeWidth=1.4;fontFamily=Segoe UI;fontColor=#243B53;container=1;collapsible=0;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="80" y="620" width="590" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="icon_aws_s3_tile" parent="aws_storage" vertex="1" value="" style="rounded=1;arcSize=12;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=none;fontFamily=Segoe UI;fontColor=#18344E;container=1;pointerEvents=0;collapsible=0;">
+          <mxGeometry as="geometry" x="12.0" y="8.0" width="48.0" height="48.0" />
+        </mxCell>
+        <mxCell id="icon_aws_s3" value="" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;strokeColor=#FFFFFF;fillColor=#188663;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.bucket;" vertex="1" parent="icon_aws_s3_tile">
+          <mxGeometry x="6.0" y="6.0" width="36" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="aws_storage_title" value="S3 data bucket" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.2;fontFamily=Segoe UI;fontColor=#18344E;text;align=left;verticalAlign=middle;spacing=0;fontSize=20;fontStyle=1;" vertex="1" parent="aws_storage">
+          <mxGeometry x="66" y="13" width="500" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="aws_own" value="" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#DDF4E9;strokeColor=none;strokeWidth=1.2;fontFamily=Segoe UI;fontColor=#243B53;" vertex="1" parent="aws_storage">
+          <mxGeometry x="18" y="59" width="132" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="aws_own_label" value="own" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.2;fontFamily=Segoe UI;fontColor=#18344E;text;align=center;verticalAlign=middle;spacing=0;fontSize=17;fontStyle=1;" vertex="1" parent="aws_own">
+          <mxGeometry x="0" y="2" width="132" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="aws_own_scope" value="READ" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.2;fontFamily=Segoe UI;fontColor=#116849;text;align=center;verticalAlign=middle;spacing=0;fontSize=12;fontStyle=1;" vertex="1" parent="aws_own">
+          <mxGeometry x="0" y="24" width="132" height="17" as="geometry" />
+        </mxCell>
+        <mxCell id="aws_reference" value="" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#DDF4E9;strokeColor=none;strokeWidth=1.2;fontFamily=Segoe UI;fontColor=#243B53;" vertex="1" parent="aws_storage">
+          <mxGeometry x="158" y="59" width="132" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="aws_reference_label" value="reference" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.2;fontFamily=Segoe UI;fontColor=#18344E;text;align=center;verticalAlign=middle;spacing=0;fontSize=17;fontStyle=1;" vertex="1" parent="aws_reference">
+          <mxGeometry x="0" y="2" width="132" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="aws_reference_scope" value="READ" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.2;fontFamily=Segoe UI;fontColor=#116849;text;align=center;verticalAlign=middle;spacing=0;fontSize=12;fontStyle=1;" vertex="1" parent="aws_reference">
+          <mxGeometry x="0" y="24" width="132" height="17" as="geometry" />
+        </mxCell>
+        <mxCell id="aws_output" value="" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#EDE3FF;strokeColor=none;strokeWidth=1.2;fontFamily=Segoe UI;fontColor=#243B53;" vertex="1" parent="aws_storage">
+          <mxGeometry x="298" y="59" width="132" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="aws_output_label" value="output" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.2;fontFamily=Segoe UI;fontColor=#18344E;text;align=center;verticalAlign=middle;spacing=0;fontSize=17;fontStyle=1;" vertex="1" parent="aws_output">
+          <mxGeometry x="0" y="2" width="132" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="aws_output_scope" value="WRITE" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.2;fontFamily=Segoe UI;fontColor=#7844C6;text;align=center;verticalAlign=middle;spacing=0;fontSize=12;fontStyle=1;" vertex="1" parent="aws_output">
+          <mxGeometry x="0" y="24" width="132" height="17" as="geometry" />
+        </mxCell>
+        <mxCell id="aws_other" value="" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FCE7EB;strokeColor=none;strokeWidth=1.2;fontFamily=Segoe UI;fontColor=#243B53;" vertex="1" parent="aws_storage">
+          <mxGeometry x="438" y="59" width="132" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="aws_other_label" value="other" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.2;fontFamily=Segoe UI;fontColor=#18344E;text;align=center;verticalAlign=middle;spacing=0;fontSize=17;fontStyle=1;" vertex="1" parent="aws_other">
+          <mxGeometry x="0" y="2" width="132" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="aws_other_scope" value="DENY" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.2;fontFamily=Segoe UI;fontColor=#B23B4B;text;align=center;verticalAlign=middle;spacing=0;fontSize=12;fontStyle=1;" vertex="1" parent="aws_other">
+          <mxGeometry x="0" y="24" width="132" height="17" as="geometry" />
+        </mxCell>
+        <mxCell id="aws_storage_note" value="Versioned synthetic objects · S3 public access blocked" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.2;fontFamily=Segoe UI;fontColor=#516A80;text;align=left;verticalAlign=middle;spacing=0;fontSize=14;fontStyle=0;" vertex="1" parent="aws_storage">
+          <mxGeometry x="18" y="115" width="550" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="az_storage" value="" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#8AC8B1;strokeWidth=1.4;fontFamily=Segoe UI;fontColor=#243B53;container=1;collapsible=0;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="770" y="620" width="590" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="icon_az_storage_tile" parent="az_storage" vertex="1" value="" style="rounded=1;arcSize=12;html=1;whiteSpace=wrap;fillColor=#E5F2FC;strokeColor=none;fontFamily=Segoe UI;fontColor=#18344E;container=1;pointerEvents=0;collapsible=0;">
+          <mxGeometry as="geometry" x="12.0" y="8.0" width="48.0" height="48.0" />
+        </mxCell>
+        <mxCell id="icon_az_storage" value="" style="image=img/lib/azure2/storage/Storage_Accounts.svg;aspect=fixed;html=1;points=[];align=center;fontSize=12;shape=image;strokeColor=none;fillColor=none;imageAspect=1;" vertex="1" parent="icon_az_storage_tile">
+          <mxGeometry x="6.0" y="6.0" width="36" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="az_storage_title" value="Blob storage account" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.2;fontFamily=Segoe UI;fontColor=#18344E;text;align=left;verticalAlign=middle;spacing=0;fontSize=20;fontStyle=1;" vertex="1" parent="az_storage">
+          <mxGeometry x="66" y="13" width="500" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="az_own" value="" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#DDF4E9;strokeColor=none;strokeWidth=1.2;fontFamily=Segoe UI;fontColor=#243B53;" vertex="1" parent="az_storage">
+          <mxGeometry x="18" y="59" width="132" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="az_own_label" value="own" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.2;fontFamily=Segoe UI;fontColor=#18344E;text;align=center;verticalAlign=middle;spacing=0;fontSize=17;fontStyle=1;" vertex="1" parent="az_own">
+          <mxGeometry x="0" y="2" width="132" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="az_own_scope" value="READ" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.2;fontFamily=Segoe UI;fontColor=#116849;text;align=center;verticalAlign=middle;spacing=0;fontSize=12;fontStyle=1;" vertex="1" parent="az_own">
+          <mxGeometry x="0" y="24" width="132" height="17" as="geometry" />
+        </mxCell>
+        <mxCell id="az_reference" value="" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#DDF4E9;strokeColor=none;strokeWidth=1.2;fontFamily=Segoe UI;fontColor=#243B53;" vertex="1" parent="az_storage">
+          <mxGeometry x="158" y="59" width="132" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="az_reference_label" value="reference" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.2;fontFamily=Segoe UI;fontColor=#18344E;text;align=center;verticalAlign=middle;spacing=0;fontSize=17;fontStyle=1;" vertex="1" parent="az_reference">
+          <mxGeometry x="0" y="2" width="132" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="az_reference_scope" value="READ" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.2;fontFamily=Segoe UI;fontColor=#116849;text;align=center;verticalAlign=middle;spacing=0;fontSize=12;fontStyle=1;" vertex="1" parent="az_reference">
+          <mxGeometry x="0" y="24" width="132" height="17" as="geometry" />
+        </mxCell>
+        <mxCell id="az_output" value="" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#EDE3FF;strokeColor=none;strokeWidth=1.2;fontFamily=Segoe UI;fontColor=#243B53;" vertex="1" parent="az_storage">
+          <mxGeometry x="298" y="59" width="132" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="az_output_label" value="output" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.2;fontFamily=Segoe UI;fontColor=#18344E;text;align=center;verticalAlign=middle;spacing=0;fontSize=17;fontStyle=1;" vertex="1" parent="az_output">
+          <mxGeometry x="0" y="2" width="132" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="az_output_scope" value="CONTRIBUTOR*" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.2;fontFamily=Segoe UI;fontColor=#7844C6;text;align=center;verticalAlign=middle;spacing=0;fontSize=12;fontStyle=1;" vertex="1" parent="az_output">
+          <mxGeometry x="0" y="24" width="132" height="17" as="geometry" />
+        </mxCell>
+        <mxCell id="az_other" value="" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FCE7EB;strokeColor=none;strokeWidth=1.2;fontFamily=Segoe UI;fontColor=#243B53;" vertex="1" parent="az_storage">
+          <mxGeometry x="438" y="59" width="132" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="az_other_label" value="other" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.2;fontFamily=Segoe UI;fontColor=#18344E;text;align=center;verticalAlign=middle;spacing=0;fontSize=17;fontStyle=1;" vertex="1" parent="az_other">
+          <mxGeometry x="0" y="2" width="132" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="az_other_scope" value="DENY" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.2;fontFamily=Segoe UI;fontColor=#B23B4B;text;align=center;verticalAlign=middle;spacing=0;fontSize=12;fontStyle=1;" vertex="1" parent="az_other">
+          <mxGeometry x="0" y="24" width="132" height="17" as="geometry" />
+        </mxCell>
+        <mxCell id="az_storage_note" value="Versioned synthetic blobs · anonymous / Shared Key disabled" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.2;fontFamily=Segoe UI;fontColor=#516A80;text;align=left;verticalAlign=middle;spacing=0;fontSize=14;fontStyle=0;" vertex="1" parent="az_storage">
+          <mxGeometry x="18" y="115" width="550" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="aws_trail" value="" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=#FFF5E4;strokeColor=#E8BE7E;strokeWidth=1.4;fontFamily=Segoe UI;fontColor=#243B53;container=1;collapsible=0;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="80" y="865" width="270" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="aws_trail_accent" value="" style="rounded=1;arcSize=0;whiteSpace=wrap;html=1;fillColor=#BB7412;strokeColor=none;strokeWidth=1.2;fontFamily=Segoe UI;fontColor=#243B53;" vertex="1" parent="aws_trail">
+          <mxGeometry x="0" y="0" width="270" height="5" as="geometry" />
+        </mxCell>
+        <mxCell id="icon_aws_trail_tile" parent="aws_trail" vertex="1" value="" style="rounded=1;arcSize=12;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=none;fontFamily=Segoe UI;fontColor=#18344E;container=1;pointerEvents=0;collapsible=0;">
+          <mxGeometry as="geometry" x="14.0" y="16.0" width="56.0" height="56.0" />
+        </mxCell>
+        <mxCell id="icon_aws_trail" value="" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#E7157B;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.cloudtrail;" vertex="1" parent="icon_aws_trail_tile">
+          <mxGeometry x="6.0" y="6.0" width="44" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="aws_trail_title" value="CloudTrail" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.2;fontFamily=Segoe UI;fontColor=#18344E;text;align=left;verticalAlign=middle;spacing=0;fontSize=18;fontStyle=1;" vertex="1" parent="aws_trail">
+          <mxGeometry x="80" y="17" width="174" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="aws_trail_body" value="S3 object data events" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.2;fontFamily=Segoe UI;fontColor=#516A80;text;align=left;verticalAlign=middle;spacing=0;fontSize=15;fontStyle=0;" vertex="1" parent="aws_trail">
+          <mxGeometry x="80" y="52" width="174" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="aws_audit" value="" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=#FFF5E4;strokeColor=#E8BE7E;strokeWidth=1.4;fontFamily=Segoe UI;fontColor=#243B53;container=1;collapsible=0;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="410" y="865" width="260" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="aws_audit_accent" value="" style="rounded=1;arcSize=0;whiteSpace=wrap;html=1;fillColor=#BB7412;strokeColor=none;strokeWidth=1.2;fontFamily=Segoe UI;fontColor=#243B53;" vertex="1" parent="aws_audit">
+          <mxGeometry x="0" y="0" width="260" height="5" as="geometry" />
+        </mxCell>
+        <mxCell id="icon_aws_audit_tile" parent="aws_audit" vertex="1" value="" style="rounded=1;arcSize=12;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=none;fontFamily=Segoe UI;fontColor=#18344E;container=1;pointerEvents=0;collapsible=0;">
+          <mxGeometry as="geometry" x="14.0" y="16.0" width="56.0" height="56.0" />
+        </mxCell>
+        <mxCell id="icon_aws_audit" value="" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;strokeColor=#FFFFFF;fillColor=#188663;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.bucket;" vertex="1" parent="icon_aws_audit_tile">
+          <mxGeometry x="6.0" y="6.0" width="44" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="aws_audit_title" value="S3 audit bucket" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.2;fontFamily=Segoe UI;fontColor=#18344E;text;align=left;verticalAlign=middle;spacing=0;fontSize=18;fontStyle=1;" vertex="1" parent="aws_audit">
+          <mxGeometry x="80" y="17" width="164" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="aws_audit_body" value="Private log destination" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.2;fontFamily=Segoe UI;fontColor=#516A80;text;align=left;verticalAlign=middle;spacing=0;fontSize=15;fontStyle=0;" vertex="1" parent="aws_audit">
+          <mxGeometry x="80" y="52" width="164" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="az_diag" value="" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=#FFF5E4;strokeColor=#E8BE7E;strokeWidth=1.4;fontFamily=Segoe UI;fontColor=#243B53;container=1;collapsible=0;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="770" y="865" width="270" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="az_diag_accent" value="" style="rounded=1;arcSize=0;whiteSpace=wrap;html=1;fillColor=#BB7412;strokeColor=none;strokeWidth=1.2;fontFamily=Segoe UI;fontColor=#243B53;" vertex="1" parent="az_diag">
+          <mxGeometry x="0" y="0" width="270" height="5" as="geometry" />
+        </mxCell>
+        <mxCell id="icon_az_diag_tile" parent="az_diag" vertex="1" value="" style="rounded=1;arcSize=12;html=1;whiteSpace=wrap;fillColor=#E5F2FC;strokeColor=none;fontFamily=Segoe UI;fontColor=#18344E;container=1;pointerEvents=0;collapsible=0;">
+          <mxGeometry as="geometry" x="14.0" y="16.0" width="56.0" height="56.0" />
+        </mxCell>
+        <mxCell id="icon_az_diag" value="" style="image=img/lib/azure2/management_governance/Monitor.svg;aspect=fixed;html=1;points=[];align=center;fontSize=12;shape=image;strokeColor=none;fillColor=none;imageAspect=1;" vertex="1" parent="icon_az_diag_tile">
+          <mxGeometry x="6.0" y="6.0" width="44" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="az_diag_title" value="Blob diagnostics" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.2;fontFamily=Segoe UI;fontColor=#18344E;text;align=left;verticalAlign=middle;spacing=0;fontSize=18;fontStyle=1;" vertex="1" parent="az_diag">
+          <mxGeometry x="80" y="17" width="174" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="az_diag_body" value="Read, write and delete logs" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.2;fontFamily=Segoe UI;fontColor=#516A80;text;align=left;verticalAlign=middle;spacing=0;fontSize=15;fontStyle=0;" vertex="1" parent="az_diag">
+          <mxGeometry x="80" y="49" width="174" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="az_log" value="" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=#FFF5E4;strokeColor=#E8BE7E;strokeWidth=1.4;fontFamily=Segoe UI;fontColor=#243B53;container=1;collapsible=0;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="1100" y="865" width="260" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="az_log_accent" value="" style="rounded=1;arcSize=0;whiteSpace=wrap;html=1;fillColor=#BB7412;strokeColor=none;strokeWidth=1.2;fontFamily=Segoe UI;fontColor=#243B53;" vertex="1" parent="az_log">
+          <mxGeometry x="0" y="0" width="260" height="5" as="geometry" />
+        </mxCell>
+        <mxCell id="icon_az_log_tile" parent="az_log" vertex="1" value="" style="rounded=1;arcSize=12;html=1;whiteSpace=wrap;fillColor=#E5F2FC;strokeColor=none;fontFamily=Segoe UI;fontColor=#18344E;container=1;pointerEvents=0;collapsible=0;">
+          <mxGeometry as="geometry" x="14.0" y="16.0" width="56.0" height="56.0" />
+        </mxCell>
+        <mxCell id="icon_az_log" value="" style="image=img/lib/azure2/analytics/Log_Analytics_Workspaces.svg;aspect=fixed;html=1;points=[];align=center;fontSize=12;shape=image;strokeColor=none;fillColor=none;imageAspect=1;" vertex="1" parent="icon_az_log_tile">
+          <mxGeometry x="6.0" y="6.0" width="44" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="az_log_title" value="Log Analytics" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.2;fontFamily=Segoe UI;fontColor=#18344E;text;align=left;verticalAlign=middle;spacing=0;fontSize=18;fontStyle=1;" vertex="1" parent="az_log">
+          <mxGeometry x="80" y="17" width="164" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="az_log_body" value="30-day retention" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.2;fontFamily=Segoe UI;fontColor=#516A80;text;align=left;verticalAlign=middle;spacing=0;fontSize=15;fontStyle=0;" vertex="1" parent="az_log">
+          <mxGeometry x="80" y="52" width="164" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="aws_network" value="VPC 10.20.0.0/16 · public IP for outbound HTTPS&#10;Security group: no ingress; TCP 443 egress" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.2;fontFamily=Segoe UI;fontColor=#516A80;text;align=left;verticalAlign=middle;spacing=0;fontSize=14;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="80" y="976" width="590" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="az_network" value="VNet 10.30.0.0/16 · static public IP for outbound&#10;NSG: explicit deny-all inbound rule" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.2;fontFamily=Segoe UI;fontColor=#516A80;text;align=left;verticalAlign=middle;spacing=0;fontSize=14;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="770" y="976" width="590" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="manage_aws" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;endSize=9;strokeColor=#668198;strokeWidth=2.3;fontFamily=Arial;fontSize=15;fontColor=#668198;labelBackgroundColor=#FFFFFF;exitX=0.18;exitY=1;entryX=0.5;entryY=0;dashed=1;dashPattern=2 5;" edge="1" parent="1" source="operator" target="aws_ec2">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="502" y="246" />
+              <mxPoint x="35" y="246" />
+              <mxPoint x="35" y="370" />
+              <mxPoint x="215" y="370" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="manage_az" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;endSize=9;strokeColor=#668198;strokeWidth=2.3;fontFamily=Arial;fontSize=15;fontColor=#668198;labelBackgroundColor=#FFFFFF;exitX=0.82;exitY=1;entryX=0.5;entryY=0;dashed=1;dashPattern=2 5;" edge="1" parent="1" source="operator" target="az_vm">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="938" y="246" />
+              <mxPoint x="725" y="246" />
+              <mxPoint x="725" y="370" />
+              <mxPoint x="905" y="370" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_aws_role" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;endSize=9;strokeColor=#7844C6;strokeWidth=2.3;fontFamily=Arial;fontSize=15;fontColor=#7844C6;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;entryX=1;entryY=0.5;dashed=1;dashPattern=7 5;" edge="1" parent="1" source="aws_role" target="aws_ec2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_az_identity" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;endSize=9;strokeColor=#7844C6;strokeWidth=2.3;fontFamily=Arial;fontSize=15;fontColor=#7844C6;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;entryX=1;entryY=0.5;dashed=1;dashPattern=7 5;" edge="1" parent="1" source="az_identity" target="az_vm">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_aws_data" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;endSize=9;strokeColor=#087BBF;strokeWidth=2.3;fontFamily=Arial;fontSize=15;fontColor=#087BBF;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.2288135593;entryY=0;" edge="1" parent="1" source="aws_ec2" target="aws_storage">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_az_data" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;endSize=9;strokeColor=#087BBF;strokeWidth=2.3;fontFamily=Arial;fontSize=15;fontColor=#087BBF;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.2288135593;entryY=0;" edge="1" parent="1" source="az_vm" target="az_storage">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="aws_req_label" value="GET / PUT&#10;HTTPS request" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.2;fontFamily=Segoe UI;fontColor=#086DA6;text;align=left;verticalAlign=middle;spacing=0;fontSize=15;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="88" y="548" width="126" height="49" as="geometry" />
+        </mxCell>
+        <mxCell id="az_req_label" value="GET / PUT&#10;HTTPS request" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.2;fontFamily=Segoe UI;fontColor=#086DA6;text;align=left;verticalAlign=middle;spacing=0;fontSize=15;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="778" y="548" width="126" height="49" as="geometry" />
+        </mxCell>
+        <mxCell id="e_aws_grants" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;endSize=9;strokeColor=#7844C6;strokeWidth=2.3;fontFamily=Arial;fontSize=15;fontColor=#7844C6;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.7796610169;entryY=0;dashed=1;dashPattern=7 5;" edge="1" parent="1" source="aws_role" target="aws_storage">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_az_grants" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;endSize=9;strokeColor=#7844C6;strokeWidth=2.3;fontFamily=Arial;fontSize=15;fontColor=#7844C6;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.7796610169;entryY=0;dashed=1;dashPattern=7 5;" edge="1" parent="1" source="az_identity" target="az_storage">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="aws_grant_label" value="Scoped policy&#10;authorization" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.2;fontFamily=Segoe UI;fontColor=#7844C6;text;align=left;verticalAlign=middle;spacing=0;fontSize=15;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="552" y="548" width="116" height="49" as="geometry" />
+        </mxCell>
+        <mxCell id="az_grant_label" value="Scoped RBAC&#10;authorization" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.2;fontFamily=Segoe UI;fontColor=#7844C6;text;align=left;verticalAlign=middle;spacing=0;fontSize=15;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1242" y="548" width="116" height="49" as="geometry" />
+        </mxCell>
+        <mxCell id="e_aws_events" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;endSize=9;strokeColor=#BB7412;strokeWidth=2.3;fontFamily=Arial;fontSize=15;fontColor=#BB7412;labelBackgroundColor=#FFFFFF;exitX=0.2288135593;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="aws_storage" target="aws_trail">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_az_events" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;endSize=9;strokeColor=#BB7412;strokeWidth=2.3;fontFamily=Arial;fontSize=15;fontColor=#BB7412;labelBackgroundColor=#FFFFFF;exitX=0.2288135593;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="az_storage" target="az_diag">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="aws_events_label" value="Data-event evidence" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.2;fontFamily=Segoe UI;fontColor=#985C0E;text;align=left;verticalAlign=middle;spacing=0;fontSize=15;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="235" y="797" width="210" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="az_events_label" value="Resource-log evidence" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.2;fontFamily=Segoe UI;fontColor=#985C0E;text;align=left;verticalAlign=middle;spacing=0;fontSize=15;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="925" y="797" width="230" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="e_aws_logs" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;endSize=9;strokeColor=#BB7412;strokeWidth=2.3;fontFamily=Arial;fontSize=15;fontColor=#BB7412;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="aws_trail" target="aws_audit">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_az_logs" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;endSize=9;strokeColor=#BB7412;strokeWidth=2.3;fontFamily=Arial;fontSize=15;fontColor=#BB7412;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="az_diag" target="az_log">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="key_req" value="" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.2;fontFamily=Segoe UI;fontColor=#243B53;" vertex="1" parent="1">
+          <mxGeometry x="50" y="1070" width="1" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="key_req_end" value="" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.2;fontFamily=Segoe UI;fontColor=#243B53;" vertex="1" parent="1">
+          <mxGeometry x="96" y="1070" width="1" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="key_req_line" value="" style="edgeStyle=none;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;endSize=9;strokeColor=#087BBF;strokeWidth=2.3;fontFamily=Arial;fontSize=15;fontColor=#087BBF;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0;entryX=0;entryY=0;" edge="1" parent="1" source="key_req" target="key_req_end">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="key_req_text" value="Data request" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.2;fontFamily=Segoe UI;fontColor=#5D7188;text;align=left;verticalAlign=middle;spacing=0;fontSize=15;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="108" y="1057" width="230" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="key_auth" value="" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.2;fontFamily=Segoe UI;fontColor=#243B53;" vertex="1" parent="1">
+          <mxGeometry x="350" y="1070" width="1" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="key_auth_end" value="" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.2;fontFamily=Segoe UI;fontColor=#243B53;" vertex="1" parent="1">
+          <mxGeometry x="396" y="1070" width="1" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="key_auth_line" value="" style="edgeStyle=none;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;endSize=9;strokeColor=#7844C6;strokeWidth=2.3;fontFamily=Arial;fontSize=15;fontColor=#7844C6;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0;entryX=0;entryY=0;dashed=1;dashPattern=7 5;" edge="1" parent="1" source="key_auth" target="key_auth_end">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="key_auth_text" value="Identity / authorization" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.2;fontFamily=Segoe UI;fontColor=#5D7188;text;align=left;verticalAlign=middle;spacing=0;fontSize=15;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="408" y="1057" width="230" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="key_mgmt" value="" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.2;fontFamily=Segoe UI;fontColor=#243B53;" vertex="1" parent="1">
+          <mxGeometry x="710" y="1070" width="1" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="key_mgmt_end" value="" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.2;fontFamily=Segoe UI;fontColor=#243B53;" vertex="1" parent="1">
+          <mxGeometry x="756" y="1070" width="1" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="key_mgmt_line" value="" style="edgeStyle=none;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;endSize=9;strokeColor=#668198;strokeWidth=2.3;fontFamily=Arial;fontSize=15;fontColor=#668198;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0;entryX=0;entryY=0;dashed=1;dashPattern=2 5;" edge="1" parent="1" source="key_mgmt" target="key_mgmt_end">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="key_mgmt_text" value="Management command" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.2;fontFamily=Segoe UI;fontColor=#5D7188;text;align=left;verticalAlign=middle;spacing=0;fontSize=15;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="768" y="1057" width="230" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="key_audit" value="" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.2;fontFamily=Segoe UI;fontColor=#243B53;" vertex="1" parent="1">
+          <mxGeometry x="1080" y="1070" width="1" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="key_audit_end" value="" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.2;fontFamily=Segoe UI;fontColor=#243B53;" vertex="1" parent="1">
+          <mxGeometry x="1126" y="1070" width="1" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="key_audit_line" value="" style="edgeStyle=none;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;endSize=9;strokeColor=#BB7412;strokeWidth=2.3;fontFamily=Arial;fontSize=15;fontColor=#BB7412;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0;entryX=0;entryY=0;" edge="1" parent="1" source="key_audit" target="key_audit_end">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="key_audit_text" value="Audit evidence" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.2;fontFamily=Segoe UI;fontColor=#5D7188;text;align=left;verticalAlign=middle;spacing=0;fontSize=15;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="1138" y="1057" width="230" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="arch_note" value="Public service endpoints remain in use over HTTPS. *Azure output Contributor also permits read and delete." style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.2;fontFamily=Segoe UI;fontColor=#516A80;text;align=left;verticalAlign=middle;spacing=0;fontSize=14;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="50" y="1110" width="1330" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="arch_guard" value="Secure defaults shown. Faults are opt-in; only one scoped AWS or Azure fault may be enabled at a time." style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.2;fontFamily=Segoe UI;fontColor=#516A80;text;align=left;verticalAlign=middle;spacing=0;fontSize=14;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="50" y="1146" width="1320" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="arch_source" value="DECLARED DESIGN  •  lab/aws.tf + lab/azure.tf  •  synthetic data only  •  deployment evidence pending" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.2;fontFamily=Segoe UI;fontColor=#5D7188;text;align=left;verticalAlign=middle;spacing=0;fontSize=13;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="50" y="1182" width="1320" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="design_badge" parent="design_hero" vertex="1" value="SYNTHETIC LAB" style="rounded=1;arcSize=12;html=1;whiteSpace=wrap;fillColor=#254B6B;strokeColor=none;fontFamily=Segoe UI;fontColor=#FFFFFF;fontSize=13;fontStyle=1;">
+          <mxGeometry as="geometry" x="1130.0" y="18.0" width="184" height="34" />
+        </mxCell>
+        <mxCell id="aws_provider_badge" parent="aws_header_band" vertex="1" value="AWS" style="rounded=1;arcSize=12;html=1;whiteSpace=wrap;fillColor=#FFB343;strokeColor=none;fontFamily=Segoe UI;fontColor=#182C40;fontSize=17;fontStyle=1;">
+          <mxGeometry as="geometry" x="510.0" y="28.0" width="112" height="34" />
+        </mxCell>
+        <mxCell id="az_provider_badge" parent="az_header_band" vertex="1" value="AZURE" style="rounded=1;arcSize=12;html=1;whiteSpace=wrap;fillColor=#0B91DD;strokeColor=none;fontFamily=Segoe UI;fontColor=#FFFFFF;fontSize=17;fontStyle=1;">
+          <mxGeometry as="geometry" x="510.0" y="28.0" width="112" height="34" />
+        </mxCell>
+        <mxCell id="supporting_tools" parent="1" vertex="1" value="" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;fillColor=#EBF5FB;strokeColor=#8AB5D1;strokeWidth=1.3;fontFamily=Segoe UI;fontColor=#18344E;container=1;collapsible=0;pointerEvents=0;" data-role="supporting-validation" data-source=".github/workflows/lab-ci.yml; Task 3/lab/Dockerfile">
+          <mxGeometry x="50" y="1230" width="1340" height="230" as="geometry" />
+        </mxCell>
+        <mxCell id="supporting_title" parent="supporting_tools" vertex="1" value="Supporting tools - source validation only" style="html=1;whiteSpace=wrap;fillColor=none;strokeColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Segoe UI;fontColor=#18344E;fontSize=23;fontStyle=1;">
+          <mxGeometry x="20" y="10" width="1010" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="supporting_badge" parent="supporting_tools" vertex="1" value="OUTSIDE 72 EVALUATIONS" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;fillColor=#183D59;strokeColor=none;strokeWidth=1.3;fontFamily=Segoe UI;fontColor=#FFFFFF;container=1;collapsible=0;fontSize=13;fontStyle=1;align=center;verticalAlign=middle;">
+          <mxGeometry x="1060" y="14" width="260" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="support_github" parent="supporting_tools" vertex="1" value="" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#98B9CE;strokeWidth=1.3;fontFamily=Segoe UI;fontColor=#18344E;container=1;collapsible=0;" data-role="supporting-tool">
+          <mxGeometry x="20" y="58" width="600" height="116" as="geometry" />
+        </mxCell>
+        <mxCell id="support_github_icon" parent="support_github" vertex="1" value="" style="shape=image;html=1;aspect=fixed;imageAspect=1;image=data:image/svg+xml,%3Cns0%3Asvg%20xmlns%3Ans0%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20role%3D%22img%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22%232088FF%22%3E%3Cns0%3Atitle%3EGitHub%20Actions%3C%2Fns0%3Atitle%3E%3Cns0%3Apath%20d%3D%22M10.984%2013.836a.5.5%200%200%201-.353-.146l-.745-.743a.5.5%200%201%201%20.706-.708l.392.391%201.181-1.18a.5.5%200%200%201%20.708.707l-1.535%201.533a.504.504%200%200%201-.354.146zm9.353-.147l1.534-1.532a.5.5%200%200%200-.707-.707l-1.181%201.18-.392-.391a.5.5%200%201%200-.706.708l.746.743a.497.497%200%200%200%20.706-.001zM4.527%207.452l2.557-1.585A1%201%200%200%200%207.09%204.17L4.533%202.56A1%201%200%200%200%203%203.406v3.196a1.001%201.001%200%200%200%201.527.85zm2.03-2.436L4%206.602V3.406l2.557%201.61zM24%2012.5c0%201.93-1.57%203.5-3.5%203.5a3.503%203.503%200%200%201-3.46-3h-2.08a3.503%203.503%200%200%201-3.46%203%203.502%203.502%200%200%201-3.46-3h-.558c-.972%200-1.85-.399-2.482-1.042V17c0%201.654%201.346%203%203%203h.04c.244-1.693%201.7-3%203.46-3%201.93%200%203.5%201.57%203.5%203.5S13.43%2024%2011.5%2024a3.502%203.502%200%200%201-3.46-3H8c-2.206%200-4-1.794-4-4V9.899A5.008%205.008%200%200%201%200%205c0-2.757%202.243-5%205-5s5%202.243%205%205a5.005%205.005%200%200%201-4.952%204.998A2.482%202.482%200%200%200%207.482%2012h.558c.244-1.693%201.7-3%203.46-3a3.502%203.502%200%200%201%203.46%203h2.08a3.503%203.503%200%200%201%203.46-3c1.93%200%203.5%201.57%203.5%203.5zm-15%208c0%201.378%201.122%202.5%202.5%202.5s2.5-1.122%202.5-2.5-1.122-2.5-2.5-2.5S9%2019.122%209%2020.5zM5%209c2.206%200%204-1.794%204-4S7.206%201%205%201%201%202.794%201%205s1.794%204%204%204zm9%203.5c0-1.378-1.122-2.5-2.5-2.5S9%2011.122%209%2012.5s1.122%202.5%202.5%202.5%202.5-1.122%202.5-2.5zm9%200c0-1.378-1.122-2.5-2.5-2.5S18%2011.122%2018%2012.5s1.122%202.5%202.5%202.5%202.5-1.122%202.5-2.5zm-13%208a.5.5%200%201%200%201%200%20.5.5%200%200%200-1%200zm2%200a.5.5%200%201%200%201%200%20.5.5%200%200%200-1%200zm12%200c0%201.93-1.57%203.5-3.5%203.5a3.503%203.503%200%200%201-3.46-3.002c-.007.001-.013.005-.021.005l-.506.017h-.017a.5.5%200%200%201-.016-.999l.506-.017c.018-.002.035.006.052.007A3.503%203.503%200%200%201%2020.5%2017c1.93%200%203.5%201.57%203.5%203.5zm-1%200c0-1.378-1.122-2.5-2.5-2.5S18%2019.122%2018%2020.5s1.122%202.5%202.5%202.5%202.5-1.122%202.5-2.5z%22%20%2F%3E%3C%2Fns0%3Asvg%3E;" data-icon-source="https://github.com/simple-icons/simple-icons/blob/develop/icons/githubactions.svg">
+          <mxGeometry x="18" y="30" width="48" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="support_github_title" parent="support_github" vertex="1" value="GitHub Actions" style="html=1;whiteSpace=wrap;fillColor=none;strokeColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Segoe UI;fontColor=#18344E;fontSize=23;fontStyle=1;">
+          <mxGeometry x="85" y="12" width="495" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="support_github_body" parent="support_github" vertex="1" value="Pinned actions; read-only repository token&#10;No cloud login, deployment or raw-evidence uploads" style="html=1;whiteSpace=wrap;fillColor=none;strokeColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Segoe UI;fontColor=#536D82;fontSize=17;fontStyle=0;">
+          <mxGeometry x="85" y="51" width="495" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="support_docker" parent="supporting_tools" vertex="1" value="" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#98B9CE;strokeWidth=1.3;fontFamily=Segoe UI;fontColor=#18344E;container=1;collapsible=0;" data-role="supporting-tool">
+          <mxGeometry x="690" y="58" width="630" height="116" as="geometry" />
+        </mxCell>
+        <mxCell id="support_docker_icon" parent="support_docker" vertex="1" value="" style="shape=image;html=1;aspect=fixed;imageAspect=1;image=data:image/svg+xml,%3Cns0%3Asvg%20xmlns%3Ans0%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20role%3D%22img%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22%232496ED%22%3E%3Cns0%3Atitle%3EDocker%3C%2Fns0%3Atitle%3E%3Cns0%3Apath%20d%3D%22M13.983%2011.078h2.119a.186.186%200%2000.186-.185V9.006a.186.186%200%2000-.186-.186h-2.119a.185.185%200%2000-.185.185v1.888c0%20.102.083.185.185.185m-2.954-5.43h2.118a.186.186%200%2000.186-.186V3.574a.186.186%200%2000-.186-.185h-2.118a.185.185%200%2000-.185.185v1.888c0%20.102.082.185.185.185m0%202.716h2.118a.187.187%200%2000.186-.186V6.29a.186.186%200%2000-.186-.185h-2.118a.185.185%200%2000-.185.185v1.887c0%20.102.082.185.185.186m-2.93%200h2.12a.186.186%200%2000.184-.186V6.29a.185.185%200%2000-.185-.185H8.1a.185.185%200%2000-.185.185v1.887c0%20.102.083.185.185.186m-2.964%200h2.119a.186.186%200%2000.185-.186V6.29a.185.185%200%2000-.185-.185H5.136a.186.186%200%2000-.186.185v1.887c0%20.102.084.185.186.186m5.893%202.715h2.118a.186.186%200%2000.186-.185V9.006a.186.186%200%2000-.186-.186h-2.118a.185.185%200%2000-.185.185v1.888c0%20.102.082.185.185.185m-2.93%200h2.12a.185.185%200%2000.184-.185V9.006a.185.185%200%2000-.184-.186h-2.12a.185.185%200%2000-.184.185v1.888c0%20.102.083.185.185.185m-2.964%200h2.119a.185.185%200%2000.185-.185V9.006a.185.185%200%2000-.184-.186h-2.12a.186.186%200%2000-.186.186v1.887c0%20.102.084.185.186.185m-2.92%200h2.12a.185.185%200%2000.184-.185V9.006a.185.185%200%2000-.184-.186h-2.12a.185.185%200%2000-.184.185v1.888c0%20.102.082.185.185.185M23.763%209.89c-.065-.051-.672-.51-1.954-.51-.338.001-.676.03-1.01.087-.248-1.7-1.653-2.53-1.716-2.566l-.344-.199-.226.327c-.284.438-.49.922-.612%201.43-.23.97-.09%201.882.403%202.661-.595.332-1.55.413-1.744.42H.751a.751.751%200%2000-.75.748%2011.376%2011.376%200%2000.692%204.062c.545%201.428%201.355%202.48%202.41%203.124%201.18.723%203.1%201.137%205.275%201.137.983.003%201.963-.086%202.93-.266a12.248%2012.248%200%20003.823-1.389c.98-.567%201.86-1.288%202.61-2.136%201.252-1.418%201.998-2.997%202.553-4.4h.221c1.372%200%202.215-.549%202.68-1.009.309-.293.55-.65.707-1.046l.098-.288Z%22%20%2F%3E%3C%2Fns0%3Asvg%3E;" data-icon-source="https://github.com/simple-icons/simple-icons/blob/develop/icons/docker.svg">
+          <mxGeometry x="18" y="30" width="48" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="support_docker_title" parent="support_docker" vertex="1" value="Docker test image" style="html=1;whiteSpace=wrap;fillColor=none;strokeColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Segoe UI;fontColor=#18344E;fontSize=23;fontStyle=1;">
+          <mxGeometry x="85" y="12" width="525" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="support_docker_body" parent="support_docker" vertex="1" value="Offline Python tests; non-root; read-only runtime&#10;Network disabled; no credentials, state or evidence copied" style="html=1;whiteSpace=wrap;fillColor=none;strokeColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Segoe UI;fontColor=#536D82;fontSize=17;fontStyle=0;">
+          <mxGeometry x="85" y="51" width="525" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="support_build_test" parent="supporting_tools" edge="1" source="support_github" target="support_docker" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;endSize=9;strokeColor=#2088B8;strokeWidth=2.3;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="supporting_note" parent="supporting_tools" vertex="1" value="The operator reviews source checks before the secure pilot. Registered requests still run inside the two cloud VMs." style="html=1;whiteSpace=wrap;fillColor=none;strokeColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Segoe UI;fontColor=#365E78;fontSize=17;fontStyle=0;">
+          <mxGeometry x="20" y="188" width="1300" height="31" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

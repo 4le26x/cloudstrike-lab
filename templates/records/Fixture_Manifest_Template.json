@@ -1,0 +1,75 @@
+{
+  "status": "Expected seed content only; no deployed observations",
+  "fixtures": [
+    {
+      "cloud": "AWS",
+      "object": "own/document.txt",
+      "expected_utf8_bytes": "SYNTHETIC own-department document\n",
+      "expected_sha256": "e3960e3710bb9b01feb2d1b8813806da4d2b535c5dd93af40f5ac39bbb4efe8e",
+      "observed_sha256": null,
+      "observed_version_id": null,
+      "observed_utc": null,
+      "evidence_id": null
+    },
+    {
+      "cloud": "AWS",
+      "object": "other/document.txt",
+      "expected_utf8_bytes": "SYNTHETIC other-department document\n",
+      "expected_sha256": "3602283f63fac3177524710ee52e1551d18677c19b528ec8aeb49481a834df66",
+      "observed_sha256": null,
+      "observed_version_id": null,
+      "observed_utc": null,
+      "evidence_id": null
+    },
+    {
+      "cloud": "AWS",
+      "object": "reference/guide.txt",
+      "expected_utf8_bytes": "SYNTHETIC read-only reference\n",
+      "expected_sha256": "b3a4fb5c1b9e727a7e4ea09e31a0addd8e00fb4d33e0f6f147490b2581e2e4ec",
+      "observed_sha256": null,
+      "observed_version_id": null,
+      "observed_utc": null,
+      "evidence_id": null
+    },
+    {
+      "cloud": "AWS",
+      "object": "output/placeholder.txt",
+      "expected_utf8_bytes": "SYNTHETIC output placeholder\n",
+      "expected_sha256": "5d885119eba8cd352864a47f91a30461884a13040052c02d0150f75601cfe2d9",
+      "observed_sha256": null,
+      "observed_version_id": null,
+      "observed_utc": null,
+      "evidence_id": null
+    },
+    {
+      "cloud": "Azure",
+      "object": "own/document.txt",
+      "expected_utf8_bytes": "SYNTHETIC own-department document\n",
+      "expected_sha256": "e3960e3710bb9b01feb2d1b8813806da4d2b535c5dd93af40f5ac39bbb4efe8e",
+      "observed_sha256": null,
+      "observed_version_id": null,
+      "observed_utc": null,
+      "evidence_id": null
+    },
+    {
+      "cloud": "Azure",
+      "object": "other/document.txt",
+      "expected_utf8_bytes": "SYNTHETIC other-department document\n",
+      "expected_sha256": "3602283f63fac3177524710ee52e1551d18677c19b528ec8aeb49481a834df66",
+      "observed_sha256": null,
+      "observed_version_id": null,
+      "observed_utc": null,
+      "evidence_id": null
+    },
+    {
+      "cloud": "Azure",
+      "object": "reference/document.txt",
+      "expected_utf8_bytes": "SYNTHETIC read-only reference\n",
+      "expected_sha256": "b3a4fb5c1b9e727a7e4ea09e31a0addd8e00fb4d33e0f6f147490b2581e2e4ec",
+      "observed_sha256": null,
+      "observed_version_id": null,
+      "observed_utc": null,
+      "evidence_id": null
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+PAIRED SCENARIO TRIAL
+Make 12 completed scenario-trial copies: T1/T2/T3 for four scenarios.
+Each record contains six individual evaluations and three case pairs; total 72
+evaluations and 36 case pairs, including 12 prohibited pairs.
+Trial / scenario / operator / UTC window: [ENTER]
+Scenario values: aws_excess_read, aws_unnecessary_write, azure_excess_read, azure_unnecessary_write.
+State sequence: hardened -> only selected fault -> before measurement -> fault removed -> after measurement.
+Expected order: prohibited, required, secure control.
+Before expectations: ALLOW, ALLOW, DENY. After: DENY, ALLOW, DENY.
+Evaluation IDs (3 before + 3 after) from working_results.csv: [ENTER]
+Identity mapping / configuration version / fixture hashes and versions: [ENTER]
+Before plan and effective policy/role evidence: [ENTER]
+Fault-application UTC (session timeline) / propagation checks / probe invocation ID: [ENTER]
+Readiness protocol version / R1 grant listing ID / wait used and earliest UTC / no request in between (before): [ENTER]
+AWS fixture gate pre-check and post-check evidence IDs (before): [ENTER]
+Before stdout and stderr files / process exit / raw-result IDs: [ENTER]
+Observed three before outcomes: [ENTER]
+Remediation plan / permission-only change / apply UTC (session timeline): [ENTER]
+Unexpected fixture, VM or image changes and handling: [ENTER]
+Propagation readiness evidence / after invocation ID: [ENTER]
+R1 grant listing ID / wait used and earliest UTC / no request in between (after): [ENTER]
+AWS fixture gate pre-check and post-check evidence IDs (after): [ENTER]
+After stdout and stderr files / process exit / raw-result IDs: [ENTER]
+Observed three after outcomes: [ENTER]
+Audit correlations and gaps: [ENTER]
+Required-operation regression / rollback / correction: [ENTER]
+Pair decision (valid expected, valid unexpected, invalid technical) and reason: [ENTER]
+Reviewer / evidence IDs / next action: [ENTER]
+Deployment used for this pair: session, apply UTC, record 02 copy; previous session's export and destroy verification: [ENTER]
+Do not keep retrying solely to obtain a favorable result. Preserve all attempts and document the reason for each rerun.
+
+Per-case validity and selected attempt IDs (record 12): [ENTER]
+Claim/KPI review and paired transition classification (record 11): [ENTER]
+State business expectation separately from intentionally faulty before expectation.

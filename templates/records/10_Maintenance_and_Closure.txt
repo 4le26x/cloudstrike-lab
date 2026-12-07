@@ -1,0 +1,25 @@
+MAINTENANCE AND CLOSURE
+Owner / daily cost reviewer / permission-change reviewer: [ENTER]
+Cadence and triggers: permission or image change, unexpected result, log gap, budget alert, redeployment [ENTER]
+Required retests / rollback threshold / exception process: [ENTER]
+Evidence retention duration, location, access, backup and deletion policy: [ENTER]
+
+SESSION TEARDOWN -- make one copy for PILOT, T1, T2 and T3 (and any split deployment); the T3 copy also completes FINAL CLOSURE.
+Session / deployment apply UTC: [ENTER]
+Final raw results and audit exports / manifest hashes verified: [ENTER]
+Final secure configuration evidence / destroy plan and reviewed scope: [ENTER]
+Destroy execution UTC / output / failed removals: [ENTER]
+AWS resource inventory after destroy, including instances, volumes, IPs, buckets, trail, IAM role, instance profile and VPC: [ENTER]
+Azure resource inventory after destroy, including VM, disks, IP, storage and workspace: [ENTER]
+Residual resources, owner and deletion plan (NetworkWatcherRG / NetworkWatcher_<region> is an expected platform residual, not a teardown failure): [ENTER]
+CloudTrail log-file validation (stop-logging, final digest, validate-logs --verbose) result, or not performed / unvalidated window: [ENTER]
+
+FINAL CLOSURE
+Billing check UTC / amount / pending billing / next review date (at least 72 hours after the last destroy; gross cost and credits shown separately): [ENTER]
+Final actual cost vs ceiling / evidence IDs: [ENTER]
+Operator Blob data role (Storage Blob Data Contributor, record 01) removed after the final destroy: removal UTC / evidence ID: [ENTER]
+Reuse conditions: refresh source guidance, verify versions/roles, validate pilot and rerun acceptance.
+No automatic cloud deletion or billing action is performed by this template.
+
+DELIVERABLE CHECKLIST (proposal G and Table 10), with version / location / evidence ID / status for each: Terraform configuration and variable examples; versioned access matrix and fixture manifest; probes and helpers; GitHub Actions workflow; Dockerfile and .dockerignore; offline tests and source-check records; baseline/retest dataset; as-built architecture and workflow diagrams; risk register; cost and effort records; change and rollback procedure; access-review and regression-testing runbook; 60-minute training guide and record 09; final report; supporting evidence PDF: [ENTER]
+PHASE AND GATE LOG: phase / planned dates / actual start and end / gate decision / evidence ID / student hours (Task 3 plan: 62 hours) - link the private phase/gate record: [ENTER]

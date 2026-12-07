@@ -1,0 +1,29 @@
+CLOUDSTRIKE PUBLIC BLANK TEMPLATES
+
+These templates support the original Task 2 design. They contain planning
+values and expected outcomes, not measured results. Copy them to private
+storage outside the repository before entering identifiers or observations.
+
+1. Read TERRAFORM_EXECUTION_GUIDE.txt and research/Source_Register.txt.
+2. Adopt records/Rules_of_Engagement.txt for your own authorized lab and
+   complete record 01 before the pilot. Confirm any academic gates privately.
+3. Freeze the matrix, probe/source/provider/image versions and fixture bytes.
+   Keep evidence/planned_evaluations.csv unchanged. Fill a private copy of
+   working_results.csv using research/Results_Data_Dictionary.txt.
+4. Use record 02 and Fixture_Manifest_Template.json for identities/fixtures;
+   duplicate record 03 for each scenario/trial, yielding 12 primary records.
+5. Record readiness/fixture evidence for each measured invocation, including
+   before, after, repairs and follow-ups. Record each clean deployment's
+   secure gates separately. Retain every invocation in record 12.
+6. Use records 04-12, evidence CSVs and the procedure draft as events occur.
+   Blank means not observed. Planning risks, owners and targets are not findings.
+7. Reconcile 72 evaluations, 36 case pairs and 12 scenario-trial records.
+   Source checks, pilot/readiness gates and follow-ups are outside the 72.
+8. Export and verify private evidence before every teardown. Never put filled
+   templates, raw logs, state/plans or credentials in this public repository.
+
+The execution runbook governs the session order. The lab README and Terraform
+Beginner Guide explain the source. ../../docs/TRAINING.md contains a short
+self-paced lesson. Academic reports and private calculator exports are not
+distributed here. Any later report must distinguish actual evidence from
+expected outcomes and disclose gaps, errors and valid unexpected results.

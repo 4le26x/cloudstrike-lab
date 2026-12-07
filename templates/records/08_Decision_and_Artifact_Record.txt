@@ -1,0 +1,9 @@
+DECISION AND ARTIFACT ADOPTION
+Decision ID / UTC / modeled decision maker: [ENTER]
+Evidence considered / alternatives / selected change / rationale: [ENTER]
+Required operation preserved / residual exposure / exception: [ENTER]
+Policy or procedure title / version / owner / effective date: [ENTER]
+Validation trial and case IDs / actual changes from draft: [ENTER]
+Adoption decision and evidence / remaining actions: [ENTER]
+Final artifact file / SHA-256 / report location: [ENTER]
+The original access-review procedure can satisfy artifact H when finalized against actual implementation. A planned drawing alone is not an as-built artifact.

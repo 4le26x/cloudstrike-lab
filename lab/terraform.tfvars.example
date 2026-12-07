@@ -1,0 +1,33 @@
+# SETUP TEMPLATE: copy once to terraform.tfvars and fill the placeholders.
+# Do not overwrite an existing configured terraform.tfvars when starting a trial.
+# Account IDs/names are inputs, not credentials. Authenticate through AWS/Azure
+# CLI or supported environment credentials; never paste tokens or private keys.
+# How to use each setting: "Terraform Beginner Guide.txt" in this directory.
+
+# Dedicated AWS lab account (12 digits, from aws sts get-caller-identity).
+# Terraform stops if your AWS credentials belong to a different account.
+aws_account_id             = "REPLACE_WITH_12_DIGIT_AWS_ACCOUNT_ID"
+# Dedicated Azure lab subscription selected with az account set.
+azure_subscription_id      = "00000000-0000-0000-0000-000000000000"
+# Globally unique; data bucket plus the automatically appended -audit bucket.
+aws_bucket_name            = "replace-with-globally-unique-lab-name"
+# Globally unique, 3-24 lowercase letters/digits, without hyphens.
+azure_storage_account_name = "replacewithunique123"
+# Paste the .pub file contents, never the private-key file.
+azure_admin_ssh_public_key = "ssh-ed25519 REPLACE_WITH_YOUR_PUBLIC_KEY"
+# Resolve once in aws_region; freeze this exact AL2023 x86_64 AMI before trials.
+aws_ami_id                 = "REPLACE_WITH_REGIONAL_AL2023_AMI_ID"
+# Availability Zone ID (for example use1-az1) in aws_region that offers t3.micro;
+# find it with describe-instance-type-offerings (see the guide) and freeze it.
+aws_availability_zone_id   = "REPLACE_WITH_AZ_ID_OFFERING_T3_MICRO"
+# Exact version for the Ubuntu publisher/offer/SKU specified in azure.tf.
+azure_image_version        = "REPLACE_WITH_EXACT_UBUNTU_IMAGE_VERSION"
+
+# Keep the safe default. Turn on only one fault for a scoped baseline trial.
+# Prefer the supplied states/*.tfvars overrides instead of editing these for
+# every scenario: terraform plan -var-file=states/secure.tfvars -out=secure.tfplan
+# A command-line -var-file overrides the same settings in terraform.tfvars.
+# Source: https://developer.hashicorp.com/terraform/language/values/variables
+enable_faults = false
+aws_fault     = "none"
+azure_fault   = "none"

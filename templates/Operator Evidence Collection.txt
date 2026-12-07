@@ -1,0 +1,337 @@
+CLOUDSTRIKE OPERATOR EVIDENCE COLLECTION
+Prepared 3 November 2026. Read-only examples; NOT run against cloud accounts.
+Run from lab in PowerShell after authentication and scope checks, from the
+hardened pilot onward (sections 2-5A once per deployment, section 6 after destroy).
+These operator exports are outside the 72 registered workload evaluations.
+Use actual values and a fresh private directory outside destroyable resources.
+Do not paste tokens, private keys, state or unredacted exports into GitHub or reports.
+
+1. CAPTURE NATIVE OUTPUT BEFORE PARSING
+Set $evidence to this session's private folder (one subfolder per session under
+the private evidence root, outside templates and lab; the same variable
+as TERRAFORM_EXECUTION_GUIDE.txt), verify the resolved location and run this
+block once.
+Save-JsonEvidence makes one native AWS/Azure CLI call, retains stdout/stderr,
+exit status and collection UTC, then stops on failure. It does not hide gaps.
+Commands below return JSON objects from successful calls. No cloud writes occur.
+
+  $PrivateRoot = $evidence
+  if (-not $PrivateRoot -or $PrivateRoot -like 'REPLACE*') { throw 'Set $evidence to the private session folder first.' }
+  $PrivateRoot = (Resolve-Path -LiteralPath $PrivateRoot -ErrorAction Stop).Path
+  $EvidenceRun = Join-Path $PrivateRoot ('operator-' + [DateTime]::UtcNow.ToString('yyyyMMddTHHmmssZ') + '-' + [guid]::NewGuid().ToString('N'))
+  New-Item -ItemType Directory -Path $EvidenceRun -ErrorAction Stop | Out-Null
+  function Save-JsonEvidence {
+    param([ValidateSet('aws','az')][string]$Tool, [string[]]$NativeArguments,
+          [ValidatePattern('^[A-Za-z0-9_-]+$')][string]$Label)
+    $stdout = Join-Path $EvidenceRun ($Label + '.json')
+    $stderr = Join-Path $EvidenceRun ($Label + '.stderr.txt')
+    $metadata = Join-Path $EvidenceRun ($Label + '.metadata.json')
+    if ((Test-Path -LiteralPath $stdout) -or (Test-Path -LiteralPath $stderr) -or (Test-Path -LiteralPath $metadata)) { throw 'Use a new label or collection directory.' }
+    $started = [DateTime]::UtcNow.ToString('o')
+    $nativeExit = $null
+    $invocationError = $null
+    $local:PSNativeCommandUseErrorActionPreference = $false
+    try {
+      Get-Command -Name $Tool -CommandType Application -ErrorAction Stop | Out-Null
+      & $Tool @NativeArguments 1> $stdout 2> $stderr
+      $nativeExit = $LASTEXITCODE
+    } catch {
+      $invocationError = $_.Exception.Message
+      $invocationError | Add-Content -LiteralPath $stderr -Encoding UTF8
+    } finally {
+      [ordered]@{tool=$Tool; arguments=$NativeArguments; started_utc=$started;
+        completed_utc=[DateTime]::UtcNow.ToString('o'); exit_code=$nativeExit;
+        invocation_error=$invocationError} | ConvertTo-Json -Depth 8 |
+        Set-Content -LiteralPath $metadata -Encoding UTF8
+    }
+    if ($invocationError -or $null -eq $nativeExit -or $nativeExit -ne 0) { throw "Collection failed: $Label; inspect retained metadata and stderr." }
+    Get-Content -LiteralPath $stdout -Raw | ConvertFrom-Json
+  }
+
+The JSON files preserve the CLI rendering, not the original service wire bytes.
+Retain authoritative downloaded log/object bytes separately. If a visible policy
+or diagnostic query fails, record the exact error; do not label it absent.
+Native tool versions, operator identity and actual source references belong in
+records 01, 02 and 04 plus the evidence manifest. Do not collect access tokens.
+
+2. AWS IDENTITY AND GRANTS
+Fill from reviewed Terraform outputs (not example IDs). The instance profile is
+resolved from the actual attachment; do not assume the role solely from its name.
+
+  $Region = 'REPLACE_REGION'
+  $InstanceId = 'REPLACE_EC2_INSTANCE_ID'
+  $Bucket = 'REPLACE_DATA_BUCKET'
+  $caller = Save-JsonEvidence aws @('sts','get-caller-identity','--output','json') 'aws-operator'
+  $instance = Save-JsonEvidence aws @('ec2','describe-instances','--instance-ids',$InstanceId,'--region',$Region,'--output','json') 'aws-instance'
+  $profileArn = $instance.Reservations[0].Instances[0].IamInstanceProfile.Arn
+  if (-not $profileArn) { throw 'No instance profile found; investigate before measurement.' }
+  $profileName = ($profileArn -split '/')[-1]
+  $profile = Save-JsonEvidence aws @('iam','get-instance-profile','--instance-profile-name',$profileName,'--output','json') 'aws-profile'
+  if (@($profile.InstanceProfile.Roles).Count -ne 1) { throw 'Unexpected role mapping.' }
+  $RoleName = $profile.InstanceProfile.Roles[0].RoleName
+  $role = Save-JsonEvidence aws @('iam','get-role','--role-name',$RoleName,'--output','json') 'aws-role'
+  $inline = Save-JsonEvidence aws @('iam','list-role-policies','--role-name',$RoleName,'--output','json') 'aws-inline-index'
+  $policyNumber = 0
+  foreach ($policyName in $inline.PolicyNames) {
+    $policyNumber++
+    Save-JsonEvidence aws @('iam','get-role-policy','--role-name',$RoleName,'--policy-name',$policyName,'--output','json') ('aws-inline-' + $policyNumber) | Out-Null
+  }
+  $attached = Save-JsonEvidence aws @('iam','list-attached-role-policies','--role-name',$RoleName,'--output','json') 'aws-attached-index'
+  $policyNumber = 0
+  foreach ($policy in $attached.AttachedPolicies) {
+    $policyNumber++
+    $meta = Save-JsonEvidence aws @('iam','get-policy','--policy-arn',$policy.PolicyArn,'--output','json') ('aws-managed-meta-' + $policyNumber)
+    Save-JsonEvidence aws @('iam','get-policy-version','--policy-arn',$policy.PolicyArn,'--version-id',$meta.Policy.DefaultVersionId,'--output','json') ('aws-managed-version-' + $policyNumber) | Out-Null
+  }
+  Save-JsonEvidence aws @('ssm','describe-instance-information','--filters',"Key=InstanceIds,Values=$InstanceId",'--region',$Region,'--output','json') 'aws-ssm-ping' | Out-Null
+  Save-JsonEvidence aws @('cloudtrail','get-trail-status','--name','capstone-storage-lab','--region',$Region,'--output','json') 'aws-trail-status' | Out-Null
+  Save-JsonEvidence aws @('s3api','get-bucket-policy','--bucket',$Bucket,'--region',$Region,'--output','json') 'aws-bucket-policy' | Out-Null
+
+Keep pagination enabled. get-role includes trust policy and permissions-boundary
+metadata. If a boundary is present, export its default policy version separately.
+Record organization/service-control/resource-control/session restrictions or
+visibility limits. These files show visible grants, not all effective permissions.
+Compare the role ARN to the probe assumed-role session and CloudTrail sessionIssuer.
+The operator caller identity is not the measured workload identity.
+Expected: aws.tf puts no bucket policy on the DATA bucket (only the audit bucket
+has one), so this last call normally ends with NoSuchBucketPolicy (CLI exit 254)
+and Save-JsonEvidence stops with "Collection failed: aws-bucket-policy". Open
+aws-bucket-policy.stderr.txt: NoSuchBucketPolicy is the retained evidence that no
+policy exists, not a failed export. AccessDenied or any other error is an
+unresolved check, not evidence that no policy exists.
+Proceed only if aws-ssm-ping shows PingStatus Online (and, in section 4, the
+Azure VM agent is Ready). In each session's secure checks, wait at least 5
+minutes after the AWS secure captures, repeat get-trail-status under a new label
+and confirm IsLogging is true, LatestDeliveryError is absent and
+LatestDeliveryTime is later than those captures.
+
+3. AWS VERSIONED FIXTURE AND DELIVERED AUDIT LOGS
+Inventory every applicable exact fixture key; example is reference/guide.txt.
+Select an actual VersionId for the exact key from the retained inventory.
+
+  $versions = Save-JsonEvidence aws @('s3api','list-object-versions','--bucket',$Bucket,'--prefix','reference/guide.txt','--region',$Region,'--output','json') 'aws-reference-versions'
+  $VersionId = 'REPLACE_SELECTED_EXACT_VERSION_ID'
+  $FixtureFile = Join-Path $EvidenceRun 'aws-reference-original.bin'
+  Save-JsonEvidence aws @('s3api','get-object','--bucket',$Bucket,'--key','reference/guide.txt','--version-id',$VersionId,'--region',$Region,'--output','json',$FixtureFile) 'aws-reference-download' | Out-Null
+  Get-FileHash -LiteralPath $FixtureFile -Algorithm SHA256 | Format-List | Out-File -LiteralPath (Join-Path $EvidenceRun 'aws-reference-sha256.txt')
+
+The download uses operator GetObjectVersion rights, never a widened workload role.
+Do not pipe binary bytes through text commands. Retain hash AND version; same-byte
+test PUTs can create new versions. --prefix may include other keys; match exactly.
+For delivered audit data, select actual audit bucket/account ID and export after
+checking delivery coverage. Use a new directory, preserve gzip originals/digests
+and omit --delete. Run this native command, then immediately check its exit code:
+
+  $AuditBucket = 'REPLACE_AUDIT_BUCKET'
+  $AccountId = $caller.Account
+  $AuditDirectory = Join-Path $EvidenceRun 'aws-delivered-audit'
+  & {
+    $local:PSNativeCommandUseErrorActionPreference = $false
+    $syncExit = $null
+    $syncError = $null
+    $syncStarted = [DateTime]::UtcNow.ToString('o')
+    $syncMetadata = Join-Path $EvidenceRun 'aws-audit-sync.metadata.json'
+    if ((Test-Path -LiteralPath $AuditDirectory) -or (Test-Path -LiteralPath $syncMetadata)) { throw 'Use a fresh collection directory for this export.' }
+    try {
+      aws s3 sync "s3://$AuditBucket/AWSLogs/$AccountId/" $AuditDirectory --region $Region 1> (Join-Path $EvidenceRun 'aws-audit-sync.stdout.txt') 2> (Join-Path $EvidenceRun 'aws-audit-sync.stderr.txt')
+      $syncExit = $LASTEXITCODE
+    } catch { $syncError = $_.Exception.Message }
+    finally {
+      [ordered]@{started_utc=$syncStarted; completed_utc=[DateTime]::UtcNow.ToString('o');
+        source="s3://$AuditBucket/AWSLogs/$AccountId/"; region=$Region;
+        exit_code=$syncExit; invocation_error=$syncError} | ConvertTo-Json |
+        Set-Content -LiteralPath $syncMetadata -Encoding UTF8
+    }
+    if ($syncError -or $null -eq $syncExit -or $syncExit -ne 0) { throw 'Audit download failed; retain metadata and stderr.' }
+  }
+
+Use trail-delivered S3 data events, not Event history/lookup-events for object access.
+Record download UTC, source URI, intended request window and missing coverage.
+If using CloudTrail validate-logs, run it against the actual trail ARN/time window
+BEFORE teardown; it checks digest-referenced original S3 objects, not local copies.
+Preserve its stdout/stderr/exit result and both downloaded log and digest originals.
+If you use CloudTrail log-file validation: after the last pair's records have
+arrived, run aws cloudtrail stop-logging --name capstone-storage-lab --region
+<region> (the one operator change in this guide; session end only). Wait until
+the final digest appears under AWSLogs/<account>/CloudTrail-Digest/<region>/,
+with a limit of 20 minutes; if it has not appeared, record the unvalidated
+window as a gap and continue. Then run aws cloudtrail validate-logs --trail-arn
+<trail ARN> --start-time <session start UTC> --region <region> --verbose, keep
+the output, and check that its "Results found for" line covers the session
+window. Then export and destroy. Otherwise record in record 10 that log-file
+validation was not performed for this session.
+
+4. AZURE IDENTITY, ASSIGNMENTS AND ROLE DEFINITIONS
+Use the verified subscription and Terraform output values. Entra login is the
+operator, while the VM system-assigned managed identity runs measured requests.
+
+  $SubscriptionId = 'REPLACE_LAB_SUBSCRIPTION_ID'
+  $Group = 'REPLACE_RESOURCE_GROUP'
+  $Vm = 'REPLACE_VM_NAME'
+  $Account = 'REPLACE_STORAGE_ACCOUNT'
+  Save-JsonEvidence az @('account','show','--subscription',$SubscriptionId,'--output','json') 'azure-operator-account' | Out-Null
+  $identity = Save-JsonEvidence az @('vm','identity','show','--resource-group',$Group,'--name',$Vm,'--subscription',$SubscriptionId,'--output','json') 'azure-vm-identity'
+  $PrincipalId = $identity.principalId
+  if (-not $PrincipalId) { throw 'Missing system identity; investigate before measurement.' }
+  Save-JsonEvidence az @('vm','get-instance-view','--resource-group',$Group,'--name',$Vm,'--subscription',$SubscriptionId,'--output','json') 'azure-vm-instance-view' | Out-Null
+  $storage = Save-JsonEvidence az @('storage','account','show','--resource-group',$Group,'--name',$Account,'--subscription',$SubscriptionId,'--output','json') 'azure-storage'
+  $definitionNumber = 0
+  foreach ($container in @('own','other','reference','output')) {
+    $scope = $storage.id + '/blobServices/default/containers/' + $container
+    $assignments = Save-JsonEvidence az @('role','assignment','list','--assignee-object-id',$PrincipalId,'--fill-principal-name','false','--include-inherited','--scope',$scope,'--subscription',$SubscriptionId,'--output','json') ('azure-roles-' + $container)
+    foreach ($assignment in $assignments) {
+      $definitionNumber++
+      $roleDefinitionId = $assignment.roleDefinitionId
+      Save-JsonEvidence az @('role','definition','show','--id',$roleDefinitionId,'--subscription',$SubscriptionId,'--output','json') ('azure-definition-' + $definitionNumber) | Out-Null
+    }
+  }
+
+Query all four container scopes, including inherited grants. An account-scope
+query can miss grants on child containers. Record conditions, deny assignments,
+unexamined group grants or other visibility limits; listing is not effective-access
+proof. Avoid Graph name lookup by using the object ID and fill-principal-name false.
+Map actual probe client_id to RequesterAppId and this principalId to RequesterObjectId.
+Do not assume those two identity identifiers are interchangeable.
+Proceed only if instanceView.vmAgent.statuses[0].displayStatus in
+azure-vm-instance-view is Ready (Run Command depends on the VM agent). The loop
+leaves $container = 'output'; set $container explicitly before reusing it.
+
+5. AZURE FIXTURE AND LOG QUERY
+Use operator Entra data rights and --auth-mode login; do not enable Shared Key or
+change measured workload permissions to make an evidence export succeed.
+
+  $blobVersions = Save-JsonEvidence az @('storage','blob','list','--account-name',$Account,'--container-name','reference','--prefix','document.txt','--include','v','--auth-mode','login','--output','json') 'azure-reference-versions'
+  $BlobVersion = 'REPLACE_SELECTED_EXACT_VERSION_ID'
+  $BlobFile = Join-Path $EvidenceRun 'azure-reference-original.bin'
+  Save-JsonEvidence az @('storage','blob','download','--account-name',$Account,'--container-name','reference','--name','document.txt','--version-id',$BlobVersion,'--file',$BlobFile,'--overwrite','false','--auth-mode','login','--output','json') 'azure-reference-download' | Out-Null
+  Get-FileHash -LiteralPath $BlobFile -Algorithm SHA256 | Format-List | Out-File -LiteralPath (Join-Path $EvidenceRun 'azure-reference-sha256.txt')
+  $workspaces = Save-JsonEvidence az @('monitor','log-analytics','workspace','list','--resource-group',$Group,'--subscription',$SubscriptionId,'--output','json') 'azure-workspaces'
+
+Select the actual workspace from the retained list. Use customerId (workspace GUID),
+not its ARM resource ID. Edit the KQL template to the actual UTC window/account/
+client ID, save that exact query privately, and point KqlFile to it.
+az monitor log-analytics query is an Azure CLI extension command. Install it once
+(az extension add --name log-analytics) and record az extension show --name
+log-analytics --query version in record 01. On Windows az is az.cmd, which cuts
+a multi-line argument at its first line break and drops double quotes, so pass
+the query file with the @ prefix as below.
+
+  $WorkspaceGuid = 'REPLACE_WORKSPACE_CUSTOMER_ID'
+  $KqlFile = 'REPLACE_PRIVATE_PATH_TO_ACTUAL_QUERY.kql'
+  $KqlCopy = Join-Path $EvidenceRun 'azure-blob-log-query.kql'
+  Copy-Item -LiteralPath (Resolve-Path -LiteralPath $KqlFile -ErrorAction Stop).Path -Destination $KqlCopy -ErrorAction Stop
+  Get-FileHash -LiteralPath $KqlCopy -Algorithm SHA256 | Format-List | Out-File -LiteralPath (Join-Path $EvidenceRun 'azure-blob-log-query.kql.sha256.txt')
+  Save-JsonEvidence az @('monitor','log-analytics','query','--workspace',$WorkspaceGuid,'--analytics-query',('@' + $KqlCopy),'--subscription',$SubscriptionId,'--output','json') 'azure-blob-log-query' | Out-Null
+
+Fallback: run the same query in the portal Logs blade, export CSV and hash it
+before destroy. Run this export once in the pilot before relying on it. For
+Azure, match ClientRequestId to the probe's x_ms_client_request_id in
+probe.stderr.txt first; a missing match is a gap, never a DENY.
+
+Record request and acquisition windows, identity/action/object criteria, candidates,
+missing/ambiguous events and possible ingestion delay in record 04. Do not force a
+one-to-one match or turn a query failure into a denial. Retain diagnostic settings
+and a readable query export alongside the actual observations.
+
+5A. AS-BUILT, NETWORK AND AUDIT CONFIGURATION
+Run once per deployment, after the execution guide's secure checks and before
+the first fault, once sections 2-5 have set $instance, $Bucket, $AuditBucket,
+$storage, $Group and $SubscriptionId. These operator control-plane reads are
+outside the 72 and do not affect readiness rule R3. Keep the two Terraform text
+files private; never use -json state output.
+
+  terraform state list 1> (Join-Path $EvidenceRun 'tf-state-list.txt'); if ($LASTEXITCODE -ne 0) { throw 'state list failed' }
+  terraform show -no-color 1> (Join-Path $EvidenceRun 'tf-state-show.txt'); if ($LASTEXITCODE -ne 0) { throw 'show failed' }
+  $sgIds = @($instance.Reservations[0].Instances[0].SecurityGroups | ForEach-Object { $_.GroupId })
+  Save-JsonEvidence aws (@('ec2','describe-security-groups','--group-ids') + $sgIds + @('--region',$Region,'--output','json')) 'aws-security-groups' | Out-Null
+  $bucketNumber = 0
+  foreach ($b in @($Bucket,$AuditBucket)) {
+    $bucketNumber++
+    Save-JsonEvidence aws @('s3api','get-public-access-block','--bucket',$b,'--region',$Region,'--output','json') ('aws-public-access-block-' + $bucketNumber) | Out-Null
+    Save-JsonEvidence aws @('s3api','get-bucket-encryption','--bucket',$b,'--region',$Region,'--output','json') ('aws-bucket-encryption-' + $bucketNumber) | Out-Null
+  }
+  Save-JsonEvidence aws @('s3api','get-bucket-versioning','--bucket',$Bucket,'--region',$Region,'--output','json') 'aws-data-bucket-versioning' | Out-Null
+  Save-JsonEvidence aws @('cloudtrail','get-event-selectors','--trail-name','capstone-storage-lab','--region',$Region,'--output','json') 'aws-trail-selectors' | Out-Null
+  Save-JsonEvidence aws @('cloudtrail','get-trail-status','--name','capstone-storage-lab','--region',$Region,'--output','json') 'aws-trail-status-asbuilt' | Out-Null
+  Save-JsonEvidence az @('network','nsg','show','--resource-group',$Group,'--name','nsg-capstone-storage-lab','--subscription',$SubscriptionId,'--output','json') 'azure-nsg' | Out-Null
+  Save-JsonEvidence az @('network','vnet','subnet','show','--resource-group',$Group,'--vnet-name','vnet-capstone-storage-lab','--name','snet-workload','--subscription',$SubscriptionId,'--output','json') 'azure-subnet' | Out-Null
+  Save-JsonEvidence az @('monitor','diagnostic-settings','list','--resource',($storage.id + '/blobServices/default'),'--subscription',$SubscriptionId,'--output','json') 'azure-blob-diagnostics' | Out-Null
+  Save-JsonEvidence az @('resource','list','--resource-group',$Group,'--subscription',$SubscriptionId,'--output','json') 'azure-resource-inventory' | Out-Null
+
+Versioning is read for the data bucket only; aws.tf does not version the audit
+bucket. Cite these files from record 02 ('section 5A files').
+
+6. READ-ONLY TEARDOWN VERIFICATION AFTER REVIEWED DESTROY
+Keep the original IDs before destroy. Query them afterwards and preserve service
+responses/status. A query error is an unresolved check. AWS may retain terminated
+instance entries temporarily; inspect lifecycle state, not row count alone.
+Use new collection labels or a fresh directory for follow-up exports.
+
+  $groupExists = Save-JsonEvidence az @('group','exists','--name',$Group,'--subscription',$SubscriptionId,'--output','json') 'azure-post-destroy-group-exists'
+  if ($groupExists -isnot [bool]) { throw 'Expected a parsed JSON Boolean.' }
+  if ($groupExists) { Write-Output 'Resource group remains; investigate retained resources.' }
+  Save-JsonEvidence aws @('ec2','describe-instances','--instance-ids',$InstanceId,'--region',$Region,'--output','json') 'aws-post-destroy-instance' | Out-Null
+  Save-JsonEvidence aws @('s3api','list-buckets','--output','json') 'aws-post-destroy-visible-buckets' | Out-Null
+  terraform state list 1> (Join-Path $EvidenceRun 'tf-post-destroy-state-list.txt'); if ($LASTEXITCODE -ne 0) { throw 'state list failed' }
+  Save-JsonEvidence aws @('cloudtrail','describe-trails','--region',$Region,'--output','json') 'aws-post-destroy-trails' | Out-Null
+  Save-JsonEvidence aws @('ec2','describe-vpcs','--filters','Name=tag:Name,Values=capstone-storage-lab','--region',$Region,'--output','json') 'aws-post-destroy-vpc' | Out-Null
+  Save-JsonEvidence az @('resource','list','--subscription',$SubscriptionId,'--output','json') 'azure-post-destroy-subscription-resources' | Out-Null
+  Save-JsonEvidence aws @('iam','get-role','--role-name','capstone-storage-lab-workload','--output','json') 'aws-post-destroy-role' | Out-Null
+  Save-JsonEvidence aws @('iam','get-instance-profile','--instance-profile-name','capstone-storage-lab-workload','--output','json') 'aws-post-destroy-profile' | Out-Null
+
+terraform state list prints nothing after a complete destroy. Run the last two
+lines one at a time: NoSuchEntity in their retained stderr means removed, and
+Save-JsonEvidence stops on that non-zero exit as expected. After a failed apply,
+take the IDs from terraform state list and terraform show saved BEFORE the
+destroy, not from outputs. Azure creates NetworkWatcherRG
+(NetworkWatcher_<region>) automatically when the lab VNet is created. It is not
+in Terraform state, has no charge and survives destroy: record it in record 10
+as an expected platform residual, not a teardown failure. Delete it only after
+the final session, if at all, because it is recreated with the next VNet.
+
+Do not cast a string 'false' to [bool]; nonempty strings convert to true.
+Supplement these minimum checks with the saved plan/state inventory: disks/volumes,
+public IPs/network interfaces, logs/workspaces, trail and storage resources, IAM
+roles and any failed deletions. Record last checked billing UTC and a follow-up
+action for delayed usage. A missing group, completed destroy command or empty state
+alone does not certify account-wide removal or a final zero bill.
+
+7. HASH THE CLOSED EXPORT SET
+Enumerate before opening the hash manifest so it cannot try to hash itself.
+Run only when these exports are complete; preserve it outside their source service.
+Use a new directory for a later export set; never overwrite its closing manifest.
+
+  $hashManifest = Join-Path $EvidenceRun 'export-sha256.csv'
+  if (Test-Path -LiteralPath $hashManifest) { throw 'This export set is already closed; use a new collection directory.' }
+  $exportFiles = @(Get-ChildItem -LiteralPath $EvidenceRun -Recurse -File | Where-Object { $_.FullName -ne $hashManifest })
+  $exportFiles | Get-FileHash -Algorithm SHA256 | Export-Csv -LiteralPath $hashManifest -NoTypeInformation -Encoding UTF8
+
+Index actual exports in evidence_manifest.csv and join them through records 02,
+03, 04, 11 and 12. Hash redacted report copies separately. No collection or
+successful live command is claimed by the preparation of this guide.
+
+OFFICIAL REFERENCES CHECKED FOR THESE COMMAND FORMS
+AWS CLI IAM instance profile / role policy / managed default policy version:
+https://docs.aws.amazon.com/cli/latest/reference/iam/get-instance-profile.html
+https://docs.aws.amazon.com/cli/latest/reference/iam/get-role.html
+https://docs.aws.amazon.com/cli/latest/reference/iam/get-role-policy.html
+https://docs.aws.amazon.com/cli/latest/reference/iam/list-attached-role-policies.html
+https://docs.aws.amazon.com/cli/latest/reference/iam/get-policy.html
+https://docs.aws.amazon.com/cli/latest/reference/iam/get-policy-version.html
+AWS policy evaluation and S3 versions/download:
+https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html
+https://docs.aws.amazon.com/cli/latest/reference/s3api/list-object-versions.html
+https://docs.aws.amazon.com/cli/latest/reference/s3api/get-object.html
+CloudTrail audit source and digest validation:
+https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html
+https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-log-file-validation-cli.html
+Azure identity, scoped assignments, role definitions and Blob commands:
+https://learn.microsoft.com/en-us/cli/azure/vm/identity?view=azure-cli-latest
+https://learn.microsoft.com/en-us/cli/azure/role/assignment?view=azure-cli-latest
+https://learn.microsoft.com/en-us/cli/azure/role/definition?view=azure-cli-latest
+https://learn.microsoft.com/en-us/azure/role-based-access-control/deny-assignments
+https://learn.microsoft.com/en-us/cli/azure/storage/blob?view=azure-cli-latest
+Azure logs, workspace query and group existence:
+https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/storagebloblogs
+https://learn.microsoft.com/en-us/cli/azure/monitor/log-analytics?view=azure-cli-latest
+https://learn.microsoft.com/en-us/cli/azure/group?view=azure-cli-latest

@@ -1,0 +1,295 @@
+CLOUDSTRIKE - IMPLEMENTATION AND TECHNOLOGY GUIDE
+Prepared 3 November 2026 | PowerShell 7.2+ (pwsh) | LOCAL READINESS, NOT CLOUD RESULTS
+Source updated 9 and 14 November 2026 before the design freeze. Windows
+PowerShell 5.1 is no longer supported.
+
+1. TECHNOLOGY STACK AND TASK 1 ALIGNMENT
+
+The solution uses Terraform, Python and AWS/Azure native identities and
+logging. GitHub Actions adds credential-free source validation. Docker or
+Podman runs the isolated unit-test image before the pilot (section 4).
+Kubernetes stays outside this capstone's measured implementation. These are
+supporting engineering choices under Waterfall; using GitHub Actions does not
+change the project management methodology.
+
+Technology              Role in this implementation                Decision
+Terraform               Reproducible AWS/Azure VM/storage lab       Core
+Python standard library Registered GET/PUT probes and offline tests Core
+AWS EC2/IAM/S3/SSM      One VM workload identity, data and capture   Core
+CloudTrail              S3 object data events and integrity logs   Core
+Azure VM/managed ID     One VM workload identity and Run Command   Core
+Blob/RBAC/Log Analytics  Scoped data access and StorageBlobLogs     Core
+GitHub Actions          Lint/validate/mocked tests; no cloud login  Include
+Docker or Podman        Non-root, network-disabled unit-test image Pre-pilot
+Kubernetes/EKS/AKS      Clusters, pod identities and orchestration Defer
+
+Task 1 explicitly uses an EC2 instance role and an Azure VM system-assigned
+managed identity. Kubernetes ServiceAccounts and cloud workload federation
+would introduce different identity/trust boundaries and extra infrastructure.
+That is a potential follow-on study requiring revised scope and instructor
+discussion before replacing the approved design. No cluster manifests or
+cluster resources are added. Running Kubernetes only for mock tests is possible
+but adds no necessary evidence for the current research question.
+
+Preserve all of the following:
+- One dedicated AWS account, one Azure lab subscription, one workload identity
+  per cloud; operator/admin identities are separate from measured identities.
+- Four intentional permission scenarios, three registered cases each: 12 cases.
+- Three paired trials before/after remediation: 72 planned evaluations total.
+- Exactly one intentional fault at a time; secure reset between scenario pairs.
+- Each trial runs in its own session on a clean deployment, built after the
+  previous session's evidence is exported and its lab destroyed. T3 therefore
+  still includes a clean redeployment, as Task 1 requires.
+- Same identity/action/object within each pair; a pair never spans a destroy.
+  Map new IDs after every rebuild.
+- Synthetic data only. No production, exploitation, persistence or pivoting.
+
+Master's-level rigor comes from the justified access model, reproducible
+controls, fixed evaluation criteria, validity analysis and attributable audit
+evidence. Adding more platforms is not a substitute for those elements.
+
+2. WHAT IS READY LOCALLY
+
+Implementation files:
+  *.tf, .terraform.lock.hcl       Existing locked two-cloud infrastructure
+  terraform.tfvars.example       Private deployment input template
+  states/*.tfvars                Secure + four explicit fault presets
+  scripts/aws_probe.py           EC2 role probe via the local VM AWS CLI
+  scripts/azure_probe.py         VM managed-identity Blob REST probe
+  scripts/Invoke-Preflight.ps1   Offline/full-prerequisite checks
+  scripts/Invoke-ProbeCapture.ps1 Remote capture with failure-safe hashes
+  tests/test_*_probe.py          Fourteen classification/request/detail tests
+  tests/scope.tftest.hcl         Eight plan-only mocked Terraform checks
+  tests/Test-ProbeCapture.ps1    Ten mocked capture-integrity checks
+  Dockerfile + .dockerignore     Isolated Python unit-test image
+  ../../.github/workflows/lab-ci.yml  Repository-root CI workflow
+
+The eight Terraform runs cover secure defaults, each of four fault grants,
+simultaneous-cloud fault rejection, missing opt-in rejection and empty-fault
+opt-in rejection. Secure checks also inspect required scopes and storage/VM
+safeguards. Both provider names are mocked. These checks validate the planned
+configuration; they do not prove real IAM/RBAC enforcement or log delivery.
+
+The ten capture tests simulate AWS success, a CLI warning on stderr,
+submission failure, remote failure and a missing row; Azure success, a probe
+ERROR row, missing output sections and invocation failure; and a Terraform
+output failure. Every attempt must retain an end timestamp plus matching
+SHA-256 records for all captured files. hashes.csv excludes itself. Originals
+remain private; the helper does not enter outcomes.
+
+The Terraform CLI is 1.17.2 for these checks (updated from 1.17.0 on 30 November
+2026, before the design freeze), with AWS 6.71.0 and AzureRM 4.81.0 from the
+existing lock file. One tested version is used for all trials.
+Review security updates before the pilot; any upgrade then requires rechecking
+and freezing again before measured pairs. No init -upgrade during trials.
+
+3. RUN THE LOCAL CHECKS
+
+Open PowerShell and move to the lab directory:
+  <folder where the package was extracted>\lab
+
+With Terraform 1.17.2 and Python on PATH:
+  .\scripts\Invoke-Preflight.ps1 -OfflineOnly -InitializeProviders
+
+If Terraform or Python is not on PATH, pass their full paths:
+  .\scripts\Invoke-Preflight.ps1 -OfflineOnly -InitializeProviders -TerraformCommand '<path to terraform.exe>' -PythonCommand '<path to python.exe>'
+
+A workspace-local .tools folder, if used, is ignored by Git and excluded
+from this package. Install the official Terraform 1.17.2 CLI and
+Python 3.13, then use the first command. No Python packages need installation.
+Provider initialization may download the locked plugins; tests make no cloud
+API calls. Use the current private lab state only for actual deployment.
+
+The mock filter is platform-specific: Windows uses tests\scope.tftest.hcl and
+Linux uses tests/scope.tftest.hcl. The preflight constructs that path correctly.
+If running Terraform directly on Windows:
+  terraform test '-filter=tests\scope.tftest.hcl' -no-color
+
+Expected local result: 14 Python tests + 8 mocked Terraform runs + 10 capture
+checks pass. Never add these counts to the 72 planned cloud evaluations.
+
+4. DOCKER / PODMAN TEST RUNNER (PRE-PILOT GATE)
+
+Use an already installed OCI runtime. Podman was available and used for the
+local build/run; Docker itself was not installed or tested. Run the image
+before the pilot (proposal D2 and H1) and record its output privately.
+The image uses a digest-pinned official Python base, UID/GID 65532, no extra
+packages, no cloud CLIs, and no copied Terraform inputs/state or evidence.
+.dockerignore permits only the two probe files and their Python tests.
+
+From lab/ with Podman:
+  podman build -f Dockerfile -t localhost/cloudstrike-probe-tests:2026-11-03 .
+  podman run --rm --network=none --read-only --cap-drop=ALL --security-opt=no-new-privileges --memory=256m --pids-limit=64 localhost/cloudstrike-probe-tests:2026-11-03
+
+Docker equivalent, if Docker is installed:
+  docker build -f Dockerfile -t cloudstrike-probe-tests:2026-11-03 .
+  docker run --rm --network=none --read-only --cap-drop=ALL --security-opt=no-new-privileges --memory=256m --pids-limit=64 cloudstrike-probe-tests:2026-11-03
+
+The first build downloads the pinned base image. Running the tests requires no
+network, host mounts, credentials or privileged container. It proves the unit
+tests work in a Linux Python environment. Do not mount .aws/.azure, inject
+tokens, expose the container socket or use --privileged. Measured probes must
+continue to run inside their original cloud VMs through SSM/Run Command.
+
+The base digest is recorded in Dockerfile. Digest pinning freezes an image;
+it does not prove vulnerability-free content. Review base updates before the
+pilot and rebuild/retest when deliberately updating it. No image vulnerability
+scan or fresh container execution is claimed for this public copy; see
+../../docs/VALIDATION.md for checks actually repeated.
+
+5. GITHUB ACTIONS - READY FILE, ACTIVATION STILL REQUIRED
+
+The workflow is prepared locally. The repository owner controls creation,
+publication and branch protections. Preserve this layout:
+
+  repository-root/
+    .gitignore
+    .github/workflows/lab-ci.yml
+    lab/<implementation files>
+
+The root .gitignore allows source, documentation, diagrams and blank templates,
+while excluding academic forms/reports and raw evidence. The lab .gitignore separately excludes
+private tfvars, state, saved plans, keys and .tools, while allowing exactly the
+five public scenario presets. Review the staged file list before any commit.
+Publish only the reviewed source, documentation, diagrams and blank templates;
+never publish academic reports, raw evidence, filled templates or private inputs.
+
+To prepare the first commit with the extracted package root as the
+repository root, use Git locally; these commands do not publish or push:
+  git init
+  git add -- .gitattributes .gitignore README.md SOURCE_MANIFEST.json .github docs lab templates
+  git diff --cached --name-only
+  git diff --cached
+  git status --short
+
+Inspect for credentials, private identifiers, state, plans and raw evidence,
+then commit with your chosen message. The workflow must be at repository root;
+GitHub does not discover workflows kept only inside lab/. If you instead
+make lab/ the repository root, move the workflow there and set its default
+working-directory to '.', then revalidate its paths.
+
+Triggers: pushes, pull requests and manual workflow dispatch. The single job
+checks fmt, read-only provider initialization, validate, mocked Terraform plans,
+Python tests, PowerShell parsing/capture regression, and the optional Docker
+build/run. Actions are pinned to verified official repository commit IDs.
+Token permission is contents:read; checkout does not persist credentials.
+There are no cloud secrets, OIDC cloud trust, cloud login, apply/destroy, or
+artifact upload steps. Do not supply AWS/Azure secrets to this workflow.
+
+After publishing, require the 'validate' check under the 'CloudStrike lab
+checks' workflow in branch protection if your repository/plan permits. Check
+GitHub usage quotas before enabling repeated hosted runs; no free allowance or
+zero-cost assumption is built into the proposal's cloud estimate. The hosted
+workflow has not run in GitHub yet; local checks are recorded separately.
+
+6. REMAINING LIVE-DEPLOYMENT GATES
+
+Follow Terraform Beginner Guide.txt and the more detailed
+../templates/TERRAFORM_EXECUTION_GUIDE.txt (public runbook template included beside lab/) in order. Local checks cannot replace these
+account-specific steps:
+
+1) Record Task 2 submission status (and evaluation status when returned) and
+   the Task 1 scope approved on 28 October 2026. The pilot waits for Task 2
+   submission, not for its evaluation. If the Task 2 evaluation requires a
+   change to the evaluation design after measured trials have begun, affected
+   trials will be repeated on a clean deployment under the revised plan or
+   recorded as a dated deviation. Follow the schedule in proposal G1, Table 8
+   (11 November to 4 December, reserve to 15 December) and the
+   instructor-approved end date.
+2) Install AWS CLI v2.32.0 or later and Azure CLI, sign in to the dedicated
+   account/subscription (set $env:AWS_PROFILE to the lab profile so Terraform
+   uses it) and verify operator permissions: Owner or User Access
+   Administrator on the lab subscription and the operator's Blob data role.
+   These CLIs were not installed when the local checks were run. Confirm at
+   least 2 free vCPUs of Standard BSv2 Family quota in eastus for the
+   Standard_B2ts_v2 VM. Do not put operator credentials into Terraform input
+   files or the container.
+3) Privately copy/fill terraform.tfvars.example: all eight placeholders (the
+   real AWS account ID, subscription ID, globally unique storage names, a real
+   public SSH key, exact regional VM images and an AWS Availability Zone ID).
+   Find an AZ ID that offers t3.micro in aws_region with:
+     aws ec2 describe-instance-type-offerings --region <aws_region> --location-type availability-zone-id --filters Name=instance-type,Values=t3.micro --query "InstanceTypeOfferings[].Location" --output text
+   Test inputs are intentionally synthetic and cannot deploy this lab.
+   Freeze/reuse the real AMI, AZ ID and Ubuntu version for the pilot and every
+   trial deployment.
+4) Refresh both official calculator estimates with the actual schedule/regions,
+   account prices and retention. Existing archived estimates are planning
+   evidence only. Configure budget alerts at 50%, 80% and 100% of the $25
+   per-provider ceiling; disks/IP/storage can accrue charges while VMs are
+   stopped, and alerts do not automatically stop deployment.
+5) Run full prerequisites:
+     .\scripts\Invoke-Preflight.ps1 -InitializeProviders
+   Omit OfflineOnly. A pass still does not certify account rights or live APIs.
+6) Freeze cases, probes, images, fixtures, expected targets and wait values
+   (design freeze). Then create/review a secure saved plan using
+   states/secure.tfvars and apply that reviewed plan locally. Never
+   auto-approve a plan with unrelated changes. After every secure apply (the
+   pilot and the start of each trial session), run the idempotency gate:
+     terraform plan -input=false -var-file=states/secure.tfvars -detailed-exitcode
+     if ($LASTEXITCODE -ne 0) { throw 'Secure plan failed or is not idempotent; inspect before any fault.' }
+7) Perform the secure PILOT, verify fixture hashes/versions, the actual workload
+   identity, Systems Manager/Run Command readiness, permissions and audit
+   delivery. The S3 fixtures are written before versioning is enabled, so
+   their first VersionId is "null". S3 object events must be read from
+   CloudTrail log files; Event history alone does not supply these object data
+   events. Verify Azure StorageBlobLogs and save the client-ID/principal-ID
+   mapping. After the pilot's secure checks, overwrite reference/document.txt
+   with its identical bytes and Content-Type application/octet-stream, then
+   rerun the plan above; it must exit with code 0. If a capture shows SSM
+   status Pending, InProgress or Delayed, run aws ssm cancel-command for that
+   CommandId, repeat aws ssm get-command-invocation until the status is final,
+   and keep both outputs before any rerun or permission change.
+8) Re-confirm the freeze; any pilot-driven change is a recorded rebaseline
+   with repeated pilot checks and new hashes before T1. Keep PILOT attempts
+   separate from summative results. Any technical error remains ERROR;
+   missing logs are evidence gaps, not DENY. Retain unfavorable valid results.
+9) Run T1, T2 and T3 as separate sessions, each on a new deployment: four
+   scenario presets with secure resets, all attempts preserved, evidence
+   exported and verified before every destroy, and each deployment's
+   resources/identities mapped. After any valid unexpected Azure row (a
+   prohibited before-state DENY or a prohibited after-state ALLOW), one
+   follow-up invocation is mandatory no earlier than 30 minutes after the
+   apply; it is recorded and reported separately, and the primary row still
+   counts in A and C.
+10) Export/redact submission copies, complete the access-review/rollback
+    artifact, record actual costs/effort, and verify final teardown.
+
+AzureRM currently emits deprecation warnings for storage_blob's account/name
+arguments. They remain supported in the locked 4.81.0 provider and are scheduled
+for removal in v5; do not upgrade to v5 during this study. They are not test
+failures. A later migration should use the provider's documented container-ID
+form and be revalidated outside measured pairs.
+
+7. EVIDENCE AND READINESS LIMITS
+
+Local verification covers source consistency and mocked failure handling. It
+does not establish regional capacity, operator authorization, managed-identity
+propagation, VM bootstrap, real service responses, billing, remote execution or
+audit delivery. Those must be demonstrated by the secure pilot and measured
+trials. No cloud deployment, observed outcome or GitHub run result is
+claimed. No cloud credentials were used by local tests.
+
+The study remains VM-based. CI and container logs are source-quality
+evidence, kept separate from summative evaluation evidence.
+
+8. OFFICIAL SOURCES CHECKED 3 NOVEMBER 2026
+
+[1] HashiCorp - terraform validate; does not validate remote services:
+https://developer.hashicorp.com/terraform/cli/commands/validate
+[2] HashiCorp - mocked providers; offline configuration tests:
+https://developer.hashicorp.com/terraform/language/tests/mocking
+[3] HashiCorp - official frozen CLI binaries/checksums:
+https://releases.hashicorp.com/terraform/1.17.2/
+[4] GitHub - secure use: minimum token permissions and commit references:
+https://docs.github.com/en/actions/reference/security/secure-use
+[5] Official action repositories (tag refs resolved before pinning):
+https://github.com/actions/checkout
+https://github.com/actions/setup-python
+https://github.com/hashicorp/setup-terraform
+[6] Docker - image digest pinning, build context and non-root users:
+https://docs.docker.com/build/building/best-practices/
+[7] Kubernetes - ServiceAccount workload identities:
+https://kubernetes.io/docs/concepts/security/service-accounts/
+
+Kubernetes is excluded because Task 1 approved a VM-based design and
+Kubernetes uses a different workload identity model (ServiceAccounts) [7].

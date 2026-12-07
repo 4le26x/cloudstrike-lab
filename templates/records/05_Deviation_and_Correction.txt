@@ -1,0 +1,15 @@
+DEVIATION AND CORRECTIVE ACTION
+Record ID / detected UTC / reporter: [ENTER]
+Affected evaluation IDs / trial / scenario / state: [ENTER]
+Type: valid unexpected security result / invalid technical attempt / scope deviation / evidence gap / deployment or teardown failure (failed, partial or interrupted apply or destroy; resource left outside state) / post-freeze change (source, size, image, zone, name or protocol) [ENTER]
+Observed behavior / raw output / evidence IDs: [ENTER]
+Expected behavior and frozen-plan reference: [ENTER]
+Cause supported by evidence / alternative explanations: [ENTER]
+Impact on business operation and interpretation: [ENTER]
+Action / owner / due date / plan evidence: [ENTER]
+Fixture or permission change / rollback / configuration version: [ENTER]
+Resources left running or billing / destroyed or deleted UTC / removal evidence IDs: [ENTER]
+Original attempt IDs retained / rerun IDs / rerun justification: [ENTER]
+Retest UTC / result / evidence IDs: [ENTER]
+Closure or acceptance rationale / reviewer / remaining risk: [ENTER]
+Do not label a real control failure invalid merely because it misses the target.

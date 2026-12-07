@@ -1,0 +1,68 @@
+ANALYSIS AND CLAIM REVIEW
+Status: template; no results entered. Use one final record plus per-finding copies.
+Author / actual review UTC / dataset version / source manifest: [ENTER]
+Protocol version / immutable plan hash / frozen source version: [ENTER]
+
+1. RECONCILE UNITS AND ATTEMPTS
+72 planned individual evaluations; 36 case before/after pairs;
+12 scenario-trial records (six evaluations each); 12 prohibited case pairs.
+Unique individual key: trial + scenario + state + case_id.
+Planned IDs present / duplicates / unexpected keys / missing: [ENTER]
+Valid individual observations / 72; ERROR / missing / technically invalid: [ENTER]
+Comparable case pairs / 36; complete scenario-trial records / 12: [ENTER]
+Attempt selection record IDs / exceptions / retained unfavorable results: [ENTER]
+Readiness timing and configuration/identity/fixture comparability: [ENTER]
+Identity and resource mapping for each deployment (PILOT, T1, T2, T3 and any split-session rebuild; record 02 copy IDs), unchanged logical definitions: [ENTER]
+
+2. FIXED ACCEPTANCE DENOMINATORS
+Baseline prohibited valid ALLOW / 12: [ENTER]
+After prohibited valid DENY / 12: [ENTER]
+Required valid ALLOW / 24: [ENTER]
+Secure controls valid DENY / 24: [ENTER]
+Show all counts by provider, scenario and trial as well as overall.
+Before prohibited ALLOW matches the faulty experimental expectation, not business policy.
+Business policy requires prohibited access DENY in both states.
+
+3. CONDITIONAL CLOSURE
+A = valid prohibited before ALLOW, even if after is missing/invalid: [ENTER]
+C = subset of A with valid, comparable after DENY: [ENTER]
+A / 12 baseline demonstration: [ENTER]
+C / 12 closure against all planned prohibited pairs: [ENTER]
+C / A conditional closure, or not evaluable when A=0: [ENTER]
+Do not count a before DENY as a remediated exposure. Do not shrink A because after is absent.
+Do not use C/A alone as overall acceptance.
+Prohibited transitions: ALLOW->DENY [ENTER]; ALLOW->ALLOW [ENTER];
+DENY->DENY [ENTER]; DENY->ALLOW [ENTER]; incomplete/invalid [ENTER]. Sum must be 12.
+
+4. CORROBORATION AND UNCERTAINTY
+Audit matches / stated denominator and search window: [ENTER]
+Missing / ambiguous / pending delivery / query failure, by provider: [ENTER]
+Identity, object, action and time match criteria / candidate events: [ENTER]
+Separate logical evaluations from multiple retry-generated audit events.
+Alternative explanation / check performed / evidence / disposition: [ENTER]
+Azure follow-up invocations (record 12), reported separately; the primary rows still count in A and C: [ENTER]
+
+5. CLAIM CHAIN -- DUPLICATE PER CONCLUSION
+Claim ID / rubric section / exact proposed wording: [ENTER]
+Business requirement / matrix version / Task 2 requirement: [ENTER]
+Evaluation IDs and selected attempt IDs: [ENTER]
+Raw evidence IDs / grant snapshots / fixture hash and version / deployment mapping (record 02 copy ID): [ENTER]
+Audit IDs or explicit gap: [ENTER]
+Derived count or comparison / calculation checked by: [ENTER]
+Business effect on required work / residual privilege: [ENTER]
+Interpretation / limitations / contrary evidence retained: [ENTER]
+Modeled decision owner / action / due date / artifact version affected: [ENTER]
+
+6. EFFICIENCY, RISK AND CLOSURE
+Hands-on / elapsed / waiting / rework durations, start-stop rules: [ENTER]
+Comparable manual baseline evidence, if any: [ENTER]
+If absent, state no quantified time-saving claim. If present, show calculation and limits.
+Actual billing evidence distinct from calculator estimate and labor: [ENTER]
+Risk likelihood/impact rationale, owner, mitigation and next trigger: [ENTER]
+Acceptance conclusion: met / not met / not evaluable, with each unmet target: [ENTER]
+Required corrective action / secure interim state / retest IDs: [ENTER]
+Artifact reconciliation / evidence retention / teardown inventory and residual action: [ENTER]
+Final self-review UTC / unresolved issues / final report and evidence pages: [ENTER]
+One student performs implementation and review. This is documented self-review,
+not independent assurance or participant feedback. Do not claim population effects,
+statistical significance, cloud ranking or general breach reduction from this study.

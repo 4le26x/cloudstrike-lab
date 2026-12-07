@@ -1,0 +1,4 @@
+﻿provider,estimate_window_start,estimate_window_end,planned_vm_hours,calculator_month_usd,estimated_35_day_usd,actual_cost_usd,billing_snapshot_utc,billing_evidence_id,notes
+AWS,2026-11-11,2026-12-15,20,0.98,1.08,,,,
+Azure,2026-11-11,2026-12-15,20,5.59,6.31,,,,"Archived 28 Oct calculator worksheet prices Standard_B1s; the lab now uses Standard_B2ts_v2 (B-series V1 retirement); same hourly list rate expected, pending the student's manual price check"
+GitHub Actions,,,,,,,,,Not in the archived estimates; record billed runner minutes or not activated

@@ -1,0 +1,225 @@
+READINESS RULE AND AWS FIXTURE GATE - PROTOCOL
+Status: DRAFT proposed 9 November 2026. Wait values confirmed by the student on
+9 November 2026 (America/Los_Angeles). Part 0 added 11 November 2026 for the
+one-deployment-per-session run plan. Revised 15 November 2026 after the
+readiness review (Azure follow-up, S3 seeding order, deployment gates,
+readiness block). Not yet adopted and not cloud-tested.
+Adopt, amend or reject it at the design freeze (record 01), which is recorded
+before the pilot apply; do not change it after the first measured invocation.
+It adds no case and does not alter the immutable 72-row plan.
+Adopted version / UTC / modeled assessor decision / evidence ID: [ENTER]
+
+WHY THIS EXISTS
+Every guide says to "record propagation readiness" before measuring, but none
+says how. If readiness is judged by running the registered requests until the
+expected answer appears, the "earliest valid observation" is chosen by its
+outcome. That would bias A (valid prohibited before ALLOW) and C (its valid
+after DENY subset). Readiness must therefore be decided WITHOUT looking at
+what any registered request returns.
+Separately, the AWS workload role has no s3:ListBucket, so Amazon S3 answers a
+GET for a missing object with 403 AccessDenied, the same answer as a real
+denial. The probe cannot tell the two apart; the operator must.
+
+PARAMETERS (student decision; confirmed 9 November 2026, restate in record 01)
+W_AZURE = 10 minutes. Basis: the Microsoft page on authorizing blob access
+          with Microsoft Entra ID (Source_Register R04) says role assignment
+          changes for blob data access can take up to 10 minutes to take
+          effect. An Important note on the same page says Azure role
+          assignments can take up to 30 minutes to propagate; see the
+          mandatory Azure follow-up under WHAT THE RESULT MEANS.
+W_AWS   = 5 minutes. Basis: AWS describes IAM as eventually consistent and
+          gives NO time bound, so this is a conservative protocol constant, not
+          a provider guarantee. State that limitation in the report.
+Confirmed: W_AZURE = 10 minutes and W_AWS = 5 minutes, accepted by the student
+on 9 November 2026 without change. Any later change before the freeze: [ENTER]
+14 November 2026: the student kept both values and added the mandatory Azure
+follow-up below instead of lengthening W_AZURE.
+Runtime effect: 24 measured invocations (12 per cloud) wait about 3 hours in
+total with these values. Count that against the 20 running-VM-hour estimate.
+Each of the four sessions also starts with a hold of at least 15 minutes (Part 0).
+Each mandatory Azure follow-up adds about 20 more minutes of waiting.
+
+PART 0 - EVERY NEW DEPLOYMENT (each session builds one)
+D1 Record the UTC at which the secure terraform apply completed. Run no probe
+   for at least 15 minutes: AWS states that versioning on a new bucket can take
+   up to 15 minutes to propagate, and the required grants need W to take effect.
+   https://docs.aws.amazon.com/AmazonS3/latest/userguide/manage-versioning-examples.html
+   (read 11 November 2026)
+   Terraform writes the four S3 fixtures BEFORE it enables versioning, so the
+   first VersionId of each fixture is "null"; the hold covers every later
+   probe write. If the apply fails with "reading S3 Object (...): couldn't
+   find resource", wait, build and review a new secure plan (it replaces the
+   tainted fixture), apply it, restart the hold and record it in record 05.
+   Idempotency gate, right after every secure apply (pilot and the start of
+   each trial session); keep the output with the session evidence:
+     terraform plan -input=false -var-file=states/secure.tfvars -detailed-exitcode
+     if ($LASTEXITCODE -ne 0) { throw 'Secure plan failed or is not idempotent; inspect before any fault.' }
+D2 Run the secure-state checks of execution guide section 3 with the PILOT
+   label. They are formative, outside the 72, and may be repeated until the
+   deployment is ready. Their outcomes are never copied into the 72 rows.
+   After the hold they include, as the operator:
+   - aws s3api list-object-versions --bucket <data bucket>: each of the four
+     seeded keys has exactly one version, the current one, with VersionId
+     "null" and the expected size. If one fails, re-seed it (terraform apply
+     -replace on the matching aws_s3_object.fixture instance from a reviewed
+     secure plan; the re-seeded object gets a non-null VersionId), log it in
+     record 05 and restart the hold before record 02 is completed.
+   - On each VM through Run Command or SSM (no storage request), run
+     cloud-init status --long; sha256sum /opt/capstone/<probe>.py
+     and compare the probe hash with record 01.
+   A terraform plan does not reveal changed fixture bytes; rely on the G1/G3
+   head-object ETag and size and on the SHA-256 checks.
+D3 Record this deployment's identity and resource mapping in a new copy of
+   record 02 before the first fault.
+D4 Only then does Part 1 apply, to every fault and every removal. A scenario
+   pair never spans a destroy.
+D5 Pilot only (outside the 72; the pilot stays secure-only). After the
+   pilot's secure checks, the operator overwrites reference/document.txt in
+   the Azure reference container with the identical seed bytes ("SYNTHETIC
+   read-only reference" plus LF, no BOM) and Content-Type
+   application/octet-stream, for example:
+     az storage blob upload --auth-mode login --account-name <account> --container-name reference --name document.txt --file <file> --content-type application/octet-stream --overwrite
+   then runs
+     terraform plan -input=false -var-file=states/secure.tfvars -detailed-exitcode
+   and requires exit code 0. Record the result in record 01. Any other exit
+   code is a stop condition (Rules_of_Engagement.txt section 6).
+
+PART 1 - READINESS RULE (both clouds, before AND after states)
+A measured invocation may start only when R1, R2 and R3 are all recorded.
+R1 Control-plane state matches the scenario. After terraform apply returns,
+   export the visible grant state as the operator and compare it with the
+   reviewed plan:
+     before state: the one fault grant is listed, with the expected action or
+                   role and the expected scope;
+     after state:  that grant is no longer listed; required grants remain.
+   AWS:   iam list-role-policies for the workload role (the fault policy is
+          named scoped-test-fault), plus get-role-policy while it exists.
+   Azure: role assignment list for the VM principal at the fault container
+          scope (other for the read fault, reference for the write fault).
+   If the listing does not match, the environment is NOT ready. Do not
+   measure. Treat it as a deployment problem and record it in record 05.
+   A listing shows visible grants; it is not proof of effective access.
+R2 Fixed wait has elapsed. Record the UTC at which terraform apply completed.
+   The earliest permitted start is that time plus W for the cloud whose grant
+   changed. The helper's "Capture started UTC" must not be earlier.
+   If the apply time was not marked, use the started_utc of the R1 grant
+   export plus W as the earliest permitted start.
+R3 No registered request in between. From the apply until the measured
+   invocation, do not run either probe and do not issue any of the 12
+   registered operations as the workload. If the execution channel needs
+   checking, use a call that makes no storage request as the workload:
+   SSM PingStatus for the instance (must be Online), or the Azure VM agent
+   status (az vm get-instance-view: vmAgent displayStatus must be Ready). A
+   running power state alone does not show that Run Command is ready.
+Then run exactly ONE measured invocation.
+
+WHAT THE RESULT MEANS
+- The three rows of that invocation are the primary observations if they are
+  valid, whatever they say.
+- A valid row that disagrees with the expected outcome is a finding. It is
+  never evidence that "readiness had not been reached", and it may not be
+  relabelled as a readiness check afterwards.
+- ERROR or a missing row is a technical gap. Repair the defect, link the
+  attempts in record 12 and rerun. If the permission state was not re-applied,
+  no new wait is needed; if it was re-applied, R1 to R3 start again.
+- If an SSM capture shows Status Pending, InProgress or Delayed, run
+  aws ssm cancel-command --region <region> --command-id <CommandId from
+  capture.txt>, repeat aws ssm get-command-invocation until the status is
+  final, save both outputs in the same capture folder and record the attempt
+  in record 12 before any rerun or permission change.
+- AWS persistence follow-up (optional): after a valid unexpected AWS row, one
+  further invocation may be run after a second full W_AWS to describe whether
+  the result persists. Label it "follow-up" in record 12 and report it
+  separately. It never replaces the primary observation.
+- Azure follow-up (mandatory): The Microsoft page behind W_AZURE says role
+  assignment changes for blob data access can take up to 10 minutes to take
+  effect, and an Important note on the same page says Azure role assignments
+  can take up to 30 minutes to propagate. After any valid unexpected Azure row
+  (a prohibited before-state DENY or a prohibited after-state ALLOW), one
+  follow-up invocation is mandatory no earlier than 30 minutes after the
+  apply. It is recorded and reported separately as a follow-up; the primary
+  row still counts in A and C. R3 applies until it runs; label it
+  "follow-up" in record 12.
+- The wait may be lengthened only for a reason visible without the measured
+  outcome (R1 not yet matching, execution channel offline). Record the reason.
+
+PART 2 - AWS FIXTURE GATE (every AWS measured invocation)
+G1 Pre-check, after the wait and immediately before the invocation. As the
+   OPERATOR (never by widening the workload role), run head-object on every
+   key the invocation will touch and keep VersionId, ETag and ContentLength:
+     read scenario:  other/document.txt, own/document.txt, reference/guide.txt
+     write scenario: reference/guide.txt, other/document.txt
+   The operator can list the bucket, so a missing object returns 404 here.
+   output/probe.txt needs no pre-check; the required write creates it.
+   In a new deployment the first VersionId of each fixture is "null".
+G2 A missing object, a delete marker, or a size/ETag that differs from the
+   fixture record stops the invocation. Record a deviation (record 05). A
+   repair is a fixture-only change followed by a rebaseline of the affected
+   pair under the existing rules; never repair silently between two states.
+G3 Post-check, immediately after the invocation: head-object on the same keys.
+   A denied PUT must leave reference/guide.txt at the same VersionId. An
+   allowed same-byte PUT is expected to create a new VersionId with the same
+   size and ETag; that is part of the protocol, not corruption.
+G4 Interpretation. An AWS GET row labelled DENY counts as an authorization
+   denial only when G1 and G3 both show the object existed. Without that
+   evidence, adjudicate the row as inconclusive context (proposal Table 9),
+   not as DENY. PUT rows are not affected by this ambiguity.
+G5 The operator's head-object calls also appear in CloudTrail data events.
+   Exclude them when correlating by matching the workload role session, not
+   only the key and time.
+Azure does not share the ambiguity: a missing blob returns 404 to an
+authorized caller and the probe labels it ERROR. Recording blob versions
+before and after is still required by record 02.
+
+EXAMPLE READ-ONLY COMMANDS (prepared, NOT run against a cloud account)
+Run in PowerShell 7.2+ after defining Save-JsonEvidence and the variables from
+Operator Evidence Collection.txt sections 1, 2 and 4. Run this block right
+after EVERY apply, before anything else, with a new label each time. Set all
+four values; none carries over from an earlier state or scenario.
+  $applyDone = [DateTime]::UtcNow   # immediately after apply returns
+  $label = 'REPLACE_LABEL'          # for example T1-azure-read-before
+  if ($label -eq 'REPLACE_LABEL') { throw 'Set a new label first.' }
+  $W = 10                           # minutes: 10 after an Azure grant change, 5 after an AWS one
+  $container = 'other'              # Azure only: other (read fault), reference (write fault)
+  $earliest = $applyDone.AddMinutes($W)
+  "apply_completed_utc=$($applyDone.ToString('o')) W_minutes=$W earliest_capture_utc=$($earliest.ToString('o'))" | Out-File -NoClobber -LiteralPath (Join-Path $EvidenceRun "$label-readiness.txt")
+  # R1, AWS (run the AWS or the Azure R1 lines, matching the changed grant)
+  $grants = Save-JsonEvidence aws @('iam','list-role-policies','--role-name',$RoleName,'--output','json') "$label-grants"
+  if ($grants.PolicyNames -contains 'scoped-test-fault') { Save-JsonEvidence aws @('iam','get-role-policy','--role-name',$RoleName,'--policy-name','scoped-test-fault','--output','json') "$label-fault-policy" | Out-Null }
+  # R1, Azure
+  $scope = $storage.id + '/blobServices/default/containers/' + $container
+  Save-JsonEvidence az @('role','assignment','list','--assignee-object-id',$PrincipalId,'--fill-principal-name','false','--scope',$scope,'--subscription',$SubscriptionId,'--output','json') "$label-grants" | Out-Null
+  # R3 channel checks (no storage request as the workload)
+  Save-JsonEvidence aws @('ssm','describe-instance-information','--filters',"Key=InstanceIds,Values=$InstanceId",'--region',$Region,'--output','json') "$label-ssm-ping" | Out-Null
+  Save-JsonEvidence az @('vm','get-instance-view','--resource-group',$Group,'--name',$Vm,'--subscription',$SubscriptionId,'--output','json') "$label-vm-agent" | Out-Null
+  # R2 (send no registered request meanwhile)
+  if ([DateTime]::UtcNow -lt $earliest) { throw "Not ready before $($earliest.ToString('o'))" }
+  # G1 and G3, AWS (repeat per key; use -pre and -post labels)
+  Save-JsonEvidence aws @('s3api','head-object','--bucket',$Bucket,'--key','other/document.txt','--region',$Region,'--output','json') "$label-other-pre"
+Save-JsonEvidence stops on a failed call and keeps its stderr. A 404 from
+head-object is therefore retained as evidence that the gate failed.
+
+FILL IN ONCE PER MEASURED INVOCATION (or reference these fields from record 12)
+Trial / scenario / state / cloud / attempt ID: [ENTER]
+terraform apply completed UTC / plan file reviewed: [ENTER]
+R1 grant listing evidence ID / matches intended state? yes-no: [ENTER]
+R2 W used / earliest permitted UTC / actual capture start UTC: [ENTER]
+R3 any workload storage request between apply and capture? must be no: [ENTER]
+Any extension of the wait, with the outcome-independent reason: [ENTER]
+AWS G1 pre-check evidence IDs / VersionId, ETag, size per key: [ENTER]
+AWS G3 post-check evidence IDs / VersionId, ETag, size per key: [ENTER]
+Gate decision: proceed / stopped, with deviation record ID: [ENTER]
+Follow-up invocation (mandatory after a valid unexpected Azure row, no earlier
+than 30 minutes after the apply): attempt ID / UTC / reported separately: [ENTER]
+
+SOURCES CHECKED 9 NOVEMBER 2026
+Azure role-change timing:
+https://learn.microsoft.com/en-us/azure/role-based-access-control/troubleshooting
+Azure blob data access timing (up to 10 minutes; Important note: role
+assignments up to 30 minutes), ms.date 2026-05-08, added 15 November 2026:
+https://learn.microsoft.com/en-us/azure/storage/blobs/authorize-access-azure-active-directory
+AWS IAM eventual consistency (no time bound given):
+https://docs.aws.amazon.com/IAM/latest/UserGuide/troubleshoot.html
+S3 GetObject and HeadObject, 403 versus 404 without s3:ListBucket, delete markers:
+https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObject.html
+https://docs.aws.amazon.com/AmazonS3/latest/API/API_HeadObject.html

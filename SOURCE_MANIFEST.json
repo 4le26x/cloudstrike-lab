@@ -1,0 +1,392 @@
+{
+  "format_version": 1,
+  "prepared_date": "2026-12-06",
+  "scope": "Lab source, diagrams, documentation and blank templates",
+  "measurement_status": "Results are reported in the Task 3 capstone report; raw evidence is kept privately",
+  "manifest_excludes": [
+    "SOURCE_MANIFEST.json",
+    ".git/"
+  ],
+  "files": [
+    {
+      "path": ".gitattributes",
+      "bytes": 84,
+      "sha256": "02ef90f570d85f49bd8a99ee83232e834be703040ae4aed9f55cf5192c1c156f"
+    },
+    {
+      "path": ".github/workflows/lab-ci.yml",
+      "bytes": 3051,
+      "sha256": "d4a37ddc07a391060368f149043c4b00f31dac4771ff6e1b28dca2ef93d7d893"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 1155,
+      "sha256": "6bbb3776e38a037706c458461f5975cb561d6a0a7e9b957cacff1293200d2866"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3114,
+      "sha256": "ba2fd911344aeb99d0b4f2111db5ab9887c670947c821eccfc925b205e5169f6"
+    },
+    {
+      "path": "docs/TRAINING.md",
+      "bytes": 1764,
+      "sha256": "9ca951dfa977a347c46f442335c3afe57412dfaafa73ecae582ec2ed6bdc94e3"
+    },
+    {
+      "path": "docs/VALIDATION.md",
+      "bytes": 2224,
+      "sha256": "f90211c1ac0fe9593742320cdc441a9b66b7974f5b808e6501b53ef98197db21"
+    },
+    {
+      "path": "docs/diagrams/Lab Architecture.drawio",
+      "bytes": 65556,
+      "sha256": "b7175ffb1b9a0d64463cdba70f0bbac47496ed69726ba86034157930b4d98a62"
+    },
+    {
+      "path": "docs/diagrams/Lab Architecture.png",
+      "bytes": 1340812,
+      "sha256": "064613989c2156c87e724cfddede4c18dc9682a95396cd097cd8e1b484ebb58b"
+    },
+    {
+      "path": "docs/diagrams/Test Workflow.drawio",
+      "bytes": 46694,
+      "sha256": "75eaf5c3265025423beff83e62868d5fcf3418b34e0b734fe0c67def6aaa79e5"
+    },
+    {
+      "path": "docs/diagrams/Test Workflow.png",
+      "bytes": 1110659,
+      "sha256": "63e02fc316494eae2eea33cfc484dea1c0093aac6a8f9791bca32a31663ddbd5"
+    },
+    {
+      "path": "lab/.dockerignore",
+      "bytes": 213,
+      "sha256": "a8c775de711205c08b39e24f65fa89524d71f717b21955817c56b10588f53d2b"
+    },
+    {
+      "path": "lab/.gitignore",
+      "bytes": 366,
+      "sha256": "dc17e7c4b48c8087d6020951d4d9117c26d5f187127cf104d73fa50f7f378a96"
+    },
+    {
+      "path": "lab/.terraform.lock.hcl",
+      "bytes": 2681,
+      "sha256": "8b7369c0cc8ddb9253334c6be43bc95f58e19826b3182a526fed0eef0d703670"
+    },
+    {
+      "path": "lab/COST_ESTIMATE.md",
+      "bytes": 2028,
+      "sha256": "ea07bfe8cfeb895e949b64ada0c831cd32315b5e624af7ae6894fce889922500"
+    },
+    {
+      "path": "lab/Dockerfile",
+      "bytes": 623,
+      "sha256": "8db23f1a505df2f3f184b30a876bba21abb77819c34c96b183fe4bb54a9d1616"
+    },
+    {
+      "path": "lab/Implementation and Technology Guide.txt",
+      "bytes": 17856,
+      "sha256": "03a6112f0b85470d1f90c8b21b457ff36e17143fdd7f92e83c4a16469bf1533c"
+    },
+    {
+      "path": "lab/README.md",
+      "bytes": 4028,
+      "sha256": "df8da4f4f4facaa21c839290e80d198418106967b7370cd4cf3ae9616a4115c7"
+    },
+    {
+      "path": "lab/Terraform Beginner Guide.txt",
+      "bytes": 33999,
+      "sha256": "2273e37315a330d62b9541f804c5746610796fd21795bc6553d61c834bb65cd2"
+    },
+    {
+      "path": "lab/aws.tf",
+      "bytes": 10255,
+      "sha256": "b9a2494cf1595f48fed3e19b5de85251c21dbc8030071669e9f6933458781ed7"
+    },
+    {
+      "path": "lab/azure.tf",
+      "bytes": 9995,
+      "sha256": "bce217fb0f0895edba94d6e476da4b4f68cfc4b9a95b2bd533cba0fc857993c9"
+    },
+    {
+      "path": "lab/outputs.tf",
+      "bytes": 1525,
+      "sha256": "7c8ef57ab7d38367b7a8fd028af49405fc3e222db115efcbe52df6cf24824955"
+    },
+    {
+      "path": "lab/pricing/AWS_Verified_Prices_2026-11-15.json",
+      "bytes": 25660,
+      "sha256": "b497f92a9282baa2fb6a8e3666652862ed1d96b38c5fbe4496bebe277bec32b0"
+    },
+    {
+      "path": "lab/pricing/Azure_B2ts_v2_EastUS_2026-11-15.json",
+      "bytes": 13369,
+      "sha256": "a2eab6f7833ff41e9a9c156c10f31ebce6d652e102cfd4479e55b6b958c2adbe"
+    },
+    {
+      "path": "lab/pricing/Azure_Verified_Prices_2026-11-15.json",
+      "bytes": 349188,
+      "sha256": "c46b01b5ad0c60f75884bbed43cdf01aead373486b7f265ce9c5afe56fddfe98"
+    },
+    {
+      "path": "lab/scripts/Invoke-Preflight.ps1",
+      "bytes": 5074,
+      "sha256": "3831c592658cb2918445ba105954ec427c27dad06cee1369fbf7b4597000dbe6"
+    },
+    {
+      "path": "lab/scripts/Invoke-Preflight.sh",
+      "bytes": 4759,
+      "sha256": "90c3716af2a6fbb23361fd4048e52c806ec08dcc69d25304af71ce5ffbe91688"
+    },
+    {
+      "path": "lab/scripts/Invoke-ProbeCapture.ps1",
+      "bytes": 10037,
+      "sha256": "06fa749dd0edc9dc5f2e16cf9f6cb0502f57815e599b01b706d6cfbef4244d2d"
+    },
+    {
+      "path": "lab/scripts/Invoke-ProbeCapture.sh",
+      "bytes": 13698,
+      "sha256": "be3ccaf5e26c6ed7ac4d3edfcbe25231b9065c8ca512b4ae8554d519a187e22e"
+    },
+    {
+      "path": "lab/scripts/aws_probe.py",
+      "bytes": 4507,
+      "sha256": "0898389b614760083ca319a674752787a9a209133abb70dee40e049940ff7cdf"
+    },
+    {
+      "path": "lab/scripts/azure_probe.py",
+      "bytes": 6404,
+      "sha256": "5d488745446e216591a58aef24f61945d4481c346f90c0863dc5fb9afa302211"
+    },
+    {
+      "path": "lab/states/aws-excess-read.tfvars",
+      "bytes": 393,
+      "sha256": "9b28962a92b9b89de53512ab5c125b0dad8f05e7049008f1aedfa9ae6e24475d"
+    },
+    {
+      "path": "lab/states/aws-unnecessary-write.tfvars",
+      "bytes": 410,
+      "sha256": "a584f827a1bcebecb167cd4f73b321dc094aa4009e45c2903710e742700dbb15"
+    },
+    {
+      "path": "lab/states/azure-excess-read.tfvars",
+      "bytes": 398,
+      "sha256": "2b4ece83eb7f50db6a637ba2fab3affaa6d2a3f75e4fcfa780e33ad7babf56dc"
+    },
+    {
+      "path": "lab/states/azure-unnecessary-write.tfvars",
+      "bytes": 489,
+      "sha256": "85f8d96bf15b8866d35885ea3a07f3b89ae505362b55b22252ca7ca3f8343a81"
+    },
+    {
+      "path": "lab/states/secure.tfvars",
+      "bytes": 388,
+      "sha256": "e167791092f0536e8ede2d1be8b7338eed496941f6737bd2e048125930223e6c"
+    },
+    {
+      "path": "lab/terraform.tfvars.example",
+      "bytes": 2124,
+      "sha256": "d9943324883b46d4160bbeaf7611adde1fed842ce6d6563133b36b6c45e461c8"
+    },
+    {
+      "path": "lab/tests/Test-ProbeCapture.ps1",
+      "bytes": 8796,
+      "sha256": "697e72910106ae64e7eef43c826aa78040128b45128d6b68ca0253892d28b090"
+    },
+    {
+      "path": "lab/tests/Test-ProbeCapture.sh",
+      "bytes": 7688,
+      "sha256": "b9df3e964478309b32c3cc71834b916eab4d4fc042d98c42a69fe9fd1d41c717"
+    },
+    {
+      "path": "lab/tests/scope.tftest.hcl",
+      "bytes": 9092,
+      "sha256": "d8ab143a66ad03d2bf4c31235a2d4ce76b49116f64d16709d8a35c5004b1ebb7"
+    },
+    {
+      "path": "lab/tests/test_aws_probe.py",
+      "bytes": 3489,
+      "sha256": "7dcb425ba30ccaf6405cfd7f3fa1aacc037c464d4b000e937879ea4a8d67f5be"
+    },
+    {
+      "path": "lab/tests/test_azure_probe.py",
+      "bytes": 5814,
+      "sha256": "adae445de044d0a84324bb4d670a5bf19471c6a137e395282522792931279567"
+    },
+    {
+      "path": "lab/variables.tf",
+      "bytes": 5463,
+      "sha256": "f574e20977858bcfccaacce0b7e9009dc89a99f9f648091876b0d2794cd5232d"
+    },
+    {
+      "path": "lab/versions.tf",
+      "bytes": 2923,
+      "sha256": "93db6f187cca6c9074b2bee7a46de73c885e4e37264cb3afbaaa80a1c24e1f5c"
+    },
+    {
+      "path": "templates/Operator Evidence Collection.txt",
+      "bytes": 25634,
+      "sha256": "a2bb19dd6400367e1f7bd963c0d447c31d007bc54c7321031e6e3b9955ecb3cc"
+    },
+    {
+      "path": "templates/START_HERE.txt",
+      "bytes": 1913,
+      "sha256": "f9c661fc393af7ee74fc07557a394e19ce310dc5de8e1569e33ef08c0af2216c"
+    },
+    {
+      "path": "templates/TERRAFORM_EXECUTION_GUIDE.txt",
+      "bytes": 48652,
+      "sha256": "9a9162275761ff793c5c98996900ab14e7f787f97f1a4d6f4f02ddf5becceeb6"
+    },
+    {
+      "path": "templates/artifact/Workload_Identity_Access_Review_Procedure_Draft.md",
+      "bytes": 2703,
+      "sha256": "1c13c2ea2a6610a98d5bc3968d384b27a78672aa84845165447444ea5cf064df"
+    },
+    {
+      "path": "templates/evidence/Evidence PDF Checklist.md",
+      "bytes": 1225,
+      "sha256": "c4849046c90a3952837c745e868a7aa679a69ba8242f41c04a31d2535e1b6604"
+    },
+    {
+      "path": "templates/evidence/cost_log.csv",
+      "bytes": 560,
+      "sha256": "fbfceefb1e4d5c607ae0619010ca895f5134693d49c585e990a17a07f2952076"
+    },
+    {
+      "path": "templates/evidence/daily_cost_review.csv",
+      "bytes": 129,
+      "sha256": "2e97fe8d0f2fcc910fe9b13a924be3cfd82d1727445995bead3cdbf32961ab26"
+    },
+    {
+      "path": "templates/evidence/evidence_manifest.csv",
+      "bytes": 205,
+      "sha256": "3c3a433022937ed4bb923a033ec7d378d9904786217f4d8710446b0142b0e4a5"
+    },
+    {
+      "path": "templates/evidence/incident_timeline.csv",
+      "bytes": 107,
+      "sha256": "6a02abab05e04cf043c32e8baad3c2c5e56109cfbcd72d965bb1c943c5904f54"
+    },
+    {
+      "path": "templates/evidence/kpi_summary.csv",
+      "bytes": 2702,
+      "sha256": "1bcb9c32a6454324234934623aad24666c7d5dc96b60baa6fa35d83afcfd38ce"
+    },
+    {
+      "path": "templates/evidence/planned_evaluations.csv",
+      "bytes": 14275,
+      "sha256": "cc779b71787225e01c3559d8c1079219adfb501b38bd4747ef825f97767b0b01"
+    },
+    {
+      "path": "templates/evidence/risk_register.csv",
+      "bytes": 2875,
+      "sha256": "736c3a3b1b5fb8e07af767037bb64aca3446df30455a3db2b6b57c58922c598a"
+    },
+    {
+      "path": "templates/evidence/stakeholder_matrix.csv",
+      "bytes": 1284,
+      "sha256": "dfbf0e77143e266cbfeda0703296d1a5f82fcc8f2719012519c5a8aa3d4b96d4"
+    },
+    {
+      "path": "templates/evidence/working_results.csv",
+      "bytes": 14275,
+      "sha256": "cc779b71787225e01c3559d8c1079219adfb501b38bd4747ef825f97767b0b01"
+    },
+    {
+      "path": "templates/records/01_Predeployment_and_Freeze.txt",
+      "bytes": 5900,
+      "sha256": "0babb329316606a4033a40b8552193f8e30215ede616d0c75c3852f9db53b8e6"
+    },
+    {
+      "path": "templates/records/02_Fixture_and_Identity_Record.txt",
+      "bytes": 2056,
+      "sha256": "cea6b1f08bae470991a4c8d43309f34ca71d0c1e40e32bd777f1c7dbc4228ef0"
+    },
+    {
+      "path": "templates/records/03_Paired_Trial_Record.txt",
+      "bytes": 2436,
+      "sha256": "35193f2d5d7149791e30c4561b2096b069bfce2dae03a998dc3023620b040aed"
+    },
+    {
+      "path": "templates/records/04_Log_Correlation.txt",
+      "bytes": 1894,
+      "sha256": "6df8c11458e0ea79a3ead55e6b09017524770f75cf806f530de98a85aaad1f1b"
+    },
+    {
+      "path": "templates/records/05_Deviation_and_Correction.txt",
+      "bytes": 1152,
+      "sha256": "2bacb8967c1a6d01acb073c8490dcb9366ae81be82273afc71506040e0cc85b1"
+    },
+    {
+      "path": "templates/records/06_Effort_and_Efficiency.txt",
+      "bytes": 1072,
+      "sha256": "575816c4361b292394cc0b7d1c73174b0ee69d6d4a9e7d8f1ee213bcd32c3f02"
+    },
+    {
+      "path": "templates/records/07_Risk_and_Stakeholder_Review.txt",
+      "bytes": 1389,
+      "sha256": "f38822151e59a510f6c78f82a260f4403ebecd46daa646201da8a1d573792766"
+    },
+    {
+      "path": "templates/records/08_Decision_and_Artifact_Record.txt",
+      "bytes": 649,
+      "sha256": "cae113eaf483a3647e696100c3c49c9219a9331a30fd12893dcb8b0e22575704"
+    },
+    {
+      "path": "templates/records/09_Training_Record.txt",
+      "bytes": 2023,
+      "sha256": "d3c749ea22661c323d154d342caaaf07f5cf6119d1d871f2336cf9a9d88ca82d"
+    },
+    {
+      "path": "templates/records/10_Maintenance_and_Closure.txt",
+      "bytes": 2591,
+      "sha256": "84ab78d5615dc7cb6578b9b35560ddd0cd8cd494e6251fc71da0b13a360fe305"
+    },
+    {
+      "path": "templates/records/11_Analysis_and_Claim_Review.txt",
+      "bytes": 4273,
+      "sha256": "551916b10a0ed752f3355ffcaf654a42c782cff0475864346cd0d725520a7634"
+    },
+    {
+      "path": "templates/records/12_Invocation_and_Attempt_Record.txt",
+      "bytes": 4006,
+      "sha256": "3a821a2c9f2443985a80169c2a94211e00981aa1a8cbc2012e7a8dc581bbf873"
+    },
+    {
+      "path": "templates/records/Business_Access_Matrix.txt",
+      "bytes": 3518,
+      "sha256": "c38511d9b7f04196b8cb29c425d4ff645106e446bf3c374064e60c32deba6851"
+    },
+    {
+      "path": "templates/records/Fixture_Manifest_Template.json",
+      "bytes": 2646,
+      "sha256": "dfcb3d96b533e579c9e3a879e0bfca2df0186485e2f29378253aa1a8ef194b7f"
+    },
+    {
+      "path": "templates/records/Readiness_and_Fixture_Gate_Protocol.txt",
+      "bytes": 16002,
+      "sha256": "448b809672cd0e2bd4650b4898ae741e95a08de5f3f50f583d468c7b51d8c0a1"
+    },
+    {
+      "path": "templates/records/Rules_of_Engagement.txt",
+      "bytes": 13669,
+      "sha256": "a971cd3bec9e29336c6793fb74fb14d14f343841d3ac6e23c5f9c3535c021328"
+    },
+    {
+      "path": "templates/research/Azure_Blob_Correlation.kql",
+      "bytes": 993,
+      "sha256": "80510460fcd970b2d5d9c42f81f11c09ebd55288fad96e15e57f33323a750f37"
+    },
+    {
+      "path": "templates/research/Results_Data_Dictionary.txt",
+      "bytes": 5414,
+      "sha256": "990529d38f3174899c802786371917b997e93e0bb9d3955058344a0144b135c1"
+    },
+    {
+      "path": "templates/research/Source_Register.txt",
+      "bytes": 5846,
+      "sha256": "f1465385539a7bc9ebfedf27364f3174a7bbb086ba953b328fc6ba28d9131933"
+    }
+  ]
+}

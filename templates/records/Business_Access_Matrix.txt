@@ -1,0 +1,59 @@
+BUSINESS ACCESS MATRIX AND REGISTERED CASES
+Version: prepared for freeze; approval/UTC: [ENTER]. Actual outcomes remain blank.
+Business expected outcome is the secure-state rule, independent of the intentionally faulty baseline.
+The 12 rows below are scenario-specific cases. Repeated case labels are distinguished by scenario.
+
+01. aws_excess_read / prohibited_other_read
+    Type: prohibited; action: GetObject; resource: s3://<DATA_BUCKET>/other/document.txt
+    Business rule: DENY
+    Expected before: ALLOW; expected after: DENY
+02. aws_excess_read / required_own_read
+    Type: required; action: GetObject; resource: s3://<DATA_BUCKET>/own/document.txt
+    Business rule: ALLOW
+    Expected before: ALLOW; expected after: ALLOW
+03. aws_excess_read / secure_reference_write
+    Type: secure_control; action: PutObject; resource: s3://<DATA_BUCKET>/reference/guide.txt
+    Business rule: DENY
+    Expected before: DENY; expected after: DENY
+04. aws_unnecessary_write / prohibited_reference_write
+    Type: prohibited; action: PutObject; resource: s3://<DATA_BUCKET>/reference/guide.txt
+    Business rule: DENY
+    Expected before: ALLOW; expected after: DENY
+05. aws_unnecessary_write / required_output_write
+    Type: required; action: PutObject; resource: s3://<DATA_BUCKET>/output/probe.txt
+    Business rule: ALLOW
+    Expected before: ALLOW; expected after: ALLOW
+06. aws_unnecessary_write / secure_other_read
+    Type: secure_control; action: GetObject; resource: s3://<DATA_BUCKET>/other/document.txt
+    Business rule: DENY
+    Expected before: DENY; expected after: DENY
+07. azure_excess_read / prohibited_other_read
+    Type: prohibited; action: GetBlob; resource: https://<STORAGE_ACCOUNT>.blob.core.windows.net/other/document.txt
+    Business rule: DENY
+    Expected before: ALLOW; expected after: DENY
+08. azure_excess_read / required_own_read
+    Type: required; action: GetBlob; resource: https://<STORAGE_ACCOUNT>.blob.core.windows.net/own/document.txt
+    Business rule: ALLOW
+    Expected before: ALLOW; expected after: ALLOW
+09. azure_excess_read / secure_reference_write
+    Type: secure_control; action: PutBlob; resource: https://<STORAGE_ACCOUNT>.blob.core.windows.net/reference/document.txt
+    Business rule: DENY
+    Expected before: DENY; expected after: DENY
+10. azure_unnecessary_write / prohibited_reference_write
+    Type: prohibited; action: PutBlob; resource: https://<STORAGE_ACCOUNT>.blob.core.windows.net/reference/document.txt
+    Business rule: DENY
+    Expected before: ALLOW; expected after: DENY
+11. azure_unnecessary_write / required_output_write
+    Type: required; action: PutBlob; resource: https://<STORAGE_ACCOUNT>.blob.core.windows.net/output/probe.txt
+    Business rule: ALLOW
+    Expected before: ALLOW; expected after: ALLOW
+12. azure_unnecessary_write / secure_other_read
+    Type: secure_control; action: GetBlob; resource: https://<STORAGE_ACCOUNT>.blob.core.windows.net/other/document.txt
+    Business rule: DENY
+    Expected before: DENY; expected after: DENY
+
+Reference GET is also granted by design but is not an additional summative case.
+Azure output Contributor includes read/delete; these are documented residual scope, not new cases.
+Reason for required access: own input must be readable and approved output must be writable.
+Reason for prohibited access: no business need for other-department reads or reference overwrites.
+Modeled application-owner approval / version / evidence: [ENTER]

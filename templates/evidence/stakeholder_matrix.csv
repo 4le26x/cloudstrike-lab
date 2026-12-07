@@ -1,0 +1,6 @@
+﻿stakeholder,need_from_task2,evidence_to_collect,actual_fulfillment,evidence_id,notes
+Business sponsor (modeled internal),"Sets the risk boundary, resource limit, and acceptable residual findings; needs a bounded cost and outcome record.",Actual cost against the $25 per-provider ceiling; KPI summary; residual-risk disposition,,,
+Cloud administrator (modeled internal),Deploys resources and applies scoped IAM/RBAC changes; needs reviewed plans and rollback instructions.,Reviewed plan files; grant exports; clean redeployment record; rollback or correction record,,,
+Application owner (modeled internal),Defines permitted reads/writes and fixture ownership; needs evidence that required operations survive remediation.,Required-case results before and after each remediation (24 planned observations),,,
+Security assessor (modeled internal),"Freezes cases, evaluates responses and configuration, and records exceptions; needs raw results and traceable evidence.",72-row reconciliation; raw probe output with detail lines; attempt records; audit links or stated gaps,,,
+Course instructor (external academic),Reviews topic scope and advises on academic requirements; needs an accurate proposal and Task 1 records.,Retained approval record; cited report; stated limitations,,,

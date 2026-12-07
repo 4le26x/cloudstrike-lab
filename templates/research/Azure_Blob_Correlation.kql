@@ -1,0 +1,17 @@
+// Template only: replace timestamps, account and app ID before running.
+// R06 schema; the probe client_id corresponds to RequesterAppId.
+let StartUtc = datetime(2026-11-11T00:00:00Z);
+let EndUtc = datetime(2026-11-11T00:10:00Z);
+let StorageAccount = "REPLACE_ACCOUNT";
+let WorkloadAppId = "REPLACE_CLIENT_ID";
+StorageBlobLogs
+| where TimeGenerated between (StartUtc .. EndUtc)
+| where AccountName == StorageAccount
+| where RequesterAppId =~ WorkloadAppId
+| where OperationName in ("GetBlob", "PutBlob")
+| project TimeGenerated, OperationName, StatusCode, StatusText, Uri,
+          RequesterAppId, RequesterObjectId, CorrelationId, ClientRequestId
+| order by TimeGenerated asc
+// If empty: verify table routing, account/identity mapping, UTC and ingestion delay.
+// Do not interpret an empty query as DENY. The Azure probe sends x-ms-client-request-id; match ClientRequestId to x_ms_client_request_id in probe.stderr.txt:
+// | where ClientRequestId in ("ID1", "ID2", "ID3")

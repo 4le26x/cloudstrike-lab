@@ -1,0 +1,55 @@
+PREDEPLOYMENT AND DESIGN FREEZE
+Task 1 academic scope approval status / date / private evidence ID, if applicable: [ENTER]
+Task 2 submission UTC / files / confirmation evidence (the first apply waits for Task 2 submission, not its evaluation): [ENTER]
+Task 2 evaluation status / date returned / evidence (enter when returned): [ENTER]
+Task 2 contingency: if the Task 2 evaluation requires a change to the evaluation design after measured trials have begun, affected trials will be repeated on a clean deployment under the revised plan or recorded as a dated deviation. Record 05 ID, if used: [ENTER]
+Rules of engagement (records/Rules_of_Engagement.txt): private adopted version / UTC / evidence ID, after Task 2 submission and before the first deployment: [ENTER]
+Phase 2 written plan, access matrix, risk register and cost basis / versions or evidence IDs: [ENTER]
+Task 3 predeployment decision after account verification and adoption / UTC / open actions: [ENTER]
+Freeze version / UTC / operator -- recorded BEFORE the pilot apply: [ENTER]
+The freeze covers the matrix version, case IDs, expected outcomes, fixture bytes, wait values, source, probe and lock hashes, exact images and the AWS AZ ID (fields below).
+Post-freeze change log: UTC / change / reason / record 05 ID / checks re-run / new hashes: [ENTER]
+A pilot-driven change is a recorded rebaseline (record 05, post-freeze change): repeat the pilot checks and update this record before T1.
+Scope: 4 scenarios x 3 cases x 2 states x 3 trials = 72 planned evaluations.
+
+ACCOUNT FACTS (aliases and last four ID characters only; full IDs stay in the private terraform.tfvars)
+AWS account alias and region / Azure subscription alias and region: [ENTER]
+AWS sign-up path (classic, advanced, or Sign up for AWS (new) project account) / account creation date / activation status: [ENTER]
+AWS project account only: Region fixed by AWS (aws_region set to it before the first plan) / managed SCP or RCP context: [ENTER]
+Azure offer (quotaId) / subscription creation date / credit expiry / allowed deployment regions: [ENTER]
+Azure VM size Standard_B2ts_v2: list-skus restrictions / Standard BSv2 Family vCPUs quota from list-usage (at least 2 in the region) / evidence ID: [ENTER]
+AWS t3.micro quota check in aws_region / evidence ID: [ENTER]
+Approved spending ceiling and budget alert evidence: [ENTER]
+If the Azure offer does not support budgets: daily credit-balance check (screenshot) method and evidence ID: [ENTER]
+Refreshed estimate before the first apply (date, assumptions, regions, AWS USD, Azure USD, evidence ID): [ENTER]
+AWS Cost Explorer enabled (date; open it at least 24 hours before the pilot) and Azure cost view available: [ENTER]
+Operator Blob data role (Storage Blob Data Contributor at the lab subscription; at least W_AZURE = 10 minutes before the first apply; kept until the final destroy, removal in record 10): grant UTC / evidence ID: [ENTER]
+
+TOOLS, SOURCE AND IMAGES
+Terraform / AWS CLI / Azure CLI and log-analytics extension / Python / PowerShell versions: [ENTER]
+AWS provider / AzureRM provider / lock-file SHA-256: [ENTER]
+terraform.tfvars created by guarded copy; all eight placeholders replaced; fault settings false/none/none: [ENTER]
+Exact AWS AMI / AWS AZ ID offering t3.micro (aws_availability_zone_id, frozen with the AMI) / exact Azure image version: [ENTER]
+AZ ID discovery: aws ec2 describe-instance-type-offerings --region <aws_region> --location-type availability-zone-id --filters Name=instance-type,Values=t3.micro --query "InstanceTypeOfferings[].Location" --output text; evidence ID: [ENTER]
+Terraform source version and per-file hashes (every .tf and states/*.tfvars): [ENTER]
+AWS probe / Azure probe SHA-256: [ENTER]
+Frozen plan CSV SHA-256 and access-matrix version: [ENTER]
+Readiness and fixture-gate protocol: adopted version, W_AWS (5 minutes) and W_AZURE (10 minutes), decision UTC: [ENTER]
+Operator identity versus workload identities: [ENTER]
+SSH PUBLIC key fingerprint only; never paste a private key: [ENTER]
+Fixture manifest evidence and private evidence location (outside templates and lab; one subfolder per session): [ENTER]
+fmt / validate / offline-test outputs (14 Python tests, 8 mocked Terraform runs, 10 capture checks), SHA-256 and evidence IDs: [ENTER]
+GitHub Actions: repository, commit SHA, run URL or ID, result, UTC and billed minutes; or not activated, with the local equivalent used: [ENTER]
+Reviewed account-specific plan evidence and unexpected changes: [ENTER]
+
+HARDENED PILOT (secure state only)
+Hardened pilot: required actions allow; prohibited actions deny; raw evidence: [ENTER]
+Idempotency gate after the pilot's secure apply: terraform plan -input=false -var-file=states/secure.tfvars -detailed-exitcode; exit code (must be 0) / evidence ID: [ENTER]
+VM-side probe check (no storage request): cloud-init status --long; sha256sum /opt/capstone/<probe>.py through SSM (AWS) and Run Command (Azure); hashes equal the probe SHA-256 above? / evidence IDs: [ENTER]
+In-VM tool versions before any fault (aws --version and python3 --version through SSM; python3 --version through Run Command; no storage request): [ENTER]
+Pilot diagnostics, role propagation and fixture readiness: [ENTER]
+Azure Blob log query export tried once (query file passed with @) / result / evidence ID: [ENTER]
+Same-byte overwrite check after the secure checks: reference/document.txt overwritten with the identical LF bytes ("SYNTHETIC read-only reference" plus LF, no BOM) and Content-Type application/octet-stream, then terraform plan -input=false -var-file=states/secure.tfvars -detailed-exitcode; exit code (must be 0) / evidence IDs: [ENTER]
+Pilot decision / unresolved issues / owner / UTC: [ENTER]
+Pilot operations are formative checks, outside the 72 summative evaluations.
+Source basis: R01-R08 in research/Source_Register.txt.

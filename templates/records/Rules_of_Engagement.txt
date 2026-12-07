@@ -1,0 +1,212 @@
+RULES OF ENGAGEMENT - CLOUDSTRIKE ASSUMED-BREACH ASSESSMENT
+Status: DRAFT template. Record actual adoption in a private working copy.
+Proposed 9 November 2026. Planning dates follow Task 2 Table 8.
+Derived from the approved Task 1 topic form and the Task 2 proposal; it adds no
+scope. Phase 2 completes the written rules, scope and limits for the proposal.
+After Task 2 submission, create the two lab accounts, identify them in section 2,
+and adopt these rules privately before the first pilot deployment. Record the
+actual adoption time and readiness decision in record 01.
+Adopted version / UTC / evidence ID: [ENTER]
+
+1. AUTHORITY AND ROLES
+Northstar Digital Solutions is fictional. The student will own and pay for the
+two lab environments. At adoption, the student authorizes only the specified
+testing of resources in the accounts identified in section 2.
+The student performs every modeled role: business sponsor, cloud administrator,
+application owner and security assessor. That is self-authorization, not
+independent approval. The course instructor approves academic scope only.
+Task 1 approval record (date, where retained, evidence ID): [ENTER]
+Academic scope approval (if applicable), approver, date and private evidence ID: [ENTER]
+Any change to topic, scope or goals is discussed with the instructor BEFORE
+continuing, as the Task 1 form requires. Change discussed / date / outcome: [ENTER]
+Proposed entry (student confirms or changes): No change to the Task 1 topic,
+research question, scope (one AWS account, one Azure subscription, one
+workload identity per cloud, four scenarios, 12 cases, 72 planned
+evaluations), goals, seven phases, exclusions or 15 December 2026 end date.
+Task 2 refinements: each session runs on its own clean deployment removed
+after export (Phase 6 still includes a clean redeployment; Phase 7 still
+verifies teardown); GitHub Actions and Docker/Podman run offline source checks
+outside the 72 evaluations; a 60-minute self-paced training guide is added for
+Task 2 rubric E; readiness uses a fixed wait. Instructor informed: [ENTER date,
+or not required]
+Task 2 gate: the first apply (the pilot) waits for Task 2 SUBMISSION, not for
+its evaluation. Task 2 submitted UTC: [ENTER] Evaluation status when
+returned: [ENTER]
+If the Task 2 evaluation requires a change to the evaluation design after
+measured trials have begun, affected trials will be repeated on a clean
+deployment under the revised plan or recorded as a dated deviation.
+The design freeze (record 01) is recorded before the pilot apply. Any later
+change to frozen source is a post-freeze change, made only at a session
+boundary: record 05 deviation, offline checks rerun, new hashes recorded.
+
+2. AUTHORIZED ENVIRONMENT
+AWS: one dedicated lab account. Alias, region, last four digits of ID: [ENTER]
+AWS sign-up path (classic, or "Sign up for AWS (new)" project account with an
+AWS-assigned Region and managed SCPs) and the Region used: [ENTER]
+Azure: one lab subscription. Alias, region, last four characters of ID: [ENTER]
+Azure offer (quotaId), subscription creation date, credit expiry, allowed
+deployment regions, VM size Standard_B2ts_v2 and its list-skus/list-usage
+result (at least 2 free "Standard BSv2 Family vCPUs"), evidence ID: [ENTER]
+Full account and subscription IDs are kept only in the private tfvars.
+Only resources created by the Terraform configuration in lab are in
+scope: one EC2 workload with its IAM instance role, one Azure VM with its
+system-assigned managed identity, their networks, the S3 data and audit
+buckets, the Blob storage account and its four containers, the CloudTrail
+trail and the Log Analytics workspace. All objects are synthetic.
+Terraform stops if the AWS credentials belong to another account
+(allowed_account_ids) and targets only the configured Azure subscription
+(subscription_id). Confirm both with the operator identity checks first.
+
+3. AUTHORIZED ACTIVITY
+Starting point: authorized command execution inside each lab workload through
+AWS Systems Manager Run Command or Azure Run Command. Initial access is assumed,
+not performed.
+Measured requests: only the 12 registered cases in Business_Access_Matrix.txt,
+issued by the frozen probes with the workload's own identity. They are GET and
+PUT requests on the named synthetic objects. Reference PUTs send the seed bytes.
+Permission changes: only the five presets in lab/states, one scenario
+fault at a time. The Terraform guard rejects any other combination.
+Operator activity: deploy, review plans, read-only evidence exports, teardown,
+and these operator-side prerequisites and checks in the same account and
+subscription: budgets and alerts (section 7); the operator's own Storage Blob
+Data Contributor assignment at the lab subscription scope (created before the
+first apply, removed at closure); resource-provider registration; read-only
+VM checks through Run Command or SSM that make no storage request
+(cloud-init status, probe hashes); cancelling a stuck SSM capture with
+aws ssm cancel-command (recorded in record 12); fixture-only repairs recorded
+in record 05; in the pilot only, outside the 72, one operator overwrite of
+the Azure blob reference/document.txt with its identical seed bytes and
+Content-Type application/octet-stream, followed by a secure plan that must
+report no changes (record 01); and deleting with the provider CLI a lab
+resource that a failed or interrupted Terraform run left outside state
+(record 05). NetworkWatcherRG (NetworkWatcher_<region>), which Azure creates
+automatically with the lab VNet, is left in place and recorded as an
+expected residual.
+
+4. NOT AUTHORIZED
+- Initial-access exploitation, malware, persistence, or cross-cloud pivoting.
+- Any production system, employer system or data, or third-party resource.
+- Human participants, interviews, surveys or real personal data.
+- Requests, scans or changes against anything outside section 2 (except the
+  operator activity in section 3).
+- Testing AWS or Microsoft services or infrastructure themselves.
+- Denial-of-service, flooding or load testing of any kind.
+- Copying workload credentials or tokens off a VM, or placing operator
+  credentials, keys or tokens on a VM, in a probe, in CI or in a container.
+- Enabling anonymous or public object access, or Azure Shared Key access.
+- Using the workload identity for anything other than the registered cases.
+- Widening a workload role to make an evidence export or a check succeed.
+- Kubernetes or containerized measured workloads.
+- Entering an observation, approval, cost or audit record that did not occur.
+
+5. HANDLING THE INTENTIONAL FAULTS
+A fault is a deliberately excessive grant on synthetic data. Keep it short:
+- Apply a fault only from a reviewed, saved plan, immediately before its
+  before-state measurement.
+- Return to the secure state before starting the next scenario.
+- Proposed rule (confirm or change): never end a session with a fault applied.
+  Return to the secure state before the export and destroy that close every
+  session. Confirmed? [ENTER]
+- Record the apply and removal UTC for every fault in record 03.
+- Reopening a known excess grant to restore a broken required operation needs a
+  documented, time-limited exception and leaves the finding open.
+
+6. STOP CONDITIONS - HALT, PRESERVE EVIDENCE, RECORD IN RECORD 05
+- The active AWS account, Azure subscription or workload identity is not the
+  intended one.
+- A plan shows a deletion, replacement or resource that is not expected.
+- Any request reaches, or any plan touches, a resource outside section 2.
+- A required operation fails. Stop that pair and investigate before continuing.
+- Charges reach the ceiling in section 7, or an unexplained charge appears.
+- Real data, a credential or a token appears in a fixture, log, repository,
+  CI run or evidence file.
+- A storage resource is found publicly readable.
+- Evidence would be lost: an export fails before a destroy, or a capture
+  cannot be saved.
+- A terraform apply or destroy fails, is interrupted, or leaves a resource
+  that is not in state. Do not measure on that deployment; in the same
+  session either complete it from a new reviewed secure plan (no source,
+  size, image, zone or name change) or destroy it and verify removal. A
+  failed or interrupted Azure create is never imported into a measured
+  deployment.
+- The secure plan run right after a secure apply (terraform plan
+  -detailed-exitcode) does not exit 0, or the pilot's same-byte reference
+  overwrite check does not exit 0.
+- Recovery would need a change to source, VM size, image, zone or a resource
+  name: record it as a post-freeze change (record 05) first.
+- A resource Terraform did not create appears in the lab resource group, or a
+  destroy cannot remove a lab resource.
+- An SSM capture stays Pending, InProgress or Delayed: cancel it, wait for a
+  final status and record it in record 12 before any rerun or permission
+  change.
+A halted session still returns to the secure state and is exported and
+destroyed before it ends.
+Resume only after the cause is recorded and the secure state is confirmed, or,
+for a deployment failure, after the partial deployment is destroyed and its
+removal verified.
+
+7. COST AND TIME LIMITS
+Spending ceiling: USD 25 per provider, USD 50 combined, reviewed daily, with
+alerts at 50, 80 and 100 percent. Alerts do not stop consumption.
+AWS cost review is done by the non-root operator after root activated IAM
+access to Billing; activation UTC: [ENTER]
+Billing data lags (Azure up to 72 hours on pay-as-you-go, budgets evaluated
+every 24 hours; AWS Budgets updates up to three times a day). The daily review
+therefore covers earlier sessions; within a session the verified destroy is
+the cost control, together with each session's recorded apply/destroy UTC and
+VM hours.
+Budget alert evidence IDs: [ENTER]
+Budgets reset monthly, so the cumulative November-December ceiling is enforced
+by the daily review against cost_log.csv; any December session gets a December
+budget of USD 25 minus that provider's November actual.
+If the Azure offer does not support budgets (Azure for Students), a daily
+credit-balance check with a screenshot replaces the Azure budget: [ENTER]
+Planned window: lab resources exist only during working sessions between 18 and
+30 November 2026 (PILOT, T1, T2, T3) and never after 15 December 2026. Every
+session ends with export, verification and a reviewed destroy.
+Actual first apply UTC / actual final teardown UTC: [ENTER]
+Apply UTC and destroy UTC for each session (PILOT, T1, T2, T3 and any
+split-session rebuild): [ENTER]
+If a deployment has to be kept between sessions, stop or deallocate its VMs.
+Disks and the Azure static public IP still accrue charges until teardown.
+
+8. DATA, EVIDENCE AND CLOSURE
+- Fixtures contain only text marked SYNTHETIC.
+- Keep Terraform state, plan files, private tfvars and raw evidence in private
+  storage outside any resource that Terraform destroys. Private location: [ENTER]
+- Hash evidence when it is collected. Redact account and subscription
+  identifiers in submission copies and keep the unredacted originals private.
+- Export and verify audit logs and results BEFORE every destroy. The Log
+  Analytics workspace is purged on destroy and cannot be recovered.
+- After the final destroy, verify removal from provider inventories and check
+  billing again later. A completed destroy command alone is not proof.
+
+9. PROVIDER POLICIES - READ THE CURRENT VERSIONS BEFORE DEPLOYMENT
+AWS states that customers may carry out security assessments of their own AWS
+infrastructure without prior approval for the services on its permitted list,
+may not assess AWS infrastructure or the AWS services themselves, and may not
+perform denial-of-service activity. In the 14 November 2026 readiness review,
+Amazon EC2 instances were on the permitted list; Amazon S3, IAM, CloudTrail
+and Systems Manager were not (re-checked: [ENTER date]). The measured requests
+are ordinary authenticated GetObject and PutObject calls made by the lab's own
+workload role against the student's own bucket, at application volume, to
+check the student's own IAM configuration. Nothing targets AWS infrastructure
+or the S3 service itself; no scanning, fuzzing, bucket takeover, load testing,
+exploitation or command-and-control tooling is used; Systems Manager Run
+Command is the provider's own management channel. If this reading is in
+doubt, ask AWS Support before deployment and record the answer here: [ENTER]
+https://aws.amazon.com/security/penetration-testing/
+Microsoft publishes unified rules of engagement for security testing of its
+online assets. They apply to the owner of the resources as well as to agents,
+and Microsoft may interrupt testing at its discretion.
+https://www.microsoft.com/en-us/msrc/pentest-rules-of-engagement
+This project sends only ordinary authenticated storage requests from its own
+workloads; it does not attack either provider. Both pages were read on
+9 November 2026. Date each policy was re-read before deployment: [ENTER]
+
+10. ACKNOWLEDGEMENT (modeled roles, all performed by the student)
+Sponsor - accepts the cost ceiling and residual-risk approach: [ENTER UTC]
+Application owner - confirms the access matrix and required operations: [ENTER UTC]
+Cloud administrator - confirms the environment in section 2: [ENTER UTC]
+Security assessor - confirms sections 3 to 6 and the registered case plan: [ENTER UTC]
+Deviation from these rules, if any, with record 05 ID: [ENTER]

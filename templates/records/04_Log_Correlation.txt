@@ -1,0 +1,24 @@
+LOG CORRELATION
+Evaluation ID / raw result ID / UTC request window: [ENTER]
+Cloud / operation / exact resource / workload identity: [ENTER]
+Raw outcome and error code / stdout and stderr paths: [ENTER]
+Configuration snapshot / policy or role evidence: [ENTER]
+Audit source / query window / export file / SHA-256: [ENTER]
+AWS: eventID, eventTime, eventName, userIdentity ARN/sessionIssuer, requestParameters bucketName/key, errorCode, requestID: [ENTER]
+Azure: TimeGenerated, OperationName, StatusCode, StatusText, Uri, RequesterAppId, RequesterObjectId, CorrelationId, ClientRequestId: [ENTER]
+Match method (Azure: ClientRequestId = probe x_ms_client_request_id, then time + identity + object + operation; AWS: time + role session + object + operation), number of candidate events: [ENTER]
+Identity mapping evidence: [ENTER]
+Matched / missing / ambiguous / not yet delivered: [ENTER]
+Search attempts and UTC / delay / explanation: [ENTER]
+Claim supported / uncertainty / report section: [ENTER]
+AWS CLI retries may produce multiple events for one logical evaluation. Do not count events as test cases.
+Use trail-delivered S3 log files, not CloudTrail Event history, for object data events (R02-R03).
+Azure logs require diagnostics routing; client_id maps to RequesterAppId and principalId to RequesterObjectId (R06-R07).
+
+Collector / actual acquisition UTC / original service URI or invocation ID: [ENTER]
+Export method / source request window / query or download version: [ENTER]
+Time zone / observed clock offset / ingestion delay / search end UTC: [ENTER]
+Candidate event count / why selected, missing or ambiguous: [ENTER]
+Private original ID and SHA-256 / separate redacted derivative ID and hash: [ENTER]
+A digest supports unchanged bytes after acquisition, not authenticity of origin.
+Do not force a one-to-one match when retries create several candidate events.

@@ -1,0 +1,17 @@
+POST IMPLEMENTATION REVIEW
+Use alongside evidence/risk_register.csv and stakeholder_matrix.csv.
+Risk ID / asset or process / scenario / evidence: [ENTER]
+Likelihood (low/medium/high) and evidence-based reason: [ENTER]
+Organizational impact (low/medium/high) and rationale: [ENTER]
+Current mitigation / residual exposure / owner / next review: [ENTER]
+Accepted or action required / modeled decision and evidence: [ENTER]
+Review Azure output read/delete permissions, public service endpoints, audit gaps, propagation, fixture drift, costs and incomplete teardown.
+
+STAKEHOLDER OUTCOME (repeat for every Task 2 stakeholder)
+Role / original need / implementation involvement: [ENTER]
+Measured outcome and evidence ID: [ENTER]
+Met / partially met / unmet, with reason: [ENTER]
+Remaining action / owner / date: [ENTER]
+Modeled sponsor, application owner, administrator and assessor are roles performed by the student. The course instructor is external; do not fabricate feedback or approvals.
+The five stakeholders are those in Task 2 Table 2. AWS and Microsoft are service dependencies, not Task 2 stakeholders; cover their constraints under limits and residual risk.
+Risk IDs are RISK-01 to RISK-10 (Task 2 Table 5, same order and wording) and RISK-11 (Azure output Contributor limitation from Task 2 D and H4). They are distinct from requirement IDs R1-R7 in Task 2 Table 4.

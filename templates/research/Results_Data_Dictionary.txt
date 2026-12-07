@@ -1,0 +1,64 @@
+RESULTS DATA DICTIONARY AND COUNTING RULES
+planned_evaluations.csv is the immutable plan; working_results.csv is its fill-in copy.
+Keep original IDs, trial, cloud, scenario, state, case_id, case_type, operation, resource_pattern and expected_outcome unchanged.
+observed_outcome: ALLOW, DENY or ERROR only; blank means not run, never zero or failure.
+observed_utc: actual UTC timestamp, preferably ISO 8601 ending Z or +00:00.
+identity: actual workload identity from raw output, not the operator identity.
+configuration_hash: reference a frozen configuration snapshot; manifest its component file hashes and policy/role evidence.
+raw_result_id: evidence-manifest ID for original stdout plus separate stderr/process result.
+audit_event_id: matched event/export ID; leave blank for no match and explain in validity_note.
+fixture_sha256: actual reference/fixture digest for the applicable case; link fuller version history in fixture record.
+validity_note: distinguish valid expected, valid unexpected, invalid technical; explain gaps/reruns with record IDs.
+
+Mapping from probes:
+trial_id T1-before -> trial T1, state before (likewise T2/T3 and after).
+AWS + read -> aws_excess_read; AWS + write -> aws_unnecessary_write.
+Azure + read -> azure_excess_read; Azure + write -> azure_unnecessary_write.
+case -> case_id; outcome -> observed_outcome; utc_time -> observed_utc.
+Replace resource placeholders only in observations/supporting records; keep the frozen plan intact.
+
+Unique key: trial + scenario + state + case_id. There are 72 unique keys and 12 distinct scenario+case combinations. Case labels repeat across scenarios and clouds; case_id alone is NOT unique.
+Required: 24 allowed / planned denominator 24.
+Secure controls: 24 denied / planned denominator 24.
+Baseline prohibited: 12 allowed / planned denominator 12.
+After prohibited: 12 denied / planned denominator 12.
+Total: 72 planned; list missing and invalid separately. Do not silently shrink denominators.
+Paired success: before prohibited ALLOW AND after prohibited DENY for the same trial/scenario, with required/control preservation checked separately.
+ERROR is not DENY. A valid ALLOW when DENY was expected is a real failure, not a technical invalidation.
+Keep all raw attempts. The working row points to the selected interpretable measurement, with original attempt IDs, documented reason and correction history. Never discard unfavorable valid outcomes to reach a target.
+Pilot checks, technical reruns and any follow-up invocation (optional for AWS; mandatory after a valid unexpected Azure row, no earlier than 30 minutes after the apply) are outside the 72 planned logical slots. A follow-up never replaces the primary row, which still counts in A and C.
+Readiness is never established by running a registered request; see records/Readiness_and_Fixture_Gate_Protocol.txt.
+No statistical significance or general breach-reduction percentage is justified by this small descriptive experiment.
+
+DEEPER ANALYSIS AND PRIMARY-ATTEMPT RULE -- 3 NOVEMBER 2026
+72 individual evaluations = 36 case pairs = 12 scenario-trial records, each with
+six evaluations. There are 12 prohibited pairs. These are different units.
+Use records/12_Invocation_and_Attempt_Record.txt for every invocation and attempt;
+the raw_result_id in a working row points to its selected primary observation.
+Record readiness before measuring. Select the earliest eligible valid observation
+per logical key. Later technical repairs may fill missing/invalid observations;
+they cannot replace valid unfavorable results solely to meet a target. Keep the
+complete three-case invocation and selection history. Do not splice observations
+across incompatible identities, configurations, fixture definitions or case plans.
+Use a documented rebaseline when material drift destroys pair comparability.
+States are never spliced across a rebuild; an incomplete pair keeps its valid
+rows and a recorded gap. A repeat of that pair on a later deployment is a
+supplementary repeat, reported separately and never combined with the original.
+
+Use records/11_Analysis_and_Claim_Review.txt to reconcile and explain results.
+A = valid prohibited before ALLOW, including missing/invalid after observations.
+C = subset of A whose after observation is valid, comparable DENY.
+Show A/12, C/12 and C/A. When A=0, C/A is not evaluable, not 0% or 100%.
+Report all 12 prohibited transitions: ALLOW->DENY, ALLOW->ALLOW, DENY->DENY,
+DENY->ALLOW and incomplete/invalid. A baseline DENY is no demonstrated exposure.
+Show valid observations/72, comparable case pairs/36 and complete scenario-trial
+records/12 separately, with missingness and technical invalidity explained.
+Stratify by provider, scenario, state and trial; reconcile the remapped IDs of
+every deployment. raw_result_id must resolve to an evidence_manifest row whose
+session column names the deployment.
+Report audit coverage with its own explicit denominator and search window. Multiple
+events from retries do not create extra evaluations. Missing corroboration is a
+separate limitation, not automatically a DENY or an invalid authorization outcome.
+The experimental expected_outcome column deliberately expects prohibited ALLOW
+before remediation. The business rule remains DENY. Do not label all target-
+matching observations as secure or infer a general breach-reduction percentage.

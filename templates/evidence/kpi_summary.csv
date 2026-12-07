@@ -1,0 +1,25 @@
+metric,denominator,planned_target_numerator,actual_numerator,status,evidence_ids,notes
+Formative source gate,one source revision before pilot,pass,,,,Offline checks only; record versions and evidence; outside 72 evaluations
+Formative hardened pilot gate,one secure-only pilot session,pass,,,,Live identities fixtures required access secure denials and audit checks; outside 72 evaluations
+Formative per-deployment readiness gate,every clean session deployment,pass,,,,Repeat deployment identity fixture idempotency and readiness checks for PILOT T1 T2 T3 and any rebuild; outside 72 evaluations
+Per-deployment secure readiness,12 per deployment,12 per deployment,,,,Record each later deployment separately. Require 12 expected secure results and no-change plan; Azure log delivery confirmed or gap recorded before the first Azure fault. Outside the 72.
+Baseline prohibited allowed,12,12,,,,"This is A: valid prohibited before-state ALLOW, counted even when the after result is missing or invalid"
+Distinct scenarios with baseline exposure,4,4,,,,
+Remediated prohibited denied,12,12,,,,Valid after-state DENY; reported separately from demonstrated closure
+Demonstrated closure (C),12,12,,,,"C is the subset of A with a valid, comparable after-state DENY"
+Conditional closure C/A,A,A,,,,Not evaluable when A = 0; never report 0% or 100% in that case; not sufficient alone for acceptance
+Required operations allowed,24,24,,,,Assessed separately from prohibited access
+Secure controls denied,24,24,,,,Assessed separately from prohibited access
+Interpretable evaluations,72,72,,,,"Missing, ERROR and technically invalid shown separately; the denominator is never reduced"
+Comparable case pairs,36,36,,,,
+Complete scenario-trial records,12,12,,,,Six evaluations per record
+Prohibited transition ALLOW to DENY,12,12,,,,Demonstrated closure
+Prohibited transition ALLOW to ALLOW,12,0,,,,Persistent exposure
+Prohibited transition DENY to DENY,12,0,,,,Baseline not demonstrated
+Prohibited transition DENY to ALLOW,12,0,,,,Possible regression
+Prohibited pairs incomplete or invalid,12,0,,,,The five transition rows must sum to 12
+Audit-matched observations,,,,,,"Enter the eligible denominator and search cutoff; missing, ambiguous and failed searches are reported separately; a missing log is not a DENY"
+Unresolved required-operation regressions,,0,,,,
+AWS actual cost USD,25,25 or less,,,,"Actual billing evidence, separate from the calculator estimate"
+Azure actual cost USD,25,25 or less,,,,"Actual billing evidence, separate from the calculator estimate"
+Teardown verified and residual actions dispositioned,,yes,,,,"Record 10: per-session teardown copies, deliverable checklist and residual-action entries"
